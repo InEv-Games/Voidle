@@ -8,7 +8,6 @@ script = ExtResource("1_ykfue")
 site_id = "vesyn_pale_line"
 ruin_id = "vesyn_counting_house"
 display_name = "The Pale Line"
-teaser = "The ruins seem to line up with something overhead."
 cost = {
 "credits": 1800.0
 }

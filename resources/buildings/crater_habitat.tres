@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "crater_habitat"
-display_name = "Lunar Habitat Complex"
-description = "A pressurized habitat for workers in a lunar Residential District."
 allowed_poi_types = Array[int]([7])
 allowed_planet_types = Array[int]([6])
 surface_only = true

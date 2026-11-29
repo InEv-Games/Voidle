@@ -1442,8 +1442,8 @@ func _delete_slot(slot: int) -> void:
 	if info.is_empty():
 		return
 	AudioManager.play("click", 0.0)
-	ConfirmPanel.ask(self, "Delete slot %d?" % (slot + 1),
-		"%s\n\nThis can't be undone." % _slot_text(info), "DELETE", func() -> void:
+	ConfirmPanel.ask(self, Narrative.ui("save.delete_title", {"slot": slot + 1}),
+		Narrative.ui("save.delete_body", {"summary": _slot_text(info)}), Narrative.ui("save.delete"), func() -> void:
 			GameState.delete_slot(slot)
 			_open_saves())
 
@@ -1460,16 +1460,16 @@ func _show_intro(start: Callable) -> void:
 ## Save metadata for the delete confirmation, or why a save can't load.
 static func _slot_text(info: Dictionary) -> String:
 	if info.is_empty():
-		return "Empty"
+		return Narrative.ui("save.empty")
 	if not info.get("ok", false):
-		return String(info.get("why", "Can't be loaded"))
+		return String(info.get("why", Narrative.ui("save.load_error")))
 	var secs := int(info.get("play_seconds", 0.0))
 	@warning_ignore("integer_division")
 	var played := "%dh %02dm" % [secs / 3600, (secs / 60) % 60] if secs >= 3600 else "%dm" % (secs / 60)
 	var t: int = int(info.get("saved_at", 0.0)) + Time.get_time_zone_from_system().get("bias", 0) * 60
 	var d := Time.get_datetime_dict_from_unix_time(t)
-	return "Civilization Type %d  //  %s played  //  %02d.%02d %02d:%02d" % [int(info.get("civilization_type", 0)), played,
-		d["day"], d["month"], d["hour"], d["minute"]]
+	return Narrative.ui("save.summary", {"civ": int(info.get("civilization_type", 0)), "played": played,
+		"saved": "%02d.%02d %02d:%02d" % [d["day"], d["month"], d["hour"], d["minute"]]})
 
 func _on_settings() -> void:
 	HUDManager.show_settings_popup()

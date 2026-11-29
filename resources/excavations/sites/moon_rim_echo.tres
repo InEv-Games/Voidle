@@ -8,7 +8,6 @@ script = ExtResource("1_egg0h")
 site_id = "moon_rim_echo"
 ruin_id = "moon_echo_crater"
 display_name = "The Rim Echo"
-teaser = "A pulse repeats from inside a crater."
 cost = {
 "credits": 1000.0
 }

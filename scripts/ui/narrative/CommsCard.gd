@@ -89,7 +89,7 @@ func hide_panel() -> void:
 		_card.modulate.a = 1.0)
 
 func show_line(speaker: String, text: String, portrait: Texture2D) -> void:
-	_speaker.text = "NARRATOR" if speaker == "" or speaker == "Narrator" else speaker.to_upper()
+	_speaker.text = Narrative.ui("dialogue.narrator") if speaker == "" or speaker == "Narrator" else speaker.to_upper()
 	var was := _portrait.texture if _face.visible else null
 	_face.visible = portrait != null
 	_pad.custom_minimum_size.x = FACE_W if portrait != null else 0.0

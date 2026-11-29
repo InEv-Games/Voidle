@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "orbital_shipyard"
-display_name = "Orbital Shipyard"
-description = "Builds and sells hulls. Produces credits, consumes Fuel Rods."
 allowed_poi_types = Array[int]([6])
 allowed_planet_types = Array[int]([])
 base_cost = 3000.0

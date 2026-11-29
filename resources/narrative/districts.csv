@@ -1,0 +1,27 @@
+text_id,text_en,text_tr
+city.name,Capital District,Capital District
+city.description,"The City's centre. Provides Credits, Science, housing, energy and the world's mineral. Houses the Capital support buildings.","Şehrin merkezi. Credits, Science, konut, Energy ve dünyanın madenini sağlar. Capital destek binaları burada kurulur."
+commercial.name,Commercial District,Commercial District
+commercial.description,Markets and trade. Produces credits; top tiers sell Consumer Goods.,Pazarlar ve ticaret. Credits üretir. Yüksek seviyeli binalar Consumer Goods satar.
+generator.name,Energy District,Energy District
+generator.description,"Power for the planet: solar, wind, tidal, geothermal, and fuel-fired reactors at higher tiers.","Gezegene enerji sağlar. Güneş, rüzgâr, gelgit ve jeotermal tesisleri ile ileri seviyede yakıtla çalışan reaktörler barındırır."
+interstellar_port.name,Interstellar Port,Yıldızlararası Liman
+interstellar_port.description,"The Spaceport of the next scale: an Orbit district with no buildings, for the Dyson Sphere and travel between stars. Civilization Type 1 content.",Dyson Küresi ve yıldızlararası uçuş için binasız yörünge district’i. Tip 1 medeniyet içeriği.
+mining.name,Production District,Production District
+mining.description,"Mines raw resources and refines them into Consumer Goods, Fuel Rods and Rare Metals.","Ham madde çıkarır ve Consumer Goods, Fuel Rods ile Rare Metals üretir."
+orbital_commercial.name,Orbital Commercial,Orbital Commercial
+orbital_commercial.description,"Orbit support district: +10% Credits for the whole planet, whatever buildings it holds. Comes with a starter set of buildings (paid with it); swap them as you like.",Yörünge destek district’i. Gezegenin Credits üretimini %10 artırır. Kurulum bedeline dahil başlangıç binalarını değiştirebilirsin.
+orbital_energy.name,Orbital Energy,Orbital Energy
+orbital_energy.description,"Orbit support district: +10% energy output for the whole planet, whatever buildings it holds. Comes with a starter set of buildings (paid with it); swap them as you like.",Yörünge destek district’i. Gezegenin enerji üretimini %10 artırır. Kurulum bedeline dahil başlangıç binalarını değiştirebilirsin.
+orbital_production.name,Orbital Production,Orbital Production
+orbital_production.description,"Orbit support district: +10% raw and processed output for the whole planet, whatever buildings it holds. Comes with a starter set of buildings (paid with it); swap them as you like. Adds its own storage package.","Yörünge destek district’i. Gezegendeki ham ve işlenmiş üretimi %10 artırır, depolama sağlar. Kurulum bedeline dahil başlangıç binalarını değiştirebilirsin."
+orbital_residential.name,Orbital Residential,Orbital Residential
+orbital_residential.description,"Orbit support district: +10% housing for the whole planet, whatever buildings it holds. Comes with a starter set of buildings (paid with it); swap them as you like.",Yörünge destek district’i. Gezegendeki konut kapasitesini %10 artırır. Kurulum bedeline dahil başlangıç binalarını değiştirebilirsin.
+orbital_science.name,Orbital Science,Orbital Science
+orbital_science.description,"Orbit support district: +10% Science for the whole planet, whatever buildings it holds. Comes with a starter set of buildings (paid with it); swap them as you like.",Yörünge destek district’i. Gezegenin Science üretimini %10 artırır. Kurulum bedeline dahil başlangıç binalarını değiştirebilirsin.
+residential.name,Residential District,Residential District
+residential.description,"Housing: raises the planet's max population, needed to found districts and level them up.","Dünya genelinde konut kapasitesini artırır. İş gücü, yeni district kurmak ve seviyesini artırmak için kullanılır."
+science.name,Science District,Science District
+science.description,Research. Produces Science.,Araştırma. Science üretir.
+space_station.name,Orbit City,Orbit City
+space_station.description,"The Orbit's centre, founded with it: the same base as a Capital (Credits, Science, housing, energy, mineral). Holds no buildings; its support districts orbit around it.","Yörüngenin merkezidir ve onunla birlikte kurulur. Capital District gibi Credits, Science, konut, Energy ve maden sağlar. Binalar destek district’lerinde bulunur."

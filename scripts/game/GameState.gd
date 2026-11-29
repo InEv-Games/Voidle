@@ -199,13 +199,12 @@ func unlock_advisor(advisor_id: String) -> void:
 	var c := CompanionDef.find(advisor_id)
 	if c == null or not has_node("/root/NewsFeed"):
 		return
-	var nf := get_node("/root/NewsFeed")
-	nf.post("%s joins your Agents." % c.display_name, nf.Kind.EVENT, c.bio, c.display_name)
+	if advisor_id != "bolo" or not NewsFeed.post_story("bolo_joins", {}, c.bio, c.display_name):
+		NewsFeed.post_story("agent_joins", {"agent": c.display_name}, c.bio, c.display_name)
 	# a notification, not a card over the objectives (10.11)
 	var ib := get_node_or_null("/root/Inbox")
 	if ib != null:
-		ib.call("post", "story:agent:" + advisor_id, "story", "population", "%s joins your Agents" % c.display_name,
-			"Open Agents to see their profile.", {"companions": true})
+		ib.call("post_story", "story:agent:" + advisor_id, "agent_joins", "population", {"companions": true}, {"agent": c.display_name})
 
 const MONTH_SEC := 20.0
 const CALENDAR_START_YEAR := 2465
@@ -307,7 +306,7 @@ func appoint_advisor(advisor_id: String, ministry_id: String = CHANCELLERY) -> v
 		get_node("/root/ProductionManager").call("_invalidate_income")
 	advisor_changed.emit(advisor_id)
 	if ministry_id == PRESS_ASSISTANT:
-		NewsFeed.post_press_statement("The press office is open.")
+		NewsFeed.post_story("press_office_open", {}, "", "", true)
 		save()
 
 # ── Starting Config (edit these to change new-game defaults) ─────────────────
@@ -646,7 +645,10 @@ func _process(delta: float) -> void:
 		play_seconds += delta
 		Excavations.tick()
 		if onboarding_stage == "done":
-			calendar_seconds += delta   # the colony's months, from the handover on
+			var previous_month := floori(calendar_seconds / MONTH_SEC)
+			advance_calendar(delta)
+			if floori(calendar_seconds / MONTH_SEC) != previous_month:
+				Trade.tick_market_events()
 	_autosave_timer += delta
 	if _autosave_timer >= AUTOSAVE_INTERVAL:
 		_autosave_timer = 0.0
@@ -655,6 +657,13 @@ func _process(delta: float) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE:
 		save()
+
+func advance_calendar(delta: float) -> void:
+	calendar_seconds += delta
+	if not active_advisor.is_empty() and not showcase_mode and (offline_pending or not NewsFeed.on_main_menu()):
+		var service: Dictionary = story_flags.get("advisor_service", {})
+		service[active_advisor] = float(service.get(active_advisor, 0.0)) + delta
+		story_flags["advisor_service"] = service
 
 static func has_save() -> bool:
 	if is_demo_build():
@@ -1121,7 +1130,7 @@ func run_offline() -> Dictionary:
 		Excavations.tick()
 		if onboarding_stage == "done":
 			var previous_month := floori(calendar_seconds / MONTH_SEC)
-			calendar_seconds += step
+			advance_calendar(step)
 			ColonyEvents.advance_offline(previous_month, floori(calendar_seconds / MONTH_SEC), event_reports)
 	for id: String in ids:
 		var d := Economy.payable_amount(id) - float(before[id])
@@ -1129,7 +1138,7 @@ func run_offline() -> Dictionary:
 			out["gains"][id] = d
 	out["sim"] = sim
 	out["months"] = int((calendar_seconds - cal0) / MONTH_SEC)
-	ColonyEvents.remember_welcome(out["gains"], event_reports)
+	ColonyEvents.remember_welcome(out["gains"], event_reports, calendar_seconds - cal0)
 	offline_pending = false
 	save()
 	return out

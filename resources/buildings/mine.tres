@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "mine"
-display_name = "Mine"
-description = "Extracts the world's mineral."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 200.0

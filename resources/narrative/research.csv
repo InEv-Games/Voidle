@@ -1,0 +1,313 @@
+text_id,text_en,text_tr
+root.name,Civilization Type 0,Tip 0 Medeniyet
+root.description,The heart of your civilization. In later civilizations this centre stands for the tree before it.,Medeniyet ağacının merkezi. Sonraki tiplerde bu nokta önceki ağacı temsil eder.
+civilization_studies.name,Civilization Studies,Medeniyet Çalışmaları
+civilization_studies.description,Chart the path from a planetary foothold to a civilization that can travel beyond its home.,Gezegendeki ilk yerleşimden ana dünyasının dışına çıkabilen bir medeniyete uzanan yolu çiz.
+rocketry.name,Rocketry,Roket Teknolojisi
+rocketry.description,Heavy-lift launch technology. Build a Spaceport in a Science District.,Ağır yük fırlatma teknolojisi. Science District’te Spaceport kur.
+orbital_assembly.name,Orbital Assembly,Yörünge Montajı
+orbital_assembly.description,"Assemble an Orbit from Spaceport launches: its Orbit City and five kinds of support district, each +10% to the whole planet. The road to the Moon goes through orbit.",Spaceport seferleriyle yörünge kur. Orbit City ve beş destek district türü gezegene katkı sağlar. Ay yolu yörüngeden geçer.
+lunar_program.name,Lunar Program,Ay Programı
+lunar_program.description,A lander that carries settlers to the Moon. It needs your Orbit first. Pick the Moon in the Local System view.,Yerleşimcileri Ay’a götüren iniş aracı. Önce yörüngeyi kur ve Yerel Sistem görünümünde Ay’ı seç.
+lunar_materials.name,Lunar Materials,Ay Malzemeleri
+lunar_materials.description,Study the Moon's deposits to develop lunar industry and prepare the final rocket.,Ay sanayisini geliştirmek ve son roketi hazırlamak için Ay yataklarını incele.
+moon_energy.name,Helium-3 Reactor,Helyum-3 Reaktörü
+moon_energy.description,Use Moonstone to fuel a reactor in a lunar Energy District.,Ay’daki Energy District’te Moonstone ile çalışan reaktör kur.
+moon_production.name,Cavern Refinery,Mağara Rafinerisi
+moon_production.description,"Turn Moonstone into Goods, Fuel and Rare Elements in a lunar Production District.","Ay’daki Production District’te Moonstone’u Goods, Fuel ve Rare Elements’e dönüştür."
+moon_trade.name,Low-Gravity Exchange,Düşük Yerçekimi Borsası
+moon_trade.description,Ship cargo from the Moon to earn Credits.,Credits kazanmak için Ay’dan kargo gönder.
+moon_population.name,Lunar Habitat Complex,Ay Yerleşim Kompleksi
+moon_population.description,"Add housing for 120,000 people in a lunar Residential District.",Ay’daki Residential District’e 120.000 kişilik konut kapasitesi ekle.
+moon_science.name,Lunar Sample Institute,Ay Numuneleri Enstitüsü
+moon_science.description,Study lunar samples in a Science District on the Moon.,Ay’daki Science District’te Ay numunelerini incele.
+advanced_planet_rocket.name,Advanced Planetary Rocket,Gelişmiş Gezegen Roketi
+advanced_planet_rocket.description,The rocket that takes you from your home world to a new planet. It needs the mineral mined on the Moon.,Ana dünyadan yeni bir gezegene götüren roket. Ay’da çıkarılan madene ihtiyaç duyar.
+start_production.name,Mining Operations,Madencilik Faaliyetleri
+start_production.description,"Production Districts. Surface Quarry, Ore Sorting Workshop and Warehouse need no research.","Production District’i açar. Surface Quarry, Ore Sorting Workshop ve Warehouse ek araştırma istemez."
+processing_basics.name,Basic Processing,Temel İşleme
+processing_basics.description,Factories that turn Ferrite into Goods.,Ferrite’ı Goods’a dönüştüren fabrikalar.
+fuel_processing.name,Fuel Processing,Yakıt İşleme
+fuel_processing.description,"Small-scale Fuel production, the first step towards rockets.",Küçük ölçekli Fuel üretimi. Roketlerin ilk adımı.
+dense_fuel.name,Dense Fuel,Yoğun Yakıt
+dense_fuel.description,Refineries that turn out Fuel in bulk.,Büyük ölçekte Fuel üreten rafineriler.
+fuel_process_efficiency.name,Fuel Processes,Yakıt İşleme Süreçleri
+fuel_process_efficiency.description,Tighter refining tolerances.,Rafineride daha hassas işleme.
+fuel_storage.name,Bulk Storage,Toplu Depolama
+fuel_storage.description,Storage Facilities: nine Warehouses' worth of room.,Dokuz Warehouse kadar alan veren Storage Facility.
+rare_processing.name,Rare Processing,Nadir Element İşleme
+rare_processing.description,Extract rare metals from bulk ore.,Cevherden nadir metal çıkar.
+rare_refining.name,Rare Refining,Nadir Element Rafinerisi
+rare_refining.description,Rare Metals in bulk.,Büyük ölçekte nadir metal üret.
+surface_excavation.name,Mining,Madencilik
+surface_excavation.description,Proper mines for the world's mineral.,Gezegenin madenini çıkarmak için maden ocakları.
+river_extraction.name,River Extraction,Nehir Madenciliği
+river_extraction.description,Sift river sediment for minerals. The district must stand on a River.,Maden için nehir tortusunu ele. District River üzerinde olmalı.
+deep_drilling.name,Deep Drilling,Derin Sondaj
+deep_drilling.description,Drills that reach through bedrock and storage for the ore they bring up.,Kayayı delen sondajlar ve çıkardıkları cevher için depolama.
+wonder_construction.name,Wonder Construction,Wonder İnşaatı
+wonder_construction.description,Build a Bureau so each City can commission a Wonder in one of its districts.,Bir büro kurarak her şehrin district’lerinden birinde Wonder inşa edebilmesini sağla.
+geothermal_drilling.name,Plains Manufacturing,Ova İmalatı
+geothermal_drilling.description,Process Ferrite into Goods at a factory on a Plain.,Plain üzerindeki fabrikada Ferrite’ı Goods’a dönüştür.
+volcanic_mining.name,Volcanic Mining,Volkanik Madencilik
+volcanic_mining.description,Use volcanic heat to process Ferrite into Fuel. The district must stand on a Volcanic Field.,Volkanik ısıyla Ferrite’tan Fuel üret. District Volcanic Field üzerinde olmalı.
+mantle_cracking.name,Mantle Cracking,Manto Kırma
+mantle_cracking.description,Crack the mantle for enormous mineral yields.,Yüksek miktarda maden için mantoyu parçala.
+extraction_efficiency.name,Extraction Efficiency,Çıkarım Verimliliği
+extraction_efficiency.description,Better drills and sorting at every mine.,Bütün madenlerde daha iyi delme ve ayırma.
+start_energy.name,Energy Operations,Enerji Faaliyetleri
+start_energy.description,Energy Districts. The Solar Array needs no research.,Energy District’i açar. Solar Array ek araştırma istemez.
+solar_matrix.name,Solar Matrix,Güneş Matriksi
+solar_matrix.description,Tracking solar fields.,Güneşi takip eden panel tarlaları.
+fusion_power.name,Fission Power,Fisyon Enerjisi
+fusion_power.description,Fuel-fired fission reactors.,Yakıtla çalışan fisyon reaktörleri.
+antimatter_power.name,Antimatter Power,Antimadde Enerjisi
+antimatter_power.description,"Annihilation plants, the top of the energy line.",Enerji dalının en güçlü santralleri.
+wind_power.name,Wind Power,Rüzgâr Enerjisi
+wind_power.description,A Wind Turbine needs a Mountain on a world with an atmosphere.,"Wind Turbine, atmosferi olan dünyada Mountain arazisine ihtiyaç duyar."
+tidal_power.name,Tidal Power,Gelgit Enerjisi
+tidal_power.description,Generators on the coast of a liquid sea. The district must stand on a Sea Coast.,Sıvı deniz kıyısındaki jeneratörler. District Sea Coast üzerinde olmalı.
+geothermal_power.name,River Hydropower,Nehir Hidroelektriği
+geothermal_power.description,Generate Energy from flowing water. The district must stand on a River.,Akan sudan Energy üret. District River üzerinde olmalı.
+solar_efficiency.name,Photovoltaics,Fotovoltaik
+solar_efficiency.description,Better solar cells.,Daha iyi güneş hücreleri.
+grid_efficiency.name,Superconducting Grid,Süperiletken Şebeke
+grid_efficiency.description,Fewer losses in the power lines.,Elektrik hatlarında daha az kayıp.
+emergency_response.name,Emergency Response,Acil Müdahale
+emergency_response.description,Use the grid to protect the colony during a major incident.,Majör olay sırasında koloniyi korumak için şebekeyi kullan.
+start_residential.name,Habitation Operations,Yerleşim Faaliyetleri
+start_residential.description,Residential Districts. Low-rise Housing needs no research.,Residential District’i açar. Low-rise Housing ek araştırma istemez.
+neighborhood_building.name,Habitat Blocks,Konut Blokları
+neighborhood_building.description,Standard housing blocks.,Standart konut blokları.
+civil_administration.name,Civil Administration,Sivil İdare
+civil_administration.description,Establish a government office and appoint a press assistant.,Hükûmet ofisi kur ve basın yardımcısı ata.
+high_rise.name,High-Rise Housing,Yüksek Katlı Konut
+high_rise.description,Dense apartment towers.,Yoğun yerleşime uygun apartman kuleleri.
+luxury_living.name,Luxury Living,Lüks Yaşam
+luxury_living.description,Premium spires.,Üst düzey konut kuleleri.
+housing_efficiency.name,Housing Efficiency,Konut Verimliliği
+housing_efficiency.description,Smarter cities house more people.,Planı iyileştirerek şehirde daha fazla kişiye yer aç.
+coastal_living.name,Mountain Terraces,Dağ Terasları
+coastal_living.description,Homes cut into the slopes. The district must stand on a Mountain.,Yamaçlara oyulmuş konutlar. District Mountain üzerinde olmalı.
+forest_living.name,Forest Homes,Orman Evleri
+forest_living.description,Homes among the trees. The district must stand on a Forest.,Ağaçlar arasında konut. District Forest üzerinde olmalı.
+desert_living.name,Desert Habitats,Çöl Yerleşkeleri
+desert_living.description,Shaded desert housing. The district must stand on a Desert.,Gölgelikli çöl konutları. District Desert üzerinde olmalı.
+civic_enterprise.name,Civic Enterprise,Sivil Girişim
+civic_enterprise.description,People without a job start small businesses.,Boştaki iş gücü küçük işletmeler kurar.
+free_research.name,Free Research,Serbest Araştırma
+free_research.description,"People without a job tinker, study and publish.",Boştaki iş gücü araştırma yapar ve sonuçları yayımlar.
+population_reserve.name,Production Reserve,Üretim Yedeği
+population_reserve.description,A spare workforce covers shifts and peaks.,Yedek iş gücü vardiyaları ve yoğun dönemleri karşılar.
+start_commercial.name,Commerce Operations,Ticaret Faaliyetleri
+start_commercial.description,Commercial Districts. The Market needs no research.,Commercial District’i açar. Market ek araştırma istemez.
+trade_access.name,Trade Access,Ticaret Erişimi
+trade_access.description,"Buy and sell. Prices rise as you buy and fall as you sell, then drift back.","Alım satımı aç. Aldıkça fiyat yükselir, sattıkça düşer. Zamanla referans fiyata yaklaşır."
+local_business.name,Local Business,Yerel İşletmeler
+local_business.description,Neighbourhood trade centres.,Mahalle ticaret merkezleri.
+lakeside_trade.name,Lakeside Trade,Göl Ticareti
+lakeside_trade.description,Markets by the lake. The district must stand on a Lakeside.,Göl kenarındaki pazarlar. District Lakeside üzerinde olmalı.
+glacier_trade.name,Tundra Trade,Tundra Ticareti
+glacier_trade.description,A trading post for cold settlements. The district must stand on Tundra.,Soğuk yerleşimler için ticaret noktası. District Tundra üzerinde olmalı.
+trade_networks.name,Trade Networks,Ticaret Ağları
+trade_networks.description,Trade Hubs link your Cities' markets.,Trade Hub şehirlerinin pazarlarını birbirine bağlar.
+commodity_markets.name,Commodity Markets,Emtia Piyasaları
+commodity_markets.description,Exchanges that trade Goods in bulk.,Goods’u büyük partiler hâlinde alıp satan borsalar.
+trade_automation.name,Trade Automation,Ticaret Otomasyonu
+trade_automation.description,Build a Trade Administration to run standing orders and sell storage overflow.,Otomatik emirler ve taşan stok satışı için Trade Administration kur.
+force_buy.name,Force Buy,Eksikleri Satın Al
+force_buy.description,"Short of a few materials? Buy exactly what a build is missing, paid in Credits, in one go.",İnşaatın eksik malzemelerini tek seferde Credits ile öde.
+harbor_trade.name,Rift Trade,Yarık Ticareti
+harbor_trade.description,A market at the geothermal fields. The district must stand on a Geothermal Rift.,Jeotermal sahalarda pazar. District Geothermal Rift üzerinde olmalı.
+trade_efficiency.name,Trade Efficiency,Ticaret Verimliliği
+trade_efficiency.description,"Lower tariffs, more business.","Daha düşük tarifeler, daha çok ticaret."
+start_science.name,Research Operations,Araştırma Faaliyetleri
+start_science.description,Science Districts. The Field Lab needs no research.,Science District’i açar. Field Lab ek araştırma istemez.
+field_research.name,Research Labs,Araştırma Laboratuvarları
+field_research.description,Proper research labs.,Daha donanımlı araştırma laboratuvarları.
+science_efficiency.name,Science Efficiency,Bilim Verimliliği
+science_efficiency.description,Fund the universities.,Üniversiteleri finanse et.
+advanced_research.name,Advanced Research,İleri Araştırma
+advanced_research.description,Dedicated research institutes.,Araştırmaya ayrılmış enstitüler.
+particle_physics.name,Particle Physics,Parçacık Fiziği
+particle_physics.description,Accelerators fed with Rare Metals.,Rare Metals ile çalışan hızlandırıcılar.
+mountain_optics.name,Volcanology,Volkanoloji
+mountain_optics.description,Monitor tremors and volcanic activity. The district must stand on a Volcanic Field.,Sarsıntıları ve volkanik etkinliği izle. District Volcanic Field üzerinde olmalı.
+forest_research.name,Geothermal Research,Jeotermal Araştırma
+forest_research.description,Study heat and gases rising through the crust. The district must stand on a Geothermal Rift.,Kabuktan yükselen ısıyı ve gazları incele. District Geothermal Rift üzerinde olmalı.
+desert_research.name,Desert Research,Çöl Araştırması
+desert_research.description,Research stations in the open desert. The district must stand on a Desert.,Açık çölde araştırma istasyonları. District Desert üzerinde olmalı.
+public_administration.name,Public Administration,Kamu İdaresi
+public_administration.description,The Capital's offices: settlement planning and recycling.,Capital’da yerleşim planlaması ve geri dönüşüm ofisleri.
+settlement_layout.name,Settlement Layout,Yerleşim Düzeni
+settlement_layout.description,"Plan, rearrange and move settlements.","Yerleşimleri planla, düzenle ve taşı."
+construction_management.name,Construction Management,İnşaat Yönetimi
+construction_management.description,A planning office for big builds.,Büyük inşaatlar için planlama ofisi.
+recycling.name,Recycling,Geri Dönüşüm
+recycling.description,Recover more of the Credits and materials spent on demolished structures. Level 1 refunds 65%. Level 2 refunds 75%.,"Yıkılan yapıların Credits ve malzemelerinden daha fazlasını geri al. Seviye 1 %65, Seviye 2 %75 iade eder."
+cluster_planning.name,Cluster Planning,Küme Planlaması
+cluster_planning.description,Districts that stand together work together.,District’ler birlikte kurulduğunda birlikte çalışır.
+independent_centers.name,Independent Centres,Bağımsız Merkezler
+independent_centers.description,Remote districts learn to stand on their own.,Uzak district’lerin kendi başına çalışmasını sağla.
+cross_networks.name,Mixed Networks,Karma Ağlar
+cross_networks.description,"Science and trade, housing and science, energy and industry help each other.","Science, ticaret, konut, enerji ve sanayi bağlantı kurar."
+bulk_haulage.name,Bulk Haulage,Toplu Taşımacılık
+bulk_haulage.description,"Bigger carts, fewer trips.",Büyük arabalarla daha az sefer.
+heat_recovery.name,Heat Recovery,Isı Geri Kazanımı
+heat_recovery.description,Reuse the refinery's waste heat in the fuel lines.,Rafinerinin atık ısısını yakıt hatlarında yeniden kullan.
+load_balancing.name,Load Balancing,Yük Dengeleme
+load_balancing.description,"Spread the load, waste less.",Yükü hatlara yayarak kaybı azalt.
+peer_review.name,Peer Review,Hakem Değerlendirmesi
+peer_review.description,"Better papers, fewer dead ends.",Çalışmaları yayımdan önce meslektaşlara incelet.
+market_stalls.name,Market Stalls,Pazar Tezgâhları
+market_stalls.description,Small traders fill every corner.,Küçük esnaf sokağın her köşesine yayılır.
+zoning.name,Zoning,İmar Düzeni
+zoning.description,"Room for everyone, by plan.",Konut için planlı yer ayır.
+district_charter.name,District Charter,District Yetkisi
+district_charter.description,Every City can support one additional district.,Her şehir bir district daha destekleyebilir.
+urban_planning.name,Urban Planning,Şehir Planlaması
+urban_planning.description,Plan the neighbourhoods together.,Mahalleleri birlikte planla.
+materials_science.name,Materials Science,Malzeme Bilimi
+materials_science.description,"What the labs learn, the mines use, and the other way round.",Laboratuvarlar ve maden ekipleri bulgularını paylaşır.
+smart_homes.name,Smart Districts,Akıllı District’ler
+smart_homes.description,Districts that plan their power together.,Elektrik kullanımını birlikte planlayan district’ler.
+civilization_1_root.name,Civilization Type 1,Tip 1 Medeniyet
+civilization_1_root.description,The next civilization. Reached by the final rocket. Double-click to look at its research.,Son roketle ulaşılan medeniyet. Araştırmaları görmek için çift tıkla.
+orbital_storage.name,Orbital Storage,Yörünge Depolaması
+orbital_storage.description,Civilization Type 1: fuel tanks in orbit.,Tip 1 medeniyet. Yörüngede yakıt tankları.
+research_t1_subtype_energy.name,Energy City Roles,Enerji Şehri Rolleri
+research_t1_subtype_energy.description,Civilization Type 1: special districts of Energy Cities.,Tip 1 medeniyette Enerji şehirlerine özgü district türleri.
+research_t1_subtype_production.name,Production City Roles,Üretim Şehri Rolleri
+research_t1_subtype_production.description,Civilization Type 1: special districts of Production Cities.,Tip 1 medeniyette Üretim şehirlerine özgü district türleri.
+research_t1_subtype_science.name,Science City Roles,Bilim Şehri Rolleri
+research_t1_subtype_science.description,Civilization Type 1: special districts of Science Cities.,Tip 1 medeniyette Bilim şehirlerine özgü district türleri.
+research_t1_subtype_residential.name,Residential City Roles,Yerleşim Şehri Rolleri
+research_t1_subtype_residential.description,Civilization Type 1: special districts of Residential Cities.,Tip 1 medeniyette Yerleşim şehirlerine özgü district türleri.
+research_t1_subtype_commercial.name,Commercial City Roles,Ticaret Şehri Rolleri
+research_t1_subtype_commercial.description,Civilization Type 1: special districts of Commercial Cities.,Tip 1 medeniyette Ticaret şehirlerine özgü district türleri.
+civilization_0_tree.name,Civilization Type 0,Tip 0 Medeniyet
+civilization_0_tree.description,This node represents all research in Civilization Type 0. Double-click to open that tree. Buy it to complete any missing research at once.,Bu düğüm Tip 0 medeniyetindeki bütün araştırmaları temsil eder. Ağacı açmak için çift tıkla. Eksik araştırmaları tek seferde tamamlamak için satın al.
+terrain_mountain.name,Mountain,Dağ
+terrain_plain.name,Plain,Ova
+terrain_forest.name,Forest,Orman
+terrain_seacoast.name,Sea coast,Deniz Kıyısı
+terrain_lakeside.name,Lakeside,Göl Kıyısı
+terrain_river.name,River,Nehir
+terrain_desert.name,Desert,Çöl
+terrain_tundra.name,Tundra,Tundra
+terrain_volcanic.name,Volcanic field,Volkanik Saha
+terrain_geothermal.name,Geothermal rift,Jeotermal Yarık
+terrain_wind.name,Windy region,Rüzgârlı Bölge
+terrain_ruins.name,Old ruins,Eski Kalıntılar
+terrain_crater.name,Crater,Krater
+terrain_caves.name,Caves,Mağaralar
+terrain_ion_storm.name,Ion storm region,İyon Fırtınası Bölgesi
+root.effect,Starting technologies,Başlangıç teknolojileri
+civilization_studies.effect,Introduces the colony calendar and Civilization Type,Koloni takvimini ve medeniyet tipi göstergesini açar
+rocketry.effect,Unlocks Spaceport,Uzay Limanı açılır
+orbital_assembly.effect,Unlocks the Orbit: Orbit City and its support districts,Orbit City ve yörünge destek district’lerini açar
+lunar_program.effect,Unlocks the Moon lander,Ay iniş aracını açar
+lunar_materials.effect,Required for the five lunar building researches and the final rocket,Beş Ay binasının araştırması ve son roket için gerekir
+moon_energy.effect,Unlocks Helium-3 Reactor (Moon only),Helyum-3 Reaktörü açılır (Ay)
+moon_production.effect,Unlocks Cavern Refinery (Moon only),Mağara Rafinerisi açılır (Ay)
+moon_trade.effect,Unlocks Low-Gravity Exchange (Moon only),Düşük Yerçekimi Borsası açılır (Ay)
+moon_population.effect,Unlocks Lunar Habitat Complex (Moon only),Ay Yerleşim Kompleksi açılır (Ay)
+moon_science.effect,Unlocks Lunar Sample Institute (Moon only),Ay Numuneleri Enstitüsü açılır (Ay)
+advanced_planet_rocket.effect,Unlocks the final rocket,Son roketi açar
+start_production.effect,Unlocks Production Districts,Production District’i açar
+processing_basics.effect,Unlocks Goods Factory,Goods Fabrikası açılır
+fuel_processing.effect,"Unlocks Compact Fuel Workshop, Fuel access",Küçük Yakıt Atölyesi ve Fuel erişimini açar
+dense_fuel.effect,Unlocks Fuel Refinery,Yakıt Rafinerisi açılır
+fuel_process_efficiency.effect,+10% Fuel output per level,Seviye başına Fuel üretimi +%10
+fuel_storage.effect,Storage Facility,Depolama Tesisi
+rare_processing.effect,"Unlocks Rare Metal Forge, Rare access",Nadir Metal Ocağı ve Rare erişimini açar
+rare_refining.effect,Unlocks Rare Metal Refinery,Nadir Metal Rafinerisi açılır
+surface_excavation.effect,Unlocks Mine,Maden Ocağı açılır
+river_extraction.effect,Unlocks River Extractor,Nehir Çıkarıcısı açılır
+deep_drilling.effect,Unlocks Deep Drill and Storage Facility,Derin Sondaj ve Depolama Tesisi açılır
+wonder_construction.effect,Unlocks Wonder Construction Bureau,Wonder İnşaat Bürosu açılır
+geothermal_drilling.effect,Unlocks Plains Factory,Ova Fabrikası açılır
+volcanic_mining.effect,Unlocks Volcanic Mine,Volkanik Maden açılır
+mantle_cracking.effect,Unlocks Mantle Cracker,Manto Kırıcı açılır
+extraction_efficiency.effect,+10% Raw output per level,Seviye başına ham madde üretimi +%10
+start_energy.effect,Unlocks Energy Districts,Energy District’i açar
+solar_matrix.effect,Unlocks Solar Matrix,Güneş Matriksi açılır
+fusion_power.effect,Unlocks Fission Reactor,Fisyon Reaktörü açılır
+antimatter_power.effect,Unlocks Antimatter Plant,Antimadde Santrali açılır
+wind_power.effect,Unlocks Wind Turbine,Rüzgâr Türbini açılır
+tidal_power.effect,Unlocks Tidal Generator,Gelgit Jeneratörü açılır
+geothermal_power.effect,Unlocks River Hydro Plant,Nehir Hidroelektrik Santrali açılır
+solar_efficiency.effect,+10% Solar output per level,Seviye başına güneş enerjisi üretimi +%10
+grid_efficiency.effect,−5% energy use per level,Seviye başına enerji kullanımı −%5
+emergency_response.effect,Unlocks Emergency Response Center,Acil Müdahale Merkezi açılır
+start_residential.effect,Unlocks Residential Districts,Residential District’i açar
+neighborhood_building.effect,Unlocks Habitat Block,Konut Bloğu açılır
+civil_administration.effect,Unlocks Civil Administration,Sivil İdare açılır
+high_rise.effect,Unlocks Apartment Towers,Apartman Kuleleri açılır
+luxury_living.effect,Unlocks Luxury Spires,Lüks Kuleler açılır
+housing_efficiency.effect,+10% housing from buildings per level,Seviye başına binaların sağladığı konut +%10
+coastal_living.effect,Unlocks Mountain Terraces,Dağ Terasları açılır
+forest_living.effect,Unlocks Forest Homes,Orman Evleri açılır
+desert_living.effect,Unlocks Desert Habitat,Çöl Yerleşkesi açılır
+civic_enterprise.effect,Idle population earns Credits,Boştaki nüfus Credits kazanır
+free_research.effect,Idle population earns Science,Boştaki nüfus Science kazanır
+population_reserve.effect,Raw and processed output +2% per full 10% idle population (max +20%),"Boştaki nüfusun her tam %10’u, ham ve işlenmiş üretime +%2 verir. Üst sınır +%20."
+start_commercial.effect,Unlocks Commercial Districts,Commercial District’i açar
+trade_access.effect,Manual trade,Elle alım satım
+local_business.effect,Unlocks Local Trade Center,Yerel Ticaret Merkezi açılır
+lakeside_trade.effect,Unlocks Lakeside Market,Göl Pazarı açılır
+glacier_trade.effect,Unlocks Tundra Exchange,Tundra Borsası açılır
+trade_networks.effect,Unlocks Trade Hub,Ticaret Merkezi açılır
+commodity_markets.effect,Unlocks Commodity Exchange,Emtia Borsası açılır
+trade_automation.effect,Unlocks Trade Administration,Ticaret İdaresi açılır
+force_buy.effect,"Force-buy a build's missing materials (click the build-list row, or F)",Eksik inşa malzemelerini yapı listesinden veya F tuşuyla satın al
+harbor_trade.effect,Unlocks Rift Market,Yarık Pazarı açılır
+trade_efficiency.effect,+10% produced Credits per level,Seviye başına Credits üretimi +%10
+start_science.effect,Unlocks Science Districts,Science District’i açar
+field_research.effect,Unlocks Research Lab,Araştırma Laboratuvarı açılır
+science_efficiency.effect,+10% Science per level,Seviye başına Science üretimi +%10
+advanced_research.effect,Unlocks Research Institute,Araştırma Enstitüsü açılır
+particle_physics.effect,Unlocks Particle Accelerator,Parçacık Hızlandırıcısı açılır
+mountain_optics.effect,Unlocks Volcanic Observatory,Volkanik Gözlemevi açılır
+forest_research.effect,Unlocks Rift Research Station,Yarık Araştırma İstasyonu açılır
+desert_research.effect,Unlocks Desert Research Station,Çöl Araştırma İstasyonu açılır
+public_administration.effect,Opens the Administration branch (no building of its own),İdare dalını açar
+settlement_layout.effect,Move districts and buildings,District ve binaları taşı
+construction_management.effect,Construction Office (coming later),İnşaat Ofisi ileride açılır
+recycling.effect,65% refund at level 1 and 75% at level 2,"Seviye 1’de %65, Seviye 2’de %75 iade"
+cluster_planning.effect,Same-kind neighbour bonus ×1.1 per level,"Seviye başına aynı tür komşuluk bonusu ×1,1"
+independent_centers.effect,+0.1x to a distance bonus per level,"Seviye başına uzaklık bonusu +0,1×"
+cross_networks.effect,Linked districts in the Near band grant half the same-kind bonus,Yakın kademedeki bağlı district’ler aynı tür komşuluk bonusunun yarısını verir
+bulk_haulage.effect,+5% Raw output,Ham madde üretimi +%5
+heat_recovery.effect,+5% Fuel output,Fuel üretimi +%5
+load_balancing.effect,−3% energy use,Enerji kullanımı −%3
+peer_review.effect,+5% Science,Science üretimi +%5
+market_stalls.effect,+5% produced Credits,Credits üretimi +%5
+zoning.effect,+5% housing from buildings,Binaların sağladığı konut +%5
+district_charter.effect,+1 district slot per City,Şehir başına +1 district yuvası
+urban_planning.effect,Proximity and centre bonuses +5%,Yakınlık ve merkez bonusları +%5
+terrain_mountain.effect,Bonuses from Mountain ×1.1 per level,"Dağ bonusu seviye başına ×1,1"
+terrain_plain.effect,Bonuses from Plain ×1.1 per level,"Ova bonusu seviye başına ×1,1"
+terrain_forest.effect,Bonuses from Forest ×1.1 per level,"Orman bonusu seviye başına ×1,1"
+terrain_seacoast.effect,Bonuses from Sea coast ×1.1 per level,"Deniz Kıyısı bonusu seviye başına ×1,1"
+terrain_lakeside.effect,Bonuses from Lakeside ×1.1 per level,"Göl Kıyısı bonusu seviye başına ×1,1"
+terrain_river.effect,Bonuses from River ×1.1 per level,"Nehir bonusu seviye başına ×1,1"
+terrain_desert.effect,Bonuses from Desert ×1.1 per level,"Çöl bonusu seviye başına ×1,1"
+terrain_tundra.effect,Bonuses from Tundra ×1.1 per level,"Tundra bonusu seviye başına ×1,1"
+terrain_volcanic.effect,Bonuses from Volcanic field ×1.1 per level,"Volkanik Saha bonusu seviye başına ×1,1"
+terrain_geothermal.effect,Bonuses from Geothermal rift ×1.1 per level,"Jeotermal Yarık bonusu seviye başına ×1,1"
+terrain_wind.effect,Bonuses from Windy region ×1.1 per level,"Rüzgârlı Bölge bonusu seviye başına ×1,1"
+terrain_ruins.effect,Bonuses from Old ruins ×1.1 per level,"Eski Kalıntılar bonusu seviye başına ×1,1"
+terrain_crater.effect,Bonuses from Crater ×1.1 per level,"Krater bonusu seviye başına ×1,1"
+terrain_caves.effect,Bonuses from Caves ×1.1 per level,"Mağaralar bonusu seviye başına ×1,1"
+terrain_ion_storm.effect,Bonuses from Ion storm region ×1.1 per level,"İyon Fırtınası Bölgesi bonusu seviye başına ×1,1"
+materials_science.effect,"+3% Raw output, +3% Science",Ham madde ve Science üretimi +%3
+smart_homes.effect,"Same-kind neighbour bonus ×1.03, −2% energy use","Aynı tür komşuluk bonusu ×1,03, enerji kullanımı −%2"
+civilization_1_root.effect,Civilization Type 1 research,Tip 1 medeniyet araştırması
+civilization_0_tree.effect,Buyout: all missing Civilization Type 0 research,Tip 0’daki eksik araştırmaları tamamlar
+research_t1_subtype_energy.effect,Unlocks Energy special district types,Enerji şehrinin özel district’lerini açar
+research_t1_subtype_production.effect,Unlocks Production special district types,Üretim şehrinin özel district’lerini açar
+research_t1_subtype_science.effect,Unlocks Science special district types,Bilim şehrinin özel district’lerini açar
+research_t1_subtype_residential.effect,Unlocks Residential special district types,Yerleşim şehrinin özel district’lerini açar
+research_t1_subtype_commercial.effect,Unlocks Commercial special district types,Ticaret şehrinin özel district’lerini açar
+orbital_storage.effect,Orbital Fuel Tank,Yörünge Yakıt Tankı

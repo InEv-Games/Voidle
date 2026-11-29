@@ -56,10 +56,21 @@ var _step := 1
 var _reached := 1          # the furthest step opened so far (the trail lets you back to it)
 const STEPS := 3
 ## The trail's names, one per step.
-const STEP_NAMES := ["CIVILIZATION TYPE", "START WORLD", "COLONY SETUP"]
+const STEP_NAMES := ["new_game.civilization", "new_game.world", "new_game.setup"]
 var _crumb_btns: Array[Button] = []
 
 func _ready() -> void:
+	($Center/Box/Pages/Steps/Civ/CivHead as Label).text = Narrative.ui("new_game.civilization")
+	($Center/Box/Pages/Steps/Start/WorldHead as Label).text = Narrative.ui("new_game.world")
+	($Center/Box/Pages/Steps/Start/MoonHead as Label).text = Narrative.ui("new_game.moon")
+	($Center/Box/Pages/Steps/Rest/PlanetHead as Label).text = Narrative.ui("new_game.planet")
+	_leader_edit.placeholder_text = Narrative.ui("new_game.leader_name")
+	_colony_edit.placeholder_text = Narrative.ui("new_game.colony_name")
+	_name_edit.placeholder_text = Narrative.ui("new_game.world_name")
+	_assist.label_text = Narrative.ui("new_game.assist")
+	_ok.label_text = Narrative.ui("new_game.begin")
+	_next.label_text = Narrative.ui("button.next")
+	_back.label_text = Narrative.ui("button.back")
 	_hero_close = $Center/Box/Head/Close
 	_hero_close.pressed.connect(close)
 	# a click on the dim background no longer closes it (revision 12.11: the
@@ -125,8 +136,8 @@ func _on_civ(v: float) -> void:
 	var n := clampi(int(v), 0, SessionPrep.CIV_ORDER.size() - 1)
 	var id := String(SessionPrep.CIV_ORDER[n])
 	var d: Array = SessionPrep.CIVS[id]
-	var open_now := bool(d[3])
-	_civ_name.text = String(d[0])
+	var open_now := bool(d[1])
+	_civ_name.text = Narrative.ui("start.%s.title" % id)
 	_civ_name.modulate = Color.WHITE if open_now else Color(1, 1, 1, 0.55)
 	_show_description(_civ_info, _info_of(SessionPrep.CIVS, id, open_now))
 	if open_now:
@@ -169,7 +180,7 @@ func _build_civ() -> void:
 		l.text = str(i)
 		l.theme_type_variation = &"SubLabel"
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var open_now := bool(SessionPrep.CIVS[String(SessionPrep.CIV_ORDER[i])][3])
+		var open_now := bool(SessionPrep.CIVS[String(SessionPrep.CIV_ORDER[i])][1])
 		l.add_theme_color_override(&"font_color", CIV_OPEN if open_now else CIV_LOCKED)
 		scale_row.add_child(l)
 	_civ_slider.resized.connect(_place_civ_scale)
@@ -188,12 +199,13 @@ func _build_civ() -> void:
 ## LOCKED tag up front kept players from clicking); "Locked." once clicked.
 func _info_of(defs: Dictionary, id: String, open_now: bool, clicked := true) -> String:
 	var dim := UIStyle.hex(&"text_subtle")
-	var description := "[color=#%s]%s[/color]" % [dim, String(defs[id][2])]
+	var content := Narrative.ui("start.%s.description" % id)
+	var description := "[color=#%s]%s[/color]" % [dim, content]
 	if open_now or not clicked:
 		return description
 	if defs == SessionPrep.WORLDS and SettingsManager.unlocked_starts.has(id):
-		return "[color=#%s]Unlocked. Starting here comes in a later build.[/color]\n%s" % [dim, description]
-	return "[color=#%s]Locked.[/color]  %s" % [UIStyle.hex(&"bad"), description]
+		return "[color=#%s]%s[/color]\n%s" % [dim, Narrative.ui("new_game.unlocked_later"), description]
+	return "[color=#%s]%s[/color]  %s" % [UIStyle.hex(&"bad"), Narrative.ui("new_game.locked"), description]
 
 func _show_description(label: RichTextLabel, description: String) -> void:
 	if label.text != description:
@@ -209,8 +221,9 @@ func _add_row(row: HBoxContainer, key: String, defs: Dictionary, order: Array, l
 				else IconButton.Variant.DEFAULT
 	for id: String in order:
 		var d: Array = defs[id]
-		var open_now := bool(d[3]) and (defs != SessionPrep.WORLDS or SessionPrep._world_open(id))
-		var b := IconButton.create(String(d[0]), String(d[1]), IconButton.Variant.DEFAULT)
+		var open_now := bool(d[1]) and (defs != SessionPrep.WORLDS or SessionPrep._world_open(id))
+		var title := Narrative.ui("start.%s.title" % id)
+		var b := IconButton.create(title, String(d[0]), IconButton.Variant.DEFAULT)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if not open_now:
 			b.modulate = Color(1, 1, 1, 0.8)
@@ -249,12 +262,12 @@ func _build_start() -> void:
 
 func _build_logos() -> void:
 	if GameState.demo_build:
-		_logo.add_icon_item(UIIcons.get_icon("flag"), "LOGO LOCKED")
+		_logo.add_icon_item(UIIcons.get_icon("flag"), Narrative.ui("new_game.no_logo_demo"))
 		_logo.select(0)
-		_logo.tooltip_text = "Colony logo selection is locked in the demo."
+		_logo.tooltip_text = Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.new_game.logo_locked")
 		_logo.disabled = true
 		return
-	_logo.add_icon_item(UIIcons.get_icon("flag"), "No logo")
+	_logo.add_icon_item(UIIcons.get_icon("flag"), Narrative.ui("new_game.no_logo"))
 	_logo.set_item_metadata(0, "")
 	for id: String in SessionPrep.COLONY_LOGOS:
 		_logo.add_icon_item(UIIcons.get_icon(id), String(SessionPrep.COLONY_LOGOS[id]))
@@ -264,10 +277,8 @@ func _build_logos() -> void:
 # ── The buttons and the steps ────────────────────────────────────────────────
 
 func _assist_tip() -> void:
-	if bool(_choice["placement_assist"]):
-		TooltipManager.show_tip("Placement assist on", "The tutorial marks one site for each City and district you build.")
-	else:
-		TooltipManager.show_tip("Placement assist off", "Choose any valid site for your City and districts during the tutorial.")
+	var key := "new_game.assist_on" if bool(_choice["placement_assist"]) else "new_game.assist_off"
+	TooltipManager.show_tip(Narrative.ui(key), Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip." + key))
 
 func _build_buttons() -> void:
 	_assist.mouse_entered.connect(func() -> void:
@@ -318,7 +329,7 @@ func _build_crumbs() -> void:
 			sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_crumbs.add_child(sep)
 		var b := Button.new()
-		b.text = String(STEP_NAMES[i])
+		b.text = Narrative.ui(String(STEP_NAMES[i]))
 		b.theme_type_variation = UIStyle.FLAT
 		b.focus_mode = Control.FOCUS_NONE
 		var step := i + 1

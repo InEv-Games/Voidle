@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1")
 building_id = "communications_station"
-display_name = "Communications Station"
-description = "Receives news and transmissions for the colony."
 allowed_poi_types = Array[int]([0])
 base_cost = 200.0
 max_per_planet = 1

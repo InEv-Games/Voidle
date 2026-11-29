@@ -34,153 +34,145 @@ const GUIDED_STEPS: Array = [
 		"type":  "narr",
 		"pages": [
 			[
-				"Year 2387. Your ark made it, barely.",
-				"You are the Governor of a fragile new colony.",
+				"legacy_guide.line.01",
+				"legacy_guide.line.02",
 			],
 			[
-				"First: choose where your Capital will stand.",
-				"Coasts and lowlands make a richer city.",
+				"legacy_guide.line.03",
+				"legacy_guide.line.04",
 			],
 		],
 	},
 	{
 		"type":        "action",
-		"instruction": "Pick a site on the planet  →  Name your Capital",
+		"instruction": "legacy_guide.action.1",
 		"targets":     [{"type": "district", "id": DISTRICT_CITY}],
 		"reward_credits": 0.0,
 		"reward_science": 0.0,
-		"reward_text":   "Capital founded",
 	},
 	{
 		"type":  "narr",
 		"pages": [
 			[
-				"The Capital rises.",
-				"Give your people homes: a Residential District.",
+				"legacy_guide.line.05",
+				"legacy_guide.line.06",
 			],
 		],
 	},
 	{
 		"type":        "action",
-		"instruction": "Place a Residential District  →  Build  →  Low-rise Housing",
+		"instruction": "legacy_guide.action.2",
 		"targets": [
 			{"type": "district", "id": DISTRICT_RESIDENTIAL},
 			{"type": "building", "id": "low_rise_housing"},
 		],
 		"reward_credits": 250.0,
 		"reward_science": 0.0,
-		"reward_text":   "+250 credits",
 	},
 	{
 		"type":  "narr",
 		"pages": [
 			[
-				"They need work, and you need credits.",
-				"Open a Market in a Commercial District.",
+				"legacy_guide.line.07",
+				"legacy_guide.line.08",
 			],
 		],
 	},
 	{
 		"type":        "action",
-		"instruction": "Place a Commercial District  →  Build  →  Market",
+		"instruction": "legacy_guide.action.3",
 		"targets": [
 			{"type": "district", "id": DISTRICT_COMMERCIAL},
 			{"type": "building", "id": "commercial"},
 		],
 		"reward_credits": 250.0,
 		"reward_science": 0.0,
-		"reward_text":   "+250 credits",
 	},
 	{
 		"type":  "narr",
 		"pages": [
 			[
-				"Trade runs on power.",
-				"Build a Solar Array in an Energy District.",
+				"legacy_guide.line.09",
+				"legacy_guide.line.10",
 			],
 		],
 	},
 	{
 		"type":        "action",
-		"instruction": "Place an Energy District  →  Build  →  Solar Array",
+		"instruction": "legacy_guide.action.4",
 		"targets": [
 			{"type": "district", "id": DISTRICT_GENERATOR},
 			{"type": "building", "id": "solar_panel"},
 		],
 		"reward_credits": 300.0,
 		"reward_science": 0.0,
-		"reward_text":   "+300 credits",
 	},
 	{
 		"type":  "narr",
 		"pages": [
 			[
-				"Districts grow by level: more income, +2 building slots.",
-				"The Capital District leads: level it up first.",
+				"legacy_guide.line.11",
+				"legacy_guide.line.12",
 			],
 		],
 	},
 	{
 		"type":        "action",
-		"instruction": "Open the City  →  Capital District  →  LEVEL UP",
+		"instruction": "legacy_guide.action.5",
 		"targets":     [{"type": "district_upgrade"}],
 		"reward_credits": 400.0,
 		"reward_science": 10.0,
-		"reward_text":   "+400 credits  +10 sci",
 	},
 	{
 		"type":  "narr",
 		"pages": [
 			[
-				"Enough district levels let the whole City grow.",
-				"Open the City and press CITY LEVEL UP for room for more districts.",
+				"legacy_guide.line.13",
+				"legacy_guide.line.14",
 			],
 		],
 	},
 	{
 		"type":        "action",
-		"instruction": "Open the City  →  Press  CITY LEVEL UP",
+		"instruction": "legacy_guide.action.6",
 		"targets":     [{"type": "city_level_up"}],
 		"reward_credits": 500.0,
 		"reward_science": 0.0,
-		"reward_text":   "+500 credits",
 	},
 	{
 		"type":  "narr",
 		"pages": [
 			[
-				"Knowledge keeps a colony alive.",
-				"Build a Field Lab in a Science District.",
+				"legacy_guide.line.15",
+				"legacy_guide.line.16",
 			],
 		],
 	},
 	{
 		"type":        "action",
-		"instruction": "Place a Science District  →  Build  →  Field Lab",
+		"instruction": "legacy_guide.action.7",
 		"targets": [
 			{"type": "district", "id": DISTRICT_SCIENCE},
 			{"type": "building", "id": "field_observatory"},
 		],
 		"reward_credits": 0.0,
 		"reward_science": 25.0,
-		"reward_text":   "+25 sci",
 	},
 	{
 		"type":  "narr",
 		"pages": [
 			[
-				"Raw resources lie beneath the surface.",
-				"Research Mining Operations in the Upgrade Tree.",
+				"legacy_guide.line.17",
+				"legacy_guide.line.18",
 			],
 		],
 	},
 	{
 		"type":        "action",
-		"instruction": "Open  ✦ Upgrade Tree  →  Research  Mining Operations",
+		"instruction": "legacy_guide.action.8",
 		"targets":     [{"type": "skill", "id": "start_production"}],
 		"reward_credits": 500.0,
 		"reward_science": 0.0,
-		"reward_text":   "+500 credits",
 		"finale":        true,
 	},
 ]
@@ -194,111 +186,97 @@ const QUESTS := [
 	# ── Tutorial-equivalent quests ──────────────────────────────────────────────
 	{
 		"id":           "first_residents",
-		"title":        "First Residents",
-		"desc":         "Place a Residential District and build Low-rise Housing.",
+
 		"sub_steps":    [
 			{"type": "district", "target": DISTRICT_RESIDENTIAL},
 			{"type": "building", "target": "low_rise_housing"},
 		],
 		"reward_credits": 250.0,
 		"reward_science": 0.0,
-		"reward_text":  "+250 credits",
 	},
 	{
 		"id":           "open_for_business",
-		"title":        "Open for Business",
-		"desc":         "Place a Commercial District and build a Market.",
+
 		"sub_steps":    [
 			{"type": "district", "target": DISTRICT_COMMERCIAL},
 			{"type": "building", "target": "commercial"},
 		],
 		"reward_credits": 250.0,
 		"reward_science": 0.0,
-		"reward_text":  "+250 credits",
 	},
 	{
 		"id":           "power_grid",
-		"title":        "Power Grid",
-		"desc":         "Place an Energy District and build a Solar Array.",
+
 		"sub_steps":    [
 			{"type": "district", "target": DISTRICT_GENERATOR},
 			{"type": "building", "target": "solar_panel"},
 		],
 		"reward_credits": 300.0,
 		"reward_science": 0.0,
-		"reward_text":  "+300 credits",
 	},
 	{
 		"id":           "district_upgrade",
-		"title":        "Expand the Grid",
-		"desc":         "Raise the Capital District to Lv 2.",
+
 		"sub_steps":    [{"type": "district_upgrade"}],
 		"reward_credits": 400.0,
 		"reward_science": 10.0,
-		"reward_text":  "+400 credits  +10 sci",
 	},
 	{
 		"id":           "city_level_up",
-		"title":        "Growing City",
-		"desc":         "Raise your City to Level 2.",
+
 		"sub_steps":    [{"type": "city_level_up"}],
 		"reward_credits": 300.0,
 		"reward_science": 0.0,
-		"reward_text":  "+300 credits",
 	},
 	{
 		"id":           "research_wing",
-		"title":        "Research Wing",
-		"desc":         "Place a Science District and build a Field Lab.",
+
 		"sub_steps":    [
 			{"type": "district", "target": DISTRICT_SCIENCE},
 			{"type": "building", "target": "field_observatory"},
 		],
 		"reward_credits": 0.0,
 		"reward_science": 25.0,
-		"reward_text":  "+25 sci",
 	},
 	{
 		"id":           "mining_ops",
-		"title":        "Mining Operations",
-		"desc":         "Research Mining Operations in the Upgrade Tree.",
+
 		"sub_steps":    [{"type": "skill", "target": "start_production"}],
 		"reward_credits": 500.0,
 		"reward_science": 0.0,
-		"reward_text":  "+500 credits",
 	},
 	# ── The road to Civilization 1 (GDD §16, §20) — no economic rewards ──────────
-	{"id": "fuel", "title": "Fuel for the Journey", "desc": "Research Fuel Processing and make or buy Fuel.",
-		"reward_credits": 300.0, "reward_science": 100.0, "reward_text": "+300 credits  +100 sci",
+	{"id": "fuel",
+		"reward_credits": 300.0, "reward_science": 100.0,
 		"sub_steps": [{"type": "skill", "target": "fuel_processing"}]},
-	{"id": "rocketry", "title": "Rocketry", "desc": "Research Rocketry and build a Spaceport in a Science District with a free slot.",
-		"reward_credits": 600.0, "reward_science": 150.0, "reward_text": "+600 credits  +150 sci",
+	{"id": "rocketry",
+		"reward_credits": 600.0, "reward_science": 150.0,
 		"sub_steps": [{"type": "skill", "target": "rocketry"}, {"type": "building", "target": "spaceport"}]},
-	{"id": "orbital", "title": "Into Orbit", "desc": "Research Orbital Assembly, then found your Orbit from the planet panel: the Spaceport launches its Orbit City. The Moon needs it.",
-		"reward_credits": 700.0, "reward_science": 150.0, "reward_text": "+700 credits  +150 sci",
+	{"id": "orbital",
+		"reward_credits": 700.0, "reward_science": 150.0,
 		"sub_steps": [{"type": "skill", "target": "orbital_assembly"}, {"type": "event", "target": "orbit_station"}]},
-	{"id": "lunar_program", "title": "Lunar Program", "desc": "Research Lunar Program.",
-		"reward_credits": 800.0, "reward_science": 200.0, "reward_text": "+800 credits  +200 sci",
+	{"id": "lunar_program",
+		"reward_credits": 800.0, "reward_science": 200.0,
 		"sub_steps": [{"type": "skill", "target": "lunar_program"}]},
-	{"id": "lander", "title": "To the Moon", "desc": "Open the Moon and prepare the lander (3,000 credits, 40 Ferrite, 20 Fuel).",
-		"reward_credits": 1000.0, "reward_science": 0.0, "reward_text": "+1000 credits",
+	{"id": "lander",
+		"reward_credits": 1000.0, "reward_science": 0.0,
 		"sub_steps": [{"type": "event", "target": "lander_arrived"}]},
-	{"id": "moon_city", "title": "First Lunar City", "desc": "The lander set up the Moon's Central Orbit. Scan the surface (free) and look around with the lenses, then initiate colonization and pick the site of the first City. Craters, caves and ion storm regions each offer different district bonuses.",
-		"reward_credits": 500.0, "reward_science": 150.0, "reward_text": "+500 credits  +150 sci",
+	{"id": "moon_city",
+		"reward_credits": 500.0, "reward_science": 150.0,
 		"sub_steps": [{"type": "event", "target": "moon_city"}]},
-	{"id": "moon_mining", "title": "Lunar Mining", "desc": "Build a Production district on the Moon (300 credits, 30 Ferrite). It finds the Moon's mineral; your extraction buildings mine Moonstone there.",
-		"reward_credits": 800.0, "reward_science": 0.0, "reward_text": "+800 credits",
+	{"id": "moon_mining",
+		"reward_credits": 800.0, "reward_science": 0.0,
 		"sub_steps": [{"type": "event", "target": "moon_production"}]},
-	{"id": "lunar_materials", "title": "Lunar Materials", "desc": "Research Lunar Materials. It is required for the Moon's building research and the final rocket.",
-		"reward_credits": 1500.0, "reward_science": 300.0, "reward_text": "+1500 credits  +300 sci",
+	{"id": "lunar_materials",
+		"reward_credits": 1500.0, "reward_science": 300.0,
 		"sub_steps": [{"type": "skill", "target": "lunar_materials"}]},
-	{"id": "moonstone_100", "title": "100 Local Moonstone", "desc": "Mine 100 Moonstone on the Moon. Bought Moonstone doesn't count.",
-		"reward_credits": 2000.0, "reward_science": 300.0, "reward_text": "+2000 credits  +300 sci",
+	{"id": "moonstone_100",
+		"reward_credits": 2000.0, "reward_science": 300.0,
 		"sub_steps": [{"type": "event", "target": "moon_moonstone_100"}]},
-	{"id": "advanced_rocket", "title": "Advanced Rocket", "desc": "Research Advanced Planetary Rocket, then prepare the rocket on your home world's page. It launches from your home Spaceport.",
-		"reward_credits": 3000.0, "reward_science": 0.0, "reward_text": "+3000 credits",
+	{"id": "advanced_rocket",
+		"reward_credits": 3000.0, "reward_science": 0.0,
 		"sub_steps": [{"type": "skill", "target": "advanced_planet_rocket"}, {"type": "event", "target": "rocket_started"}]},
-	{"id": "civilization_1", "title": "Reach Civilization Type 1", "desc": "Right-click a planet in the Solar System view to set the rocket's target. Its arrival completes Civilization Type 0.",
+	{"id": "civilization_1",
 		"sub_steps": [{"type": "event", "target": "demo_completed"}]},
 ]
 
@@ -630,10 +608,8 @@ func _grant_step_needs(targets: Array, id_key: String) -> void:
 	if sci > 0.0:
 		GameState.add_science(sci)
 	if cr > 0.0 or sci > 0.0:
-		var parts: Array[String] = []
-		if cr > 0.0: parts.append("+%.0f credits" % cr)
-		if sci > 0.0: parts.append("+%.0f sci" % sci)
-		_flash_reward("Tutorial grant  " + "  ".join(parts))
+		_flash_reward(Narrative.ui("legacy_guide.grant", {
+			"amount": Narrative.amounts_text({Economy.CREDITS: cr, Economy.SCIENCE: sci})}))
 
 func _advance_action() -> void:
 	if _guided_step >= GUIDED_STEPS.size(): return
@@ -644,7 +620,8 @@ func _advance_action() -> void:
 		if GRANTS_ENABLED:
 			if step.get("reward_credits", 0.0) > 0.0: GameState.credits     += step["reward_credits"]
 			if step.get("reward_science", 0.0) > 0.0: GameState.add_science(step["reward_science"])
-			if step.has("reward_text"): _flash_reward(step["reward_text"])
+			var reward := _reward_text(step)
+			_flash_reward(reward if not reward.is_empty() else Narrative.ui("legacy_guide.capital_founded"))
 		_hide_action_bar()
 		if step.get("finale", false):
 			_run_finale()
@@ -838,14 +815,14 @@ func _target_hint(tgt: Dictionary) -> String:
 	match tgt["type"]:
 		"district":
 			var ddef: DistrictDef = DistrictDef.find(int(tgt["id"]) as DistrictDef.Type)
-			return "Place a%s %s" % ["n" if ddef != null and ddef.display_name.substr(0, 1) in ["A", "E", "I", "O", "U"] else "",
-				ddef.display_name if ddef != null else "district"]
-		"city_level_up":    return "Open the City  →  Press  CITY LEVEL UP"
-		"district_upgrade": return "Open the City  →  Capital District  →  LEVEL UP"
+			return Narrative.ui("legacy_guide.place_district", {
+				"district": ddef.display_name if ddef != null else Narrative.ui("legacy_guide.district")})
+		"city_level_up": return Narrative.ui("legacy_guide.action.6")
+		"district_upgrade": return Narrative.ui("legacy_guide.action.5")
 	var bdef := BuildingDef.find(tgt.get("id", ""))
 	if bdef != null:
-		return "Build  →  %s inside the district" % bdef.display_name
-	return "Build: " + tgt.get("id", "")
+		return Narrative.ui("legacy_guide.build", {"building": bdef.display_name})
+	return Narrative.ui("legacy_guide.build", {"building": tgt.get("id", "")})
 
 func _close_skill_tree() -> void:
 	var root := get_tree().root
@@ -873,9 +850,7 @@ func _run_finale() -> void:
 	# Reward was already given by _advance_action before _run_finale — nothing extra needed here
 
 	# "Tutorial complete" in the news bar
-	NewsFeed.post("Tutorial complete. The void is no longer empty.", NewsFeed.Kind.EVENT,
-		"You have shelter. Power. Knowledge. Minerals.\nFrom this foothold, the stars are reachable.",
-		"Tutorial complete")
+	NewsFeed.post_story("guide_complete")
 	_end_guided_tutorial()
 
 ## The guided tutorial is over (this game or ever) — Explore mode opens.
@@ -976,14 +951,14 @@ func _build_narr_ui() -> void:
 	vbox.add_child(btn_row)
 
 	var hint := Label.new()
-	hint.text = "[ click anywhere to continue ]"
+	hint.text = Narrative.ui("legacy_guide.click_continue")
 	if _orbitron: hint.add_theme_font_override("font", _orbitron)
 	hint.add_theme_font_size_override("font_size", 8)
 	hint.add_theme_color_override("font_color", UIStyle.color(&"text_muted"))
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_row.add_child(hint)
 
-	_narr_btn = _mk_btn("Continue  ›", Color(0.65, 0.82, 1.0))
+	_narr_btn = _mk_btn((Narrative.ui("button.continue") + "  ›"), Color(0.65, 0.82, 1.0))
 	_narr_btn.pressed.connect(_on_narr_btn)
 	btn_row.add_child(_narr_btn)
 
@@ -1032,7 +1007,7 @@ func _type_page(page: int) -> void:
 	# segments: {bold, text}
 	var segs: Array[Dictionary] = []
 	for i in lines.size():
-		segs.append({"bold": i == 0, "text": lines[i]})
+		segs.append({"bold": i == 0, "text": Narrative.csv_text(Narrative.SCENES_CSV, lines[i])})
 
 	var typed_segs: Array[Dictionary] = []   # segments fully typed so far
 
@@ -1064,7 +1039,7 @@ func _type_page(page: int) -> void:
 	_narr_instant  = false
 	_narr_btn.disabled = false
 	var is_last := page >= _narr_pages.size() - 1
-	_narr_btn.text = "Begin  ›" if (is_last and _guided_step == 0) else ("Continue  ›")
+	_narr_btn.text = (Narrative.ui("new_game.begin") + "  ›") if (is_last and _guided_step == 0) else ((Narrative.ui("button.continue") + "  ›"))
 
 func _compose_bbcode(done: Array[Dictionary], cur_bold: bool, cur_partial: String, cursor: bool) -> String:
 	var r := ""
@@ -1096,10 +1071,15 @@ func _show_action_bar(step: Dictionary) -> void:
 ## it was just met.
 func _set_action_text(hint: String, after_done: bool) -> void:
 	var opts := {"sec": 0.0}
-	if GRANTS_ENABLED and _action_step.has("reward_text"):
-		opts["extra"] = "Reward: " + String(_action_step["reward_text"])
-	NewsFeed.show_message(ACTION_MSG, "Tutorial  //  Objective", hint.to_upper(),
-		"Done. Next step:" if after_done else String(_action_step.get("instruction", "")), opts)
+	var reward := _reward_text(_action_step)
+	if GRANTS_ENABLED and not reward.is_empty():
+		opts["extra"] = Narrative.ui("legacy_guide.reward", {"amount": reward})
+	NewsFeed.show_message(ACTION_MSG, Narrative.ui("legacy_guide.objective"), hint.to_upper(),
+		Narrative.ui("legacy_guide.next_step") if after_done else Narrative.ui(String(_action_step["instruction"])), opts)
+
+static func _reward_text(step: Dictionary) -> String:
+	return Narrative.amounts_text({Economy.CREDITS: step.get("reward_credits", 0.0),
+		Economy.SCIENCE: step.get("reward_science", 0.0)})
 
 func _hide_action_bar() -> void:
 	_action_block_on = false
@@ -1109,8 +1089,8 @@ func _hide_action_bar() -> void:
 	NewsFeed.clear_message(ACTION_MSG)
 
 func _show_construction_wait() -> void:
-	NewsFeed.show_message(CONSTRUCTION_MSG, "Tutorial", "CONSTRUCTION",
-		"Building underway. Explore freely while you wait.", {"sec": 0.0})
+	NewsFeed.show_message(CONSTRUCTION_MSG, Narrative.ui("settings.tutorial"), Narrative.ui("legacy_guide.construction"),
+		Narrative.ui("legacy_guide.construction_body"), {"sec": 0.0})
 
 func _hide_construction_wait() -> void:
 	NewsFeed.clear_message(CONSTRUCTION_MSG)
@@ -1138,7 +1118,7 @@ func _build_quest_ui() -> void:
 	hdr.add_child(spacer)
 	_quest_body.clear()
 
-	_skip_btn = _mk_btn("skip tutorial", Color(0.38, 0.38, 0.50))
+	_skip_btn = _mk_btn(Narrative.ui("guide.skip"), Color(0.38, 0.38, 0.50))
 	_skip_btn.visible = _quest_step < TUTORIAL_QUEST_COUNT   # hiding is the side tab's job
 	var skip_btn := _skip_btn
 	skip_btn.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -1152,7 +1132,7 @@ func _build_quest_ui() -> void:
 		else:
 			_dismiss_quest_panel())
 	skip_btn.mouse_entered.connect(func() -> void:
-		TooltipManager.show_tip("Skip tutorial", "Skip the tutorial objectives; the road to Civilization Type 1 stays.", ""))
+		TooltipManager.show_tip(Narrative.ui("guide.skip"), Narrative.ui("legacy_guide.skip_body"), ""))
 	skip_btn.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	hdr.add_child(skip_btn)
 
@@ -1188,7 +1168,7 @@ func _build_quest_ui() -> void:
 		dot.add_theme_color_override("font_color", UIStyle.color(&"text_muted"))
 		row.add_child(dot)
 		var ql := Label.new()
-		ql.text = QUESTS[i]["title"]
+		ql.text = Narrative.ui("legacy_guide.quest.%s.title" % QUESTS[i]["id"])
 		if _orbitron: ql.add_theme_font_override("font", _orbitron)
 		ql.add_theme_font_size_override("font_size", 9)
 		ql.add_theme_color_override("font_color", UIStyle.color(&"text_muted"))
@@ -1220,21 +1200,22 @@ func _show_quest_step(idx: int) -> void:
 		else:
 			dot.text = "○"; dot.add_theme_color_override("font_color", UIStyle.color(&"text_muted"))
 			ql.add_theme_color_override("font_color", UIStyle.color(&"text_muted"))
-	_reward_lbl.text = ("Reward: " + String(q.get("reward_text", ""))) if GRANTS_ENABLED and q.has("reward_text") \
-		else "Main goal: reach Civilization Type 1"
-	if idx >= TUTORIAL_QUEST_COUNT and GRANTS_ENABLED and q.has("reward_text"):
-		_reward_lbl.text += "   //   Main goal: Civilization Type 1"
+	var reward := _reward_text(q) if GRANTS_ENABLED else ""
+	var goal := Narrative.ui("legacy_guide.goal")
+	_reward_lbl.text = goal if reward.is_empty() else Narrative.ui("legacy_guide.reward", {"amount": reward})
+	if idx >= TUTORIAL_QUEST_COUNT and not reward.is_empty():
+		_reward_lbl.text += "   //   " + goal
 	# keep the list short: the previous one, the current one and the next four
 	for i in _tracker_items.size():
 		var row := (_tracker_items[i]["dot"] as Label).get_parent() as Control
 		row.visible = i >= idx - 1 and i <= idx + 4
-	_hero.caption = "Objective %d / %d" % [idx + 1, QUESTS.size()]
-	_hero.title = String(q["title"]).to_upper()
+	_hero.caption = Narrative.ui("legacy_guide.objective_progress", {"step": idx + 1, "total": QUESTS.size()})
+	_hero.title = Narrative.ui("legacy_guide.quest.%s.title" % q["id"]).to_upper()
 	_desc_lbl.text = ""
-	(_quest_panel as ObjectivesCard).tip_title = String(q["title"])
+	(_quest_panel as ObjectivesCard).tip_title = Narrative.ui("legacy_guide.quest.%s.title" % q["id"])
 	(_quest_panel as ObjectivesCard).reveal()   # the cyber entrance, as a new objective
 	await get_tree().create_timer(0.6).timeout
-	_tw_label(_desc_lbl, q["desc"], 0.022)
+	_tw_label(_desc_lbl, Narrative.ui("legacy_guide.quest.%s.description" % q["id"]), 0.022)
 	if idx < TUTORIAL_QUEST_COUNT and GRANTS_ENABLED:
 		_grant_step_needs(q["sub_steps"], "target")
 	# Immediately check if current sub-step is already satisfied
@@ -1278,9 +1259,9 @@ func _advance_quest_sub() -> void:
 		if GRANTS_ENABLED:
 			if q.get("reward_credits", 0.0) > 0.0: GameState.credits     += q["reward_credits"]
 			if q.get("reward_science", 0.0) > 0.0: GameState.add_science(q["reward_science"])
-			_flash_reward(q.get("reward_text", ""))
+			_flash_reward(_reward_text(q))
 		else:
-			_flash_reward("✓ " + String(q["title"]))
+			_flash_reward("✓ " + Narrative.ui("legacy_guide.quest.%s.title" % q["id"]))
 		if _quest_step < _tracker_items.size():
 			(_tracker_items[_quest_step]["dot"] as Label).text = "✓"
 			(_tracker_items[_quest_step]["dot"] as Label).add_theme_color_override("font_color", UIStyle.color(&"good"))
@@ -1393,8 +1374,8 @@ func _flash_reward(text: String) -> void:
 
 # ── Inventory hint ─────────────────────────────────────────────────────────────
 func _show_inventory_hint() -> void:
-	NewsFeed.show_message("tutorial_stockpile", "Tip", "YOUR STOCKPILE",
-		"It is in the top bar: hover ⛏ Raw for details.", {"sec": 5.0})
+	NewsFeed.show_message("tutorial_stockpile", Narrative.ui("legacy_guide.tip"), Narrative.ui("legacy_guide.stockpile"),
+		Narrative.ui("legacy_guide.stockpile_body"), {"sec": 5.0})
 
 # ── Typewriter (plain Label) ──────────────────────────────────────────────────
 func _tw_label(lbl: Label, text: String, spd: float) -> void:

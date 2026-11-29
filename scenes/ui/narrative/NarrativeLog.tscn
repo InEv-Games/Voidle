@@ -47,8 +47,8 @@ layout_mode = 2
 [node name="Hero" parent="Side/Col/Head" instance=ExtResource("2_hero")]
 layout_mode = 2
 size_flags_horizontal = 3
-caption = "What has been said"
-title = "LOG"
+caption = ""
+title = ""
 
 [node name="Close" parent="Side/Col/Head" instance=ExtResource("3_button")]
 layout_mode = 2

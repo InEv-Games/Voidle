@@ -100,7 +100,57 @@ static func _tick_noise(delta: float) -> void:
 
 ## Price pressure from trades plus the market's drift.
 static func pressure(id: String) -> float:
-	return _stored_pressure(id) + float(_noise.get(id, 0.0))
+	return _stored_pressure(id) + float(_noise.get(id, 0.0)) + float(_market_event(id).get("impact", 0.0))
+
+const MARKET_EVENTS_CSV := "res://resources/narrative/trade_events.csv"
+const MARKET_EVENT_STATE := "trade:market_event"
+const NEXT_MARKET_EVENT := "trade:next_market_event"
+
+static func _market_event(id: String) -> Dictionary:
+	var event: Dictionary = GameState.story_flags.get(MARKET_EVENT_STATE, {})
+	if event.get("resource") != id or GameState.calendar_seconds >= float(event.get("until", 0.0)):
+		return {}
+	return event
+
+static func market_event_tip(id: String) -> String:
+	var event := _market_event(id)
+	if event.is_empty():
+		return ""
+	var reason := Narrative.csv_text(Narrative.NEWS_CSV, "news." + String(event["id"]) + ".detail")
+	return Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.trade_event", {
+		"reason": reason, "percent": "%+d%%" % roundi(float(event["impact"]) * 100.0),
+		"months": ceili((float(event["until"]) - GameState.calendar_seconds) / GameState.MONTH_SEC)})
+
+static func tick_market_events() -> void:
+	if GameState.showcase_mode or GameState.offline_pending or NewsFeed.on_main_menu() \
+		or ColonyTutorial.active() or not has_access() or not GameState.has_founded_city():
+		return
+	var month := floori(GameState.calendar_seconds / GameState.MONTH_SEC)
+	var planned := int(GameState.story_flags.get(NEXT_MARKET_EVENT, -1))
+	if planned >= 0 and month < planned:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("trade:%d:%d" % [GameState.home_planet_seed, month])
+	if planned < 0:
+		GameState.story_flags[NEXT_MARKET_EVENT] = month + rng.randi_range(12, 24)
+		return
+	var eligible: Array[Dictionary] = []
+	for row: Dictionary in Narrative.text_rows(MARKET_EVENTS_CSV):
+		if can_trade(String(row["resource"])):
+			eligible.append(row)
+	if eligible.is_empty():
+		GameState.story_flags[NEXT_MARKET_EVENT] = month + 6
+		return
+	var event: Dictionary = eligible[rng.randi_range(0, eligible.size() - 1)]
+	var duration := int(event["months"])
+	var impact := float(event["impact"])
+	var id := String(event["event_id"])
+	GameState.story_flags[MARKET_EVENT_STATE] = {"id": id, "resource": event["resource"],
+		"impact": impact, "until": GameState.calendar_seconds + duration * GameState.MONTH_SEC}
+	GameState.story_flags[NEXT_MARKET_EVENT] = month + duration + rng.randi_range(12, 30)
+	var headline := Narrative.csv_text(Narrative.NEWS_CSV, "news." + id + ".headline")
+	NewsFeed.post(headline, NewsFeed.Kind.EVENT, market_event_tip(String(event["resource"])), headline)
+	GameState.save()
 
 ## Pressure from trades only (what trades move and the save keeps).
 static func _stored_pressure(id: String) -> float:
@@ -174,8 +224,8 @@ static func has_automation() -> bool:
 
 static func automation_block() -> String:
 	if not SkillTree.is_unlocked("trade_automation"):
-		return "Research Trade Automation to unlock the Trade Administration."
-	return "An operating Trade Administration is required for standing orders."
+		return Narrative.ui("trade.need_automation")
+	return Narrative.ui("trade.need_office")
 
 ## Products shown on the trade panel, in a fixed order (only reachable ones).
 ## The Market's rows, in order (playtest 07.11): Science, the raw minerals,
@@ -200,18 +250,18 @@ static func _known(id: String) -> bool:
 ## Why this product can't be traded ("" when it can). Never names an undiscovered mineral.
 static func product_block(id: String) -> String:
 	if not has_access():
-		return "Research Trade Access"
+		return Narrative.ui("trade.need_access")
 	if reference_price(id) <= 0.0:
-		return "Not tradeable"
+		return Narrative.ui("trade.untradeable")
 	if Economy.is_raw(id):
 		if Economy.is_mineral_discovered(id):
 			return ""
 		# how to find it, never its name (playtest 07.11: every locked row says what opens it)
 		var bodies: Array = Economy.raw_info(id).get("bodies", [])
-		return "Found by a Production district on the Moon" if bodies == [6] \
-			else "Found by a Production district"
+		return Narrative.ui("trade.find_moon") if bodies == [6] \
+			else Narrative.ui("trade.find_mineral")
 	if id in [Economy.GOODS, Economy.FUEL, Economy.RARE]:
-		return "" if made(id) else "Opens once you make some"
+		return "" if made(id) else Narrative.ui("trade.make_some")
 	return ""
 
 ## A processed product opens for trade once the player has some (playtest
@@ -361,7 +411,7 @@ static func order_block(id: String, mode: String, target: float) -> String:
 	if not can_trade(id):
 		return product_block(id)
 	if mode != MODE_OFF and mode != MODE_SELL and target > Economy.cap(id):
-		return "Target is above the storage limit (%s)" % Economy.fmt(Economy.cap(id))
+		return Narrative.ui("trade.limit", {"limit": Economy.fmt(Economy.cap(id))})
 	return ""
 
 static func set_order(id: String, mode: String, target: float) -> String:
@@ -405,19 +455,12 @@ static func run_orders() -> void:
 ## Short sentence that says what an order does.
 static func order_text(id: String) -> String:
 	var o := order(id)
-	var n := Economy.fmt(float(o["target"]))
-	match String(o["mode"]):
-		MODE_SELL: return "Sells what's above %s (and storage overflow), at %d%% less than by hand." % [n, roundi(Balance.cfg.trade_auto_penalty * 100.0)]
-		MODE_BUY:  return "Buys up to %s, paying %d%% more than by hand." % [n, roundi(Balance.cfg.trade_auto_penalty * 100.0)]
-		MODE_KEEP: return "Buys and sells to keep about %s (±%d%%), %d%% worse than by hand." % [n, roundi(KEEP_BAND * 100.0), roundi(Balance.cfg.trade_auto_penalty * 100.0)]
-	return "No automatic trading."
+	var mode := String(o["mode"])
+	return Narrative.tooltip("trade.order." + mode, {"target": Economy.fmt(float(o["target"])),
+		"penalty": roundi(Balance.cfg.trade_auto_penalty * 100.0), "band": roundi(KEEP_BAND * 100.0)})
 
 static func mode_label(mode: String) -> String:
-	match mode:
-		MODE_SELL: return "Sell until"
-		MODE_BUY:  return "Buy until"
-		MODE_KEEP: return "Keep it at"
-	return "Off"
+	return Narrative.csv_text(Narrative.UI_CSV, "trade.mode." + mode, {}, Narrative.ui("trade.mode.off"))
 
 # ── Price history & news ─────────────────────────────────────────────────────
 
@@ -464,16 +507,9 @@ static func _price_news(id: String, m: float) -> void:
 	if band == was or band == 0:
 		_fast_move_news(id, m, pname)
 		return
-	var name := pname
 	var pct := roundi(absf(m - 1.0) * 100.0)
-	if band > 0:
-		NewsFeed.post("%s prices soar %d%% on the interplanetary market." % [name, pct], NewsFeed.Kind.EVENT,
-			"Buying pushes prices up; they drift back over a few minutes. A good moment to sell %s, a bad one to buy." % name,
-			"%s +%d%%" % [name, pct])
-	else:
-		NewsFeed.post("%s floods the market: price down %d%%." % [name, pct], NewsFeed.Kind.EVENT,
-			"Selling pushes prices down; they recover over a few minutes. A good moment to buy %s, a bad one to sell." % name,
-			"%s −%d%%" % [name, pct])
+	var key := "trade_above_reference" if band > 0 else "trade_below_reference"
+	NewsFeed.post_story(key, {"resource": pname, "percent": pct}, market_event_tip(id), "%s %+d%%" % [pname, pct * band])
 
 ## A news item for a sharp move within about a minute (a big trade), once per
 ## NEWS_COOLDOWN per product.
@@ -491,12 +527,8 @@ static func _fast_move_news(id: String, m: float, pname: String) -> void:
 		return
 	_news_last[id] = now
 	var pct := roundi(absf(mv) * 100.0)
-	if mv > 0.0:
-		NewsFeed.post("%s jumps %d%% in a minute on heavy buying." % [pname, pct], NewsFeed.Kind.EVENT,
-			"A big purchase pushed the price up; it drifts back over a few minutes.", "%s +%d%%" % [pname, pct])
-	else:
-		NewsFeed.post("%s drops %d%% in a minute as sellers pile in." % [pname, pct], NewsFeed.Kind.EVENT,
-			"A big sale pushed the price down; it recovers over a few minutes.", "%s −%d%%" % [pname, pct])
+	var key := "trade_fast_rise" if mv > 0.0 else "trade_fast_fall"
+	NewsFeed.post_story(key, {"resource": pname, "percent": pct}, market_event_tip(id), "%s %+d%%" % [pname, pct if mv > 0.0 else -pct])
 
 # ── Force Buy (research) ─────────────────────────────────────────────────────
 

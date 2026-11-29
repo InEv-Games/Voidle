@@ -1,1 +1,1361 @@
-event_id,stage,advisor_id,line
+event_id,stage,advisor_id,line,line_tr
+relay_cache,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+relay_cache,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+relay_cache,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+relay_cache,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+relay_cache,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+relay_cache,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+relay_cache,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+relay_cache,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+relay_cache,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+relay_cache,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+relay_cache,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+relay_cache,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+night_exchange,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+night_exchange,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+night_exchange,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+night_exchange,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+night_exchange,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+night_exchange,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+night_exchange,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+night_exchange,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+night_exchange,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+night_exchange,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+night_exchange,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+night_exchange,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+conductive_dust,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+conductive_dust,warning,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+conductive_dust,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+conductive_dust,warning,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+conductive_dust,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+conductive_dust,warning,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+conductive_dust,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+conductive_dust,warning,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+coastal_surge,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+coastal_surge,warning,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+coastal_surge,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+coastal_surge,warning,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+coastal_surge,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+coastal_surge,warning,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+coastal_surge,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+coastal_surge,warning,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+clock_under_the_stair,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+clock_under_the_stair,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+clock_under_the_stair,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+clock_under_the_stair,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+clock_under_the_stair,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+clock_under_the_stair,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+clock_under_the_stair,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+clock_under_the_stair,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+clock_under_the_stair,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+clock_under_the_stair,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+clock_under_the_stair,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+clock_under_the_stair,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+nineteen_landing_tags,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+nineteen_landing_tags,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+nineteen_landing_tags,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+nineteen_landing_tags,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+nineteen_landing_tags,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+nineteen_landing_tags,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+nineteen_landing_tags,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+nineteen_landing_tags,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+nineteen_landing_tags,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+nineteen_landing_tags,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+nineteen_landing_tags,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+nineteen_landing_tags,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_galley_calendar,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+the_galley_calendar,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_galley_calendar,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_galley_calendar,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+the_galley_calendar,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_galley_calendar,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_galley_calendar,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+the_galley_calendar,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_galley_calendar,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_galley_calendar,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+the_galley_calendar,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_galley_calendar,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+nursery_blinds,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+nursery_blinds,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+nursery_blinds,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+nursery_blinds,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+nursery_blinds,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+nursery_blinds,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+nursery_blinds,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+nursery_blinds,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+nursery_blinds,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+nursery_blinds,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+nursery_blinds,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+nursery_blinds,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+unsent_waveforms,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+unsent_waveforms,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+unsent_waveforms,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+unsent_waveforms,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+unsent_waveforms,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+unsent_waveforms,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+unsent_waveforms,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+unsent_waveforms,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+unsent_waveforms,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+unsent_waveforms,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+unsent_waveforms,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+unsent_waveforms,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+berth_offcuts,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+berth_offcuts,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+berth_offcuts,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+berth_offcuts,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+berth_offcuts,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+berth_offcuts,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+berth_offcuts,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+berth_offcuts,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+berth_offcuts,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+berth_offcuts,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+berth_offcuts,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+berth_offcuts,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+waterline_of_i_330,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+waterline_of_i_330,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+waterline_of_i_330,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+waterline_of_i_330,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+waterline_of_i_330,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+waterline_of_i_330,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+waterline_of_i_330,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+waterline_of_i_330,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+waterline_of_i_330,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+waterline_of_i_330,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+waterline_of_i_330,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+waterline_of_i_330,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_missing_birth_list,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+the_missing_birth_list,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_missing_birth_list,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_missing_birth_list,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+the_missing_birth_list,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_missing_birth_list,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_missing_birth_list,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+the_missing_birth_list,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_missing_birth_list,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_missing_birth_list,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+the_missing_birth_list,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_missing_birth_list,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+key_rack_seven,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+key_rack_seven,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+key_rack_seven,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+key_rack_seven,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+key_rack_seven,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+key_rack_seven,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+key_rack_seven,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+key_rack_seven,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+key_rack_seven,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+key_rack_seven,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+key_rack_seven,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+key_rack_seven,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+engine_room_supper,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+engine_room_supper,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+engine_room_supper,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+engine_room_supper,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+engine_room_supper,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+engine_room_supper,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+engine_room_supper,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+engine_room_supper,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+engine_room_supper,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+engine_room_supper,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+engine_room_supper,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+engine_room_supper,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+steps_off_the_ramp,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+steps_off_the_ramp,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+steps_off_the_ramp,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+steps_off_the_ramp,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+steps_off_the_ramp,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+steps_off_the_ramp,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+steps_off_the_ramp,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+steps_off_the_ramp,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+steps_off_the_ramp,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+steps_off_the_ramp,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+steps_off_the_ramp,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+steps_off_the_ramp,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+one_second_gap,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+one_second_gap,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+one_second_gap,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+one_second_gap,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+one_second_gap,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+one_second_gap,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+one_second_gap,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+one_second_gap,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+one_second_gap,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+one_second_gap,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+one_second_gap,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+one_second_gap,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+second_shift_choir,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+second_shift_choir,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+second_shift_choir,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+second_shift_choir,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+second_shift_choir,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+second_shift_choir,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+second_shift_choir,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+second_shift_choir,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+second_shift_choir,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+second_shift_choir,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+second_shift_choir,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+second_shift_choir,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+doorplate_exchange,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+doorplate_exchange,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+doorplate_exchange,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+doorplate_exchange,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+doorplate_exchange,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+doorplate_exchange,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+doorplate_exchange,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+doorplate_exchange,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+doorplate_exchange,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+doorplate_exchange,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+doorplate_exchange,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+doorplate_exchange,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+founder_s_handwriting,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+founder_s_handwriting,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+founder_s_handwriting,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+founder_s_handwriting,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+founder_s_handwriting,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+founder_s_handwriting,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+founder_s_handwriting,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+founder_s_handwriting,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+founder_s_handwriting,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+founder_s_handwriting,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+founder_s_handwriting,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+founder_s_handwriting,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+dry_boots_workshop,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+dry_boots_workshop,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+dry_boots_workshop,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+dry_boots_workshop,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+dry_boots_workshop,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+dry_boots_workshop,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+dry_boots_workshop,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+dry_boots_workshop,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+dry_boots_workshop,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+dry_boots_workshop,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+dry_boots_workshop,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+dry_boots_workshop,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_shortest_play,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+the_shortest_play,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_shortest_play,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_shortest_play,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+the_shortest_play,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_shortest_play,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_shortest_play,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+the_shortest_play,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_shortest_play,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_shortest_play,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+the_shortest_play,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_shortest_play,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+first_rooftop_crop,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+first_rooftop_crop,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+first_rooftop_crop,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+first_rooftop_crop,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+first_rooftop_crop,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+first_rooftop_crop,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+first_rooftop_crop,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+first_rooftop_crop,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+first_rooftop_crop,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+first_rooftop_crop,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+first_rooftop_crop,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+first_rooftop_crop,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+laundry_line_map,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+laundry_line_map,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+laundry_line_map,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+laundry_line_map,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+laundry_line_map,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+laundry_line_map,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+laundry_line_map,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+laundry_line_map,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+laundry_line_map,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+laundry_line_map,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+laundry_line_map,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+laundry_line_map,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_loan_shelf,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+the_loan_shelf,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_loan_shelf,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_loan_shelf,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+the_loan_shelf,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_loan_shelf,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_loan_shelf,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+the_loan_shelf,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_loan_shelf,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_loan_shelf,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+the_loan_shelf,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_loan_shelf,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+midnight_pencils,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+midnight_pencils,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+midnight_pencils,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+midnight_pencils,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+midnight_pencils,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+midnight_pencils,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+midnight_pencils,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+midnight_pencils,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+midnight_pencils,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+midnight_pencils,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+midnight_pencils,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+midnight_pencils,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+an_empty_podium,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+an_empty_podium,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+an_empty_podium,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+an_empty_podium,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+an_empty_podium,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+an_empty_podium,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+an_empty_podium,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+an_empty_podium,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+an_empty_podium,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+an_empty_podium,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+an_empty_podium,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+an_empty_podium,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+bench_above_the_queue,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+bench_above_the_queue,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+bench_above_the_queue,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+bench_above_the_queue,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+bench_above_the_queue,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+bench_above_the_queue,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+bench_above_the_queue,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+bench_above_the_queue,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+bench_above_the_queue,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+bench_above_the_queue,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+bench_above_the_queue,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+bench_above_the_queue,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+postcards_at_the_gate,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+postcards_at_the_gate,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+postcards_at_the_gate,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+postcards_at_the_gate,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+postcards_at_the_gate,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+postcards_at_the_gate,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+postcards_at_the_gate,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+postcards_at_the_gate,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+postcards_at_the_gate,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+postcards_at_the_gate,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+postcards_at_the_gate,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+postcards_at_the_gate,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+wire_beneath_the_gravel,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+wire_beneath_the_gravel,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+wire_beneath_the_gravel,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+wire_beneath_the_gravel,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+wire_beneath_the_gravel,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+wire_beneath_the_gravel,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+wire_beneath_the_gravel,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+wire_beneath_the_gravel,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+wire_beneath_the_gravel,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+wire_beneath_the_gravel,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+wire_beneath_the_gravel,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+wire_beneath_the_gravel,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+hollow_at_noon,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+hollow_at_noon,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+hollow_at_noon,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+hollow_at_noon,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+hollow_at_noon,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+hollow_at_noon,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+hollow_at_noon,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+hollow_at_noon,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+hollow_at_noon,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+hollow_at_noon,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+hollow_at_noon,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+hollow_at_noon,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+pebbles_in_rows,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+pebbles_in_rows,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+pebbles_in_rows,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+pebbles_in_rows,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+pebbles_in_rows,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+pebbles_in_rows,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+pebbles_in_rows,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+pebbles_in_rows,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+pebbles_in_rows,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+pebbles_in_rows,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+pebbles_in_rows,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+pebbles_in_rows,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+two_rains_in_one_jar,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+two_rains_in_one_jar,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+two_rains_in_one_jar,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+two_rains_in_one_jar,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+two_rains_in_one_jar,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+two_rains_in_one_jar,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+two_rains_in_one_jar,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+two_rains_in_one_jar,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+two_rains_in_one_jar,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+two_rains_in_one_jar,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+two_rains_in_one_jar,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+two_rains_in_one_jar,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+porous_tile,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+porous_tile,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+porous_tile,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+porous_tile,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+porous_tile,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+porous_tile,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+porous_tile,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+porous_tile,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+porous_tile,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+porous_tile,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+porous_tile,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+porous_tile,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+compass_on_loan,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+compass_on_loan,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+compass_on_loan,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+compass_on_loan,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+compass_on_loan,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+compass_on_loan,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+compass_on_loan,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+compass_on_loan,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+compass_on_loan,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+compass_on_loan,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+compass_on_loan,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+compass_on_loan,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+wind_in_a_fold,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+wind_in_a_fold,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+wind_in_a_fold,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+wind_in_a_fold,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+wind_in_a_fold,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+wind_in_a_fold,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+wind_in_a_fold,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+wind_in_a_fold,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+wind_in_a_fold,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+wind_in_a_fold,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+wind_in_a_fold,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+wind_in_a_fold,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+three_shaded_stakes,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+three_shaded_stakes,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+three_shaded_stakes,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+three_shaded_stakes,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+three_shaded_stakes,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+three_shaded_stakes,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+three_shaded_stakes,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+three_shaded_stakes,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+three_shaded_stakes,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+three_shaded_stakes,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+three_shaded_stakes,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+three_shaded_stakes,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+dust_under_glass,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+dust_under_glass,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+dust_under_glass,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+dust_under_glass,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+dust_under_glass,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+dust_under_glass,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+dust_under_glass,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+dust_under_glass,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+dust_under_glass,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+dust_under_glass,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+dust_under_glass,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+dust_under_glass,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+frayed_flag,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+frayed_flag,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+frayed_flag,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+frayed_flag,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+frayed_flag,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+frayed_flag,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+frayed_flag,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+frayed_flag,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+frayed_flag,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+frayed_flag,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+frayed_flag,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+frayed_flag,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+shade_on_the_scale,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+shade_on_the_scale,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+shade_on_the_scale,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+shade_on_the_scale,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+shade_on_the_scale,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+shade_on_the_scale,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+shade_on_the_scale,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+shade_on_the_scale,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+shade_on_the_scale,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+shade_on_the_scale,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+shade_on_the_scale,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+shade_on_the_scale,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_hinge_made_for_gloves,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+a_hinge_made_for_gloves,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_hinge_made_for_gloves,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_hinge_made_for_gloves,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+a_hinge_made_for_gloves,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_hinge_made_for_gloves,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_hinge_made_for_gloves,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+a_hinge_made_for_gloves,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_hinge_made_for_gloves,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_hinge_made_for_gloves,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+a_hinge_made_for_gloves,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_hinge_made_for_gloves,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+scrap_length_gauge,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+scrap_length_gauge,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+scrap_length_gauge,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+scrap_length_gauge,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+scrap_length_gauge,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+scrap_length_gauge,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+scrap_length_gauge,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+scrap_length_gauge,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+scrap_length_gauge,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+scrap_length_gauge,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+scrap_length_gauge,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+scrap_length_gauge,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+returnable_spool,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+returnable_spool,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+returnable_spool,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+returnable_spool,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+returnable_spool,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+returnable_spool,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+returnable_spool,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+returnable_spool,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+returnable_spool,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+returnable_spool,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+returnable_spool,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+returnable_spool,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+blue_casting_sand,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+blue_casting_sand,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+blue_casting_sand,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+blue_casting_sand,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+blue_casting_sand,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+blue_casting_sand,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+blue_casting_sand,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+blue_casting_sand,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+blue_casting_sand,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+blue_casting_sand,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+blue_casting_sand,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+blue_casting_sand,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+rail_for_short_crates,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+rail_for_short_crates,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+rail_for_short_crates,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+rail_for_short_crates,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+rail_for_short_crates,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+rail_for_short_crates,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+rail_for_short_crates,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+rail_for_short_crates,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+rail_for_short_crates,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+rail_for_short_crates,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+rail_for_short_crates,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+rail_for_short_crates,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+box_of_square_bolts,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+box_of_square_bolts,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+box_of_square_bolts,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+box_of_square_bolts,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+box_of_square_bolts,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+box_of_square_bolts,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+box_of_square_bolts,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+box_of_square_bolts,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+box_of_square_bolts,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+box_of_square_bolts,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+box_of_square_bolts,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+box_of_square_bolts,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+press_dies_on_the_wall,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+press_dies_on_the_wall,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+press_dies_on_the_wall,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+press_dies_on_the_wall,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+press_dies_on_the_wall,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+press_dies_on_the_wall,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+press_dies_on_the_wall,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+press_dies_on_the_wall,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+press_dies_on_the_wall,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+press_dies_on_the_wall,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+press_dies_on_the_wall,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+press_dies_on_the_wall,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+counterweight_markings,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+counterweight_markings,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+counterweight_markings,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+counterweight_markings,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+counterweight_markings,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+counterweight_markings,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+counterweight_markings,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+counterweight_markings,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+counterweight_markings,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+counterweight_markings,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+counterweight_markings,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+counterweight_markings,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+long_handles,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+long_handles,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+long_handles,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+long_handles,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+long_handles,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+long_handles,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+long_handles,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+long_handles,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+long_handles,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+long_handles,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+long_handles,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+long_handles,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+half_a_mould,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+half_a_mould,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+half_a_mould,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+half_a_mould,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+half_a_mould,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+half_a_mould,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+half_a_mould,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+half_a_mould,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+half_a_mould,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+half_a_mould,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+half_a_mould,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+half_a_mould,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+saturday_repairs,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+saturday_repairs,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+saturday_repairs,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+saturday_repairs,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+saturday_repairs,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+saturday_repairs,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+saturday_repairs,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+saturday_repairs,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+saturday_repairs,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+saturday_repairs,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+saturday_repairs,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+saturday_repairs,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+copper_in_the_gutter,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+copper_in_the_gutter,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+copper_in_the_gutter,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+copper_in_the_gutter,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+copper_in_the_gutter,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+copper_in_the_gutter,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+copper_in_the_gutter,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+copper_in_the_gutter,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+copper_in_the_gutter,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+copper_in_the_gutter,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+copper_in_the_gutter,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+copper_in_the_gutter,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+tools_shared_by_two_shifts,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+tools_shared_by_two_shifts,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+tools_shared_by_two_shifts,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+tools_shared_by_two_shifts,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+tools_shared_by_two_shifts,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+tools_shared_by_two_shifts,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+tools_shared_by_two_shifts,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+tools_shared_by_two_shifts,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+tools_shared_by_two_shifts,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+tools_shared_by_two_shifts,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+tools_shared_by_two_shifts,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+tools_shared_by_two_shifts,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_unpriced_stall,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+the_unpriced_stall,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_unpriced_stall,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_unpriced_stall,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+the_unpriced_stall,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_unpriced_stall,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_unpriced_stall,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+the_unpriced_stall,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_unpriced_stall,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_unpriced_stall,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+the_unpriced_stall,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_unpriced_stall,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+receipts_on_a_string,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+receipts_on_a_string,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+receipts_on_a_string,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+receipts_on_a_string,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+receipts_on_a_string,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+receipts_on_a_string,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+receipts_on_a_string,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+receipts_on_a_string,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+receipts_on_a_string,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+receipts_on_a_string,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+receipts_on_a_string,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+receipts_on_a_string,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+two_scales_agree,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+two_scales_agree,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+two_scales_agree,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+two_scales_agree,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+two_scales_agree,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+two_scales_agree,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+two_scales_agree,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+two_scales_agree,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+two_scales_agree,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+two_scales_agree,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+two_scales_agree,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+two_scales_agree,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+cart_with_a_soft_axle,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+cart_with_a_soft_axle,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+cart_with_a_soft_axle,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+cart_with_a_soft_axle,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+cart_with_a_soft_axle,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+cart_with_a_soft_axle,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+cart_with_a_soft_axle,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+cart_with_a_soft_axle,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+cart_with_a_soft_axle,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+cart_with_a_soft_axle,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+cart_with_a_soft_axle,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+cart_with_a_soft_axle,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+window_orders,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+window_orders,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+window_orders,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+window_orders,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+window_orders,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+window_orders,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+window_orders,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+window_orders,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+window_orders,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+window_orders,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+window_orders,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+window_orders,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_plain_wrapper,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+the_plain_wrapper,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_plain_wrapper,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_plain_wrapper,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+the_plain_wrapper,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_plain_wrapper,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_plain_wrapper,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+the_plain_wrapper,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_plain_wrapper,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_plain_wrapper,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+the_plain_wrapper,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_plain_wrapper,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+lantern_hours,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+lantern_hours,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+lantern_hours,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+lantern_hours,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+lantern_hours,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+lantern_hours,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+lantern_hours,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+lantern_hours,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+lantern_hours,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+lantern_hours,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+lantern_hours,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+lantern_hours,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+token_mint,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+token_mint,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+token_mint,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+token_mint,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+token_mint,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+token_mint,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+token_mint,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+token_mint,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+token_mint,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+token_mint,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+token_mint,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+token_mint,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+market_in_the_stairwell,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+market_in_the_stairwell,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+market_in_the_stairwell,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+market_in_the_stairwell,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+market_in_the_stairwell,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+market_in_the_stairwell,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+market_in_the_stairwell,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+market_in_the_stairwell,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+market_in_the_stairwell,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+market_in_the_stairwell,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+market_in_the_stairwell,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+market_in_the_stairwell,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+packing_rope_exchange,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+packing_rope_exchange,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+packing_rope_exchange,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+packing_rope_exchange,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+packing_rope_exchange,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+packing_rope_exchange,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+packing_rope_exchange,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+packing_rope_exchange,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+packing_rope_exchange,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+packing_rope_exchange,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+packing_rope_exchange,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+packing_rope_exchange,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_half_full_crate,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+the_half_full_crate,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_half_full_crate,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_half_full_crate,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+the_half_full_crate,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_half_full_crate,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_half_full_crate,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+the_half_full_crate,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_half_full_crate,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_half_full_crate,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+the_half_full_crate,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_half_full_crate,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+stable_sample,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+stable_sample,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+stable_sample,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+stable_sample,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+stable_sample,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+stable_sample,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+stable_sample,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+stable_sample,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+stable_sample,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+stable_sample,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+stable_sample,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+stable_sample,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+green_calibration_line,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+green_calibration_line,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+green_calibration_line,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+green_calibration_line,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+green_calibration_line,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+green_calibration_line,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+green_calibration_line,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+green_calibration_line,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+green_calibration_line,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+green_calibration_line,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+green_calibration_line,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+green_calibration_line,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_drawer_of_labels,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+a_drawer_of_labels,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_drawer_of_labels,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_drawer_of_labels,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+a_drawer_of_labels,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_drawer_of_labels,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_drawer_of_labels,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+a_drawer_of_labels,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_drawer_of_labels,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_drawer_of_labels,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+a_drawer_of_labels,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_drawer_of_labels,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_lens_rack,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+the_lens_rack,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_lens_rack,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_lens_rack,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+the_lens_rack,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_lens_rack,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_lens_rack,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+the_lens_rack,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_lens_rack,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_lens_rack,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+the_lens_rack,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_lens_rack,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+five_cups_in_a_row,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+five_cups_in_a_row,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+five_cups_in_a_row,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+five_cups_in_a_row,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+five_cups_in_a_row,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+five_cups_in_a_row,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+five_cups_in_a_row,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+five_cups_in_a_row,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+five_cups_in_a_row,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+five_cups_in_a_row,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+five_cups_in_a_row,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+five_cups_in_a_row,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+needle_zero,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+needle_zero,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+needle_zero,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+needle_zero,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+needle_zero,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+needle_zero,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+needle_zero,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+needle_zero,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+needle_zero,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+needle_zero,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+needle_zero,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+needle_zero,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+glass_marked_at_the_edge,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+glass_marked_at_the_edge,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+glass_marked_at_the_edge,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+glass_marked_at_the_edge,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+glass_marked_at_the_edge,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+glass_marked_at_the_edge,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+glass_marked_at_the_edge,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+glass_marked_at_the_edge,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+glass_marked_at_the_edge,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+glass_marked_at_the_edge,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+glass_marked_at_the_edge,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+glass_marked_at_the_edge,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+field_notes_upside_down,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+field_notes_upside_down,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+field_notes_upside_down,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+field_notes_upside_down,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+field_notes_upside_down,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+field_notes_upside_down,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+field_notes_upside_down,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+field_notes_upside_down,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+field_notes_upside_down,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+field_notes_upside_down,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+field_notes_upside_down,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+field_notes_upside_down,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+night_lens,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+night_lens,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+night_lens,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+night_lens,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+night_lens,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+night_lens,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+night_lens,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+night_lens,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+night_lens,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+night_lens,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+night_lens,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+night_lens,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_second_blank,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+the_second_blank,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_second_blank,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_second_blank,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+the_second_blank,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_second_blank,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_second_blank,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+the_second_blank,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_second_blank,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_second_blank,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+the_second_blank,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_second_blank,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+borrowed_kettle,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+borrowed_kettle,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+borrowed_kettle,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+borrowed_kettle,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+borrowed_kettle,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+borrowed_kettle,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+borrowed_kettle,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+borrowed_kettle,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+borrowed_kettle,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+borrowed_kettle,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+borrowed_kettle,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+borrowed_kettle,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_ruler_at_the_window,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+a_ruler_at_the_window,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_ruler_at_the_window,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_ruler_at_the_window,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+a_ruler_at_the_window,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_ruler_at_the_window,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_ruler_at_the_window,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+a_ruler_at_the_window,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_ruler_at_the_window,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_ruler_at_the_window,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+a_ruler_at_the_window,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_ruler_at_the_window,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+marks_on_the_handcart,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+marks_on_the_handcart,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+marks_on_the_handcart,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+marks_on_the_handcart,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+marks_on_the_handcart,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+marks_on_the_handcart,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+marks_on_the_handcart,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+marks_on_the_handcart,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+marks_on_the_handcart,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+marks_on_the_handcart,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+marks_on_the_handcart,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+marks_on_the_handcart,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+uncut_route_boards,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+uncut_route_boards,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+uncut_route_boards,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+uncut_route_boards,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+uncut_route_boards,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+uncut_route_boards,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+uncut_route_boards,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+uncut_route_boards,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+uncut_route_boards,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+uncut_route_boards,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+uncut_route_boards,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+uncut_route_boards,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_hook_at_every_gate,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+a_hook_at_every_gate,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_hook_at_every_gate,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_hook_at_every_gate,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+a_hook_at_every_gate,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_hook_at_every_gate,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_hook_at_every_gate,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+a_hook_at_every_gate,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_hook_at_every_gate,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_hook_at_every_gate,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+a_hook_at_every_gate,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_hook_at_every_gate,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+return_trip_seats,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+return_trip_seats,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+return_trip_seats,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+return_trip_seats,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+return_trip_seats,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+return_trip_seats,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+return_trip_seats,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+return_trip_seats,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+return_trip_seats,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+return_trip_seats,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+return_trip_seats,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+return_trip_seats,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+reflectors_at_the_turn,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+reflectors_at_the_turn,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+reflectors_at_the_turn,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+reflectors_at_the_turn,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+reflectors_at_the_turn,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+reflectors_at_the_turn,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+reflectors_at_the_turn,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+reflectors_at_the_turn,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+reflectors_at_the_turn,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+reflectors_at_the_turn,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+reflectors_at_the_turn,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+reflectors_at_the_turn,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_quiet_ramp,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+the_quiet_ramp,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_quiet_ramp,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_quiet_ramp,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+the_quiet_ramp,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_quiet_ramp,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_quiet_ramp,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+the_quiet_ramp,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_quiet_ramp,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_quiet_ramp,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+the_quiet_ramp,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_quiet_ramp,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+baskets_in_the_loading_bay,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+baskets_in_the_loading_bay,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+baskets_in_the_loading_bay,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+baskets_in_the_loading_bay,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+baskets_in_the_loading_bay,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+baskets_in_the_loading_bay,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+baskets_in_the_loading_bay,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+baskets_in_the_loading_bay,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+baskets_in_the_loading_bay,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+baskets_in_the_loading_bay,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+baskets_in_the_loading_bay,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+baskets_in_the_loading_bay,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+platform_seat_lottery,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+platform_seat_lottery,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+platform_seat_lottery,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+platform_seat_lottery,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+platform_seat_lottery,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+platform_seat_lottery,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+platform_seat_lottery,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+platform_seat_lottery,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+platform_seat_lottery,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+platform_seat_lottery,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+platform_seat_lottery,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+platform_seat_lottery,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+white_line_from_the_window,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+white_line_from_the_window,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+white_line_from_the_window,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+white_line_from_the_window,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+white_line_from_the_window,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+white_line_from_the_window,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+white_line_from_the_window,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+white_line_from_the_window,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+white_line_from_the_window,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+white_line_from_the_window,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+white_line_from_the_window,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+white_line_from_the_window,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+letters_on_the_milk_cart,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+letters_on_the_milk_cart,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+letters_on_the_milk_cart,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+letters_on_the_milk_cart,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+letters_on_the_milk_cart,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+letters_on_the_milk_cart,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+letters_on_the_milk_cart,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+letters_on_the_milk_cart,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+letters_on_the_milk_cart,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+letters_on_the_milk_cart,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+letters_on_the_milk_cart,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+letters_on_the_milk_cart,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+spare_axle_rack,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+spare_axle_rack,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+spare_axle_rack,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+spare_axle_rack,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+spare_axle_rack,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+spare_axle_rack,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+spare_axle_rack,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+spare_axle_rack,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+spare_axle_rack,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+spare_axle_rack,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+spare_axle_rack,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+spare_axle_rack,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_walking_freight_shift,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+the_walking_freight_shift,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_walking_freight_shift,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_walking_freight_shift,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+the_walking_freight_shift,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_walking_freight_shift,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_walking_freight_shift,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+the_walking_freight_shift,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_walking_freight_shift,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_walking_freight_shift,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+the_walking_freight_shift,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_walking_freight_shift,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+timetable_on_glass,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+timetable_on_glass,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+timetable_on_glass,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+timetable_on_glass,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+timetable_on_glass,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+timetable_on_glass,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+timetable_on_glass,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+timetable_on_glass,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+timetable_on_glass,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+timetable_on_glass,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+timetable_on_glass,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+timetable_on_glass,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+dry_shadow,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+dry_shadow,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+dry_shadow,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+dry_shadow,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+dry_shadow,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+dry_shadow,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+dry_shadow,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+dry_shadow,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+dry_shadow,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+dry_shadow,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+dry_shadow,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+dry_shadow,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+extra_cord_on_the_pole,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+extra_cord_on_the_pole,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+extra_cord_on_the_pole,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+extra_cord_on_the_pole,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+extra_cord_on_the_pole,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+extra_cord_on_the_pole,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+extra_cord_on_the_pole,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+extra_cord_on_the_pole,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+extra_cord_on_the_pole,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+extra_cord_on_the_pole,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+extra_cord_on_the_pole,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+extra_cord_on_the_pole,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+insulator_box,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+insulator_box,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+insulator_box,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+insulator_box,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+insulator_box,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+insulator_box,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+insulator_box,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+insulator_box,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+insulator_box,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+insulator_box,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+insulator_box,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+insulator_box,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+load_at_sunrise,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+load_at_sunrise,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+load_at_sunrise,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+load_at_sunrise,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+load_at_sunrise,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+load_at_sunrise,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+load_at_sunrise,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+load_at_sunrise,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+load_at_sunrise,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+load_at_sunrise,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+load_at_sunrise,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+load_at_sunrise,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+gutter_ladders,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+gutter_ladders,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+gutter_ladders,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+gutter_ladders,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+gutter_ladders,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+gutter_ladders,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+gutter_ladders,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+gutter_ladders,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+gutter_ladders,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+gutter_ladders,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+gutter_ladders,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+gutter_ladders,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_light_over_the_square,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+the_light_over_the_square,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_light_over_the_square,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+the_light_over_the_square,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+the_light_over_the_square,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_light_over_the_square,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+the_light_over_the_square,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+the_light_over_the_square,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_light_over_the_square,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+the_light_over_the_square,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+the_light_over_the_square,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+the_light_over_the_square,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+new_paint_on_an_old_valve,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+new_paint_on_an_old_valve,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+new_paint_on_an_old_valve,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+new_paint_on_an_old_valve,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+new_paint_on_an_old_valve,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+new_paint_on_an_old_valve,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+new_paint_on_an_old_valve,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+new_paint_on_an_old_valve,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+new_paint_on_an_old_valve,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+new_paint_on_an_old_valve,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+new_paint_on_an_old_valve,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+new_paint_on_an_old_valve,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+windless_corner,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+windless_corner,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+windless_corner,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+windless_corner,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+windless_corner,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+windless_corner,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+windless_corner,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+windless_corner,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+windless_corner,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+windless_corner,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+windless_corner,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+windless_corner,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+fittings_from_the_practice_panel,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+fittings_from_the_practice_panel,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+fittings_from_the_practice_panel,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+fittings_from_the_practice_panel,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+fittings_from_the_practice_panel,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+fittings_from_the_practice_panel,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+fittings_from_the_practice_panel,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+fittings_from_the_practice_panel,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+fittings_from_the_practice_panel,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+fittings_from_the_practice_panel,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+fittings_from_the_practice_panel,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+fittings_from_the_practice_panel,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+tools_by_the_access_door,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+tools_by_the_access_door,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+tools_by_the_access_door,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+tools_by_the_access_door,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+tools_by_the_access_door,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+tools_by_the_access_door,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+tools_by_the_access_door,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+tools_by_the_access_door,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+tools_by_the_access_door,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+tools_by_the_access_door,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+tools_by_the_access_door,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+tools_by_the_access_door,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_whistle_in_the_main,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+a_whistle_in_the_main,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_whistle_in_the_main,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+a_whistle_in_the_main,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+a_whistle_in_the_main,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_whistle_in_the_main,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+a_whistle_in_the_main,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+a_whistle_in_the_main,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_whistle_in_the_main,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+a_whistle_in_the_main,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+a_whistle_in_the_main,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+a_whistle_in_the_main,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+rags_in_the_returns_bin,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+rags_in_the_returns_bin,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+rags_in_the_returns_bin,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+rags_in_the_returns_bin,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+rags_in_the_returns_bin,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+rags_in_the_returns_bin,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+rags_in_the_returns_bin,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+rags_in_the_returns_bin,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+rags_in_the_returns_bin,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+rags_in_the_returns_bin,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+rags_in_the_returns_bin,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+rags_in_the_returns_bin,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+old_meter_tenths,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+old_meter_tenths,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+old_meter_tenths,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+old_meter_tenths,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+old_meter_tenths,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+old_meter_tenths,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+old_meter_tenths,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+old_meter_tenths,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+old_meter_tenths,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+old_meter_tenths,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+old_meter_tenths,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+old_meter_tenths,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+pole_plates_on_canvas,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+pole_plates_on_canvas,offline_a,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+pole_plates_on_canvas,offline_b,mother_superior,I made a decision while you were in the berth. {briefing},Sen kabindeyken kararı ben verdim. {briefing}
+pole_plates_on_canvas,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+pole_plates_on_canvas,offline_a,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+pole_plates_on_canvas,offline_b,high_father,I entered this in the absence log. {briefing},Bunu yokluk kaydına işledim. {briefing}
+pole_plates_on_canvas,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+pole_plates_on_canvas,offline_a,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+pole_plates_on_canvas,offline_b,bolo,Here is the one I put a mark beside in the report. {briefing},Raporda yanına işaret koyduğum kayıt burada. {briefing}
+pole_plates_on_canvas,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+pole_plates_on_canvas,offline_a,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+pole_plates_on_canvas,offline_b,burkai,This happened with the berth shut. {briefing},Kabin kapalıyken bu oldu. {briefing}
+basin_mirrors,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+basin_mirrors,warning,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+basin_mirrors,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+basin_mirrors,warning,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+basin_mirrors,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+basin_mirrors,warning,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+basin_mirrors,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+basin_mirrors,warning,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+glass_rain,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+glass_rain,warning,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+glass_rain,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+glass_rain,warning,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+glass_rain,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+glass_rain,warning,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+glass_rain,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+glass_rain,warning,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+sixth_current,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+sixth_current,warning,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+sixth_current,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+sixth_current,warning,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+sixth_current,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+sixth_current,warning,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+sixth_current,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+sixth_current,warning,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+double_sunset,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+double_sunset,warning,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+double_sunset,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+double_sunset,warning,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+double_sunset,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+double_sunset,warning,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+double_sunset,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+double_sunset,warning,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+lower_valves,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+lower_valves,warning,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+lower_valves,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+lower_valves,warning,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+lower_valves,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+lower_valves,warning,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+lower_valves,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+lower_valves,warning,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+iron_bloom,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+iron_bloom,warning,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+iron_bloom,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+iron_bloom,warning,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+iron_bloom,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+iron_bloom,warning,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+iron_bloom,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+iron_bloom,warning,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+retaining_steps,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+retaining_steps,warning,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+retaining_steps,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+retaining_steps,warning,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+retaining_steps,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+retaining_steps,warning,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+retaining_steps,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+retaining_steps,warning,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+return_tide,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+return_tide,warning,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+return_tide,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+return_tide,warning,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+return_tide,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+return_tide,warning,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+return_tide,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+return_tide,warning,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+drift_markers,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+drift_markers,warning,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+drift_markers,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+drift_markers,warning,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+drift_markers,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+drift_markers,warning,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+drift_markers,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+drift_markers,warning,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+warm_snow,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+warm_snow,warning,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+warm_snow,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+warm_snow,warning,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+warm_snow,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+warm_snow,warning,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+warm_snow,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+warm_snow,warning,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+low_ceiling,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+low_ceiling,warning,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+low_ceiling,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+low_ceiling,warning,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+low_ceiling,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+low_ceiling,warning,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+low_ceiling,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+low_ceiling,warning,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+blue_hour,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+blue_hour,warning,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+blue_hour,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+blue_hour,warning,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+blue_hour,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+blue_hour,warning,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+blue_hour,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+blue_hour,warning,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+silt_letters,briefing,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+silt_letters,warning,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+silt_letters,briefing,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+silt_letters,warning,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+silt_letters,briefing,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+silt_letters,warning,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+silt_letters,briefing,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+silt_letters,warning,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+settlers_bell,briefing,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+settlers_bell,warning,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+settlers_bell,briefing,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+settlers_bell,warning,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+settlers_bell,briefing,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+settlers_bell,warning,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+settlers_bell,briefing,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}
+settlers_bell,warning,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+air_return,briefing,mother_superior,I have the note the crew left at the desk. {briefing},Ekibin masaya bıraktığı not bende. {briefing}
+air_return,warning,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+air_return,briefing,high_father,The observation appears in the working log. {briefing},Gözlem çalışma kaydında yer alıyor. {briefing}
+air_return,warning,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+air_return,briefing,bolo,I kept the field copy. You can read along. {briefing},Saha nüshasını sakladım. Oradan takip edebilirsin. {briefing}
+air_return,warning,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+air_return,briefing,burkai,I read the record while the shift changed. {briefing},Vardiya değişirken kaydı okudum. {briefing}
+air_return,warning,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+shadow_front,briefing,mother_superior,The crew came to see me after their shift. {briefing},Ekip vardiyadan sonra beni görmeye geldi. {briefing}
+shadow_front,warning,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+shadow_front,briefing,high_father,I have the crew's report. Here is what it records. {briefing},Ekibin raporu bende. Kayda geçenler şöyle. {briefing}
+shadow_front,warning,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+shadow_front,briefing,bolo,I asked them to show me where they were standing. {briefing},Onlardan nerede durduklarını göstermelerini istedim. {briefing}
+shadow_front,warning,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+shadow_front,briefing,burkai,There's a seat by the window. Read this with me. {briefing},Pencerenin yanında bir koltuk var. Bunu benimle oku. {briefing}
+shadow_front,warning,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+standing_wave,briefing,mother_superior,Let me tell you what the people who were there saw. {briefing},Orada olanların ne gördüğünü anlatayım. {briefing}
+standing_wave,warning,mother_superior,The person who brought this in is still waiting upstairs. {briefing},Haberi getiren kişi hâlâ üst katta bekliyor. {briefing}
+standing_wave,briefing,high_father,Dispatch has accounted for the time and materials involved. {briefing},Sevk merkezi kullanılan zamanı ve malzemeyi kayda aldı. {briefing}
+standing_wave,warning,high_father,Dispatch has confirmed the following account. {briefing},Sevk merkezi aşağıdaki kaydı doğruladı. {briefing}
+standing_wave,briefing,bolo,The first line on this page caught my eye. {briefing},Bu sayfanın ilk satırı gözüme takıldı. {briefing}
+standing_wave,warning,bolo,Leave that page open. There's a detail in the crew's account. {briefing},Sayfayı açık bırak. Ekibin anlattığında bir ayrıntı var. {briefing}
+standing_wave,briefing,burkai,Hold the sheet flat. This is the crew's account. {briefing},Sayfayı düz tut. Ekibin kaydı burada. {briefing}
+standing_wave,warning,burkai,Wait by the table. I brought the report. {briefing},Masanın yanında dur. Raporu getirdim. {briefing}
+reverse_signal,briefing,mother_superior,Someone came back to make sure their crew's report reached you. {briefing},Biri ekibinin raporunun sana ulaştığından emin olmak için geri geldi. {briefing}
+reverse_signal,warning,mother_superior,I asked the shift lead to give me the account in their own words. {briefing},Vardiya sorumlusundan olayı kendi sözleriyle aktarmasını istedim. {briefing}
+reverse_signal,briefing,high_father,I pulled the relevant entry from the shift log. {briefing},Vardiya kaydından ilgili satırı çıkardım. {briefing}
+reverse_signal,warning,high_father,I checked the report against the shift record. {briefing},Raporu vardiya kaydıyla karşılaştırdım. {briefing}
+reverse_signal,briefing,bolo,I copied this into the margin of my notes. {briefing},Bunu notlarımın kenarına kopyaladım. {briefing}
+reverse_signal,warning,bolo,I went back to the crew for the part they left out of the summary. {briefing},Özete yazmadıkları kısmı öğrenmek için ekibin yanına döndüm. {briefing}
+reverse_signal,briefing,burkai,The crew is off shift. I have what they wrote. {briefing},Ekip vardiyadan çıktı. Yazdıkları bende. {briefing}
+reverse_signal,warning,burkai,Here. The crew left this page. {briefing},Bak. Ekip bu sayfayı bıraktı. {briefing}

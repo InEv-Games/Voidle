@@ -415,7 +415,7 @@ func _build_tree_graph() -> void:
 
 		# its name under it, so the tree reads without hovering every node
 		var name_l := Label.new()
-		name_l.text = String(node.name)
+		name_l.text = node.localized_name()
 		if _font: name_l.add_theme_font_override("font", _font)
 		name_l.add_theme_font_size_override("font_size", 9 if shape_type != 2 else 11)
 		name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -485,15 +485,15 @@ func _build_tree_graph() -> void:
 		max_lv = node.max_level
 		
 		# Show title. If it is leveled, we will put the level info at the top right inside body
-		var tip_title: String = node.name
+		var tip_title: String = node.localized_name()
 		var tip_body: Array = []
 		var tip_cost := ""
 		
 		# Root is a dummy central core - format clean
 		if id == "root":
-			tip_body.append(node.description)
+			tip_body.append(node.localized_description())
 		elif node.act2:
-			tip_body.append(node.description + "\n\n[color=#9d8cff]✦ Later civilization ✦[/color]")
+			tip_body.append(node.localized_description() + "\n\n[color=#9d8cff]✦ " + Narrative.ui("research.later") + " ✦[/color]")
 		else:
 			var body_str := ""
 			# Format level information to show at the right top of the tooltip body
@@ -504,7 +504,7 @@ func _build_tree_graph() -> void:
 					body_str += "[right][color=#e5c24b]Level %d/%d[/color][/right]\n" % [cur_lv, max_lv]
 				
 			# Normal nodes — names of buildings and districts open nested tips
-			body_str += Glossary.link(node.description)
+			body_str += Glossary.link(node.localized_description())
 			
 			var effect_text: String = Glossary.link(st.call("effect_text", id))
 			for bid: String in node.grants:

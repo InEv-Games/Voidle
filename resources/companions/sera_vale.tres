@@ -6,9 +6,6 @@
 script = ExtResource("1_bvx5o")
 companion_id = "sera_vale"
 display_name = "Sera Vale"
-role = "Wandering trader"
-bio = "Knows every route worth flying and most that aren't. Her bronze compass ignores the poles and points at the Moon."
-hint = "Someone else is digging in the Old Ruins of your home world."
 bonus_resource = "credits"
 legacy_relic_id = "first_compass"
 retired = true

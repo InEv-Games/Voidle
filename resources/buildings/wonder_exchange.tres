@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "wonder_exchange"
-display_name = "Grand Exchange"
-description = "Increases Credits production in this City by 10%."
 allowed_poi_types = Array[int]([8])
 surface_only = true
 is_wonder = true

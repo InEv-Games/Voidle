@@ -1,6 +1,5 @@
 ## DemoEndScreen — "CIVILIZATION 0 COMPLETE" (scenes/ui/DemoEndScreen.tscn).
-## Texts, colours and layout are edited in the scene. Labels may hold
-## placeholders, filled in when the screen opens:
+## Text comes from the shared interface CSV, with placeholders filled in here:
 ##   {planet}   the world the rocket reached
 ##   {minutes} {worlds} {cities} {research}   GameState.demo_stats()
 ## The fractal collapse (the Civilization 0 tree folding into one point) plays
@@ -22,14 +21,18 @@ var _t := 0.0
 func _ready() -> void:
 	var tgt := GameState.get_planet_data(int(GameState.expedition("rocket").get("target_seed", -1)))
 	var fill := GameState.demo_stats()
-	fill["planet"] = tgt.planet_name if tgt != null else "a new world"
-	_fill_labels(_content, fill)
+	fill["planet"] = tgt.planet_name if tgt != null else Narrative.ui("world.new")
+	(_content.get_node("Title") as Label).text = Narrative.ui("demo.title")
+	(_content.get_node("Subtitle") as Label).text = Narrative.ui("demo.arrival", fill)
+	(_content.get_node("Stats") as Label).text = Narrative.ui("demo.stats", fill)
+	(_content.get_node("Thanks") as Label).text = Narrative.ui("demo.thanks")
+	_keep.text = Narrative.ui("demo.keep_playing")
 	_keep.pressed.connect(func() -> void:
 		AudioManager.play("click")
 		_close())
 	# the demo's end (playtest 12.11 K49): back to the main menu, or keep playing
 	var menu := Button.new()
-	menu.text = "MAIN MENU"
+	menu.text = Narrative.ui("button.main_menu")
 	menu.focus_mode = Control.FOCUS_NONE
 	menu.custom_minimum_size = Vector2(160, _keep.custom_minimum_size.y)
 	menu.add_theme_font_size_override("font_size", 12)
@@ -51,17 +54,6 @@ func _ready() -> void:
 		_rings.queue_redraw(), 0.0, 1.0, collapse_sec).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	tw.tween_property(_content, "modulate:a", 1.0, 1.6).set_delay(content_delay)
 	AudioManager.play("building_done")
-
-## Replaces {placeholders} in every Label / RichTextLabel / Button under `n`.
-func _fill_labels(n: Node, fill: Dictionary) -> void:
-	for c in n.get_children():
-		if c is Label:
-			(c as Label).text = (c as Label).text.format(fill)
-		elif c is RichTextLabel:
-			(c as RichTextLabel).text = (c as RichTextLabel).text.format(fill)
-		elif c is Button:
-			(c as Button).text = (c as Button).text.format(fill)
-		_fill_labels(c, fill)
 
 ## Nested hexagon rings fold into one point — the whole Civilization 0 tree
 ## becoming the centre node of Civilization 1's tree.

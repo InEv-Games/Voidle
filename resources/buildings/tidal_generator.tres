@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "tidal_generator"
-display_name = "Tidal Generator"
-description = "Turns the tides into energy. Must stand on a Sea Coast of a liquid sea."
 allowed_poi_types = Array[int]([2])
 allowed_planet_types = Array[int]([])
 base_cost = 75.0

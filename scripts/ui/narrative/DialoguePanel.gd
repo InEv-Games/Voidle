@@ -52,6 +52,9 @@ static func create() -> DialoguePanel:
 	return (load(SCENE_PATH) as PackedScene).instantiate() as DialoguePanel
 
 func _ready() -> void:
+	_next.label_text = Narrative.ui("button.continue")
+	_skip.label_text = Narrative.ui("button.skip")
+	_log_btn.label_text = Narrative.ui("button.log")
 	_card.visible = false   # until a scene shows it (the scene may keep it visible for editing)
 	(_hero.get_node("Title") as Label).autowrap_mode = TextServer.AUTOWRAP_OFF   # one line
 	_hero.set_outline()   # the speaker's portrait stands behind it
@@ -60,12 +63,12 @@ func _ready() -> void:
 		AudioManager.play("click")
 		skip_requested.emit())
 	_skip.mouse_entered.connect(func() -> void:
-		TooltipManager.show_tip("Skip", "You have played this before: skip the rest of the scene.  [Esc]"))
+		TooltipManager.show_tip(Narrative.ui("button.skip"), Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.dialogue.skip")))
 	_skip.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	_log_btn.visible = false   # revision 12.11: the Log lives on the news bar, bottom right
 	_log_btn.pressed.connect(func() -> void: log_requested.emit())
 	_log_btn.mouse_entered.connect(func() -> void:
-		TooltipManager.show_tip("Narrative Log", "Read again what has been said.  [L]"))
+		TooltipManager.show_tip(Narrative.ui("log.title"), Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.dialogue.log")))
 	_log_btn.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	_next.pressed.connect(_on_next)
 
@@ -114,10 +117,12 @@ func hide_panel() -> void:
 		_card.modulate.a = 1.0)
 
 func show_line(speaker: String, text: String, portrait: Texture2D) -> void:
+	_next.label_text = Narrative.ui("button.continue")
+	_skip.label_text = Narrative.ui("button.skip")
 	_light_btn(null)
 	_clear_choices()
 	# the speaker is the hero (the narrator too), in the title font
-	_hero.title = "NARRATOR" if speaker == "" else speaker.to_upper()
+	_hero.title = Narrative.ui("dialogue.narrator") if speaker in ["", "Narrator"] else speaker.to_upper()
 	var was := _portrait.texture if _portrait.visible else null
 	_portrait.visible = portrait != null
 	if portrait != null:

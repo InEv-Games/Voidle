@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "lunar_spaceport"
-display_name = "Lunar Spaceport"
-description = "Launch complex in low lunar gravity. The final rocket is prepared here. Moon Capital only."
 allowed_poi_types = Array[int]([0])
 allowed_planet_types = Array[int]([6])
 tier = 3

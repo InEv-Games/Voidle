@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "mantle_cracker"
-display_name = "Mantle Cracker"
-description = "Cracks the mantle for huge mineral yields. Burns Fuel."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 1800.0

@@ -18,8 +18,6 @@ enum Terrain { RUINS, CRATER, ANY }
 ## a notched bar of how many are done. Empty: a place of its own.
 @export var ruin_id: String = ""
 @export var display_name: String = ""
-## One line under the name, before the player pays.
-@export_multiline var teaser: String = ""
 ## { resource id: amount } paid to start digging: credits only (playtest 07.11),
 ## a quarter less inside a City's reach (Excavations.cost_of).
 @export var cost: Dictionary = {}

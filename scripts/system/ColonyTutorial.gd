@@ -7,6 +7,7 @@ const START_RULES := "colony_start_rules"
 const PLACEMENT_ASSIST := "course:placement_assist"
 const BUILD_TARIFF_FLAG := "course:shared_building_tariff"
 const FIRST_DIG := "vesyn_toppled_stones"
+const FERRITE_SALE := 50.0
 const CITY_HOUSING := 200
 const CITY_LV2_HOUSING := 10000
 const STEPS := [
@@ -40,54 +41,6 @@ const RESEARCH := {"mining": "start_production", "civilization": "civilization_s
 	"trade": "trade_access"}
 const LENSES := {"residential": "residential", "energy": "energy", "commercial": "commercial",
 	"science": "science", "production": "production"}
-const LINES := {
-	"turn": "This is the surface feed from I-330. Hold the right mouse button and drag to turn the globe. WASD works here too.",
-	"zoom": "Roll the wheel to bring the landing area closer.",
-	"city": "Choose a site for the City and give it a name.",
-	"survey": "Build a Survey Office in the Capital. We need a surface survey before placing the other districts.",
-	"residential": "Open the Population lens and place a Residential District.",
-	"housing": "The population indicator shows our housing and available workers. Open the district and build one Low-rise Housing.",
-	"comms": "Build a Communications Station in the other Capital slot. We can start receiving the news.",
-	"energy": "Open the Energy lens and place an Energy District. A mountain site will let us build a Wind Turbine later.",
-	"solar": "Build a Solar Array. Check the power indicator after it starts supplying the grid.",
-	"capital_2": "We need room for a government. Upgrade the Capital District to open a third building slot.",
-	"government": "Build the Government Building in the new slot. Then you can appoint an advisor.",
-	"advisor": "You have heard from both of us. Choose who will advise you.",
-	"inbox": "Open Notifications. If you miss something I tell you, look there for issues you can act on.",
-	"housing_fill": "Our workers have run out of housing and output has fallen. Follow the population warning and fill the two empty housing slots.",
-	"solar_fill": "The new homes have put the grid in deficit. Follow the energy warning and fill both Solar Array slots.",
-	"commercial": "Follow the City notification. Select the Commercial lens and use the City's last district slot for Commerce.",
-	"market": "Open the Commercial District and build a Market. Compare its monthly income with the district's own income.",
-	"residential_2": "We'll need more housing for the labs and factories. A district needs a road to a neighbour at the next level. The Capital is already level 2. Upgrade Residential.",
-	"housing_five": "Fill both new housing slots. Check available workers once the homes are ready.",
-	"city_2": "We need a Science District. Look at the City panel: all three district slots are full. Upgrade the City to make room.",
-	"energy_2": "The labs and the refinery will draw from this grid too. Upgrade the Energy District. It has a road to the level 2 Capital.",
-	"solar_four": "Build one more Solar Array. Leave the fifth slot free for a stronger generator.",
-	"science": "Use the Science lens and place the Science District.",
-	"lab": "Build a Field Lab. Its Science pays for research in the Upgrade Tree.",
-	"mining": "Buy Mining Operations in the Upgrade Tree. Hover over a connected node before closing the tree. Each purchase raises the price of other research.",
-	"production": "Open the Production lens and establish a Production District.",
-	"quarry": "Build a Surface Quarry to extract Ferrite. The first delivery will show how much stock we can hold.",
-	"overflow": "The first load is coming in. Check how much the temporary store accepts and how much spills.",
-	"warehouse": "Our Ferrite store has filled up. Build a Warehouse and inspect the new storage limits.",
-	"civilization": "We are still a Type 0 civilization. To establish ourselves on this planet and reach beyond it, begin Civilization Studies at the foot of the space branch.",
-	"processing": "Research Basic Processing so the quarry's Ferrite can be turned into Goods.",
-	"factory": "Build a Goods Factory. The start-up supplies include enough Ferrite for its first production cycle.",
-	"first_goods": "Watch the factory's first cycle. It consumes four Ferrite and adds Goods to the stock.",
-	"wind": "Research Wind Power to supply the factory. Our Energy District can take a Wind Turbine.",
-	"turbine": "Build the Wind Turbine in the fifth slot. The mountain site makes it cheaper to build. Set aside one Goods for each month it runs.",
-	"habitat_research": "We need more workers for the bureau. Research Habitat Blocks so we can fit more housing in the same district.",
-	"remove_house": "Use Remove on one Low-rise Housing. Check its refund before opening the new slot.",
-	"habitat": "Build a Habitat Block in the empty slot. Its housing rises by five thousand and it needs one Goods per month.",
-	"capital_3": "Upgrade the Capital District to level 3. We need the fourth slot for the Archaeology Bureau.",
-	"trade": "The bureau needs Goods we cannot spare yet. Research Trade Access so we can sell Ferrite and buy what we need.",
-	"sell": "Open Trade and sell fifty Ferrite. Keep a little back for the factory.",
-	"buy": "Use the sale proceeds to buy Goods for the bureau. Complete the purchase yourself in Trade.",
-	"bureau": "Build the Archaeology Bureau with the Goods you bought. I'll show you the site once it opens.",
-	"dig": "Follow the excavation notification to The Toppled Stones and start the dig.",
-	"dig_result": "Return to the site through Notifications when the excavation is ready. Read the report and decide what to do with the find.",
-	"bolo": "Bolo can now advise us. Open Government, choose Bolo and confirm the paid handover.",
-}
 
 static func active() -> bool:
 	return bool(GameState.story_flags.get(FLAG, false)) and GameState.tutorial_step != "done" \
@@ -268,7 +221,7 @@ static func trade_limit(id: String, selling: bool, quantity: float) -> float:
 	if not acknowledged():
 		return 0.0
 	if step() == "sell" and selling and id == "ferrite":
-		return minf(quantity, maxf(0.0, 50.0 - _trade_amount("sell", id)))
+		return minf(quantity, maxf(0.0, FERRITE_SALE - _trade_amount("sell", id)))
 	if step() == "buy" and id == "goods":
 		if not selling:
 			return minf(quantity, _goods_to_buy())
@@ -321,7 +274,7 @@ static func _cost(pd: PlanetData, pp: PlanetProgress, id: String) -> Dictionary:
 		return {"science": SkillTree.get_next_cost(research)}
 	match id:
 		"city_2": return {"credits": Leveling.city_level_credits(2)}
-		"sell": return {"ferrite": 54.0}
+		"sell": return {"ferrite": FERRITE_SALE + 4.0}
 		"buy": return {"credits": Trade.buy_cost("goods", _goods_to_buy())}
 		"first_goods": return {} if Trade.stock("goods") > 0.0 else {"ferrite": 4.0}
 		"dig":
@@ -361,7 +314,7 @@ static func _done(pd: PlanetData, pp: PlanetProgress, id: String) -> bool:
 			return city != null and Leveling.city_level(pp, city) >= 2
 		"advisor": return not GameState.active_advisor.is_empty()
 		"first_goods": return Trade.stock("goods") >= 1.0
-		"sell": return _trade_amount("sell", "ferrite") >= 50.0
+		"sell": return _trade_amount("sell", "ferrite") >= FERRITE_SALE
 		"buy": return _trade_amount("buy", "goods") > 0.0 and Trade.stock("goods") >= _bureau_goods_target(pd, pp)
 		"dig": return GameState.excavations_digging.has(FIRST_DIG) or Excavations.is_done(FIRST_DIG)
 		"dig_result": return Excavations.is_done(FIRST_DIG) and GameState.unlocked_advisors.has("bolo")
@@ -378,6 +331,14 @@ static func tick(view: Node) -> void:
 	var pp := GameState.get_planet(pd.seed)
 	var id := step()
 	var building := _building_for_step(pd, id)
+	if id == "turn" and not acknowledged() and not Narrative.has_played("opening_arrival"):
+		var opening := Narrative.scene_lines("opening_arrival")
+		if not opening.is_empty():
+			Narrative.play("opening_arrival", {"id": "opening_arrival", "lines": opening, "pause": false})
+			return
+	if id == "dig_result" and Excavations.is_done(FIRST_DIG) and GameState.bolo_intro_route.is_empty():
+		Excavations.play_bolo_excavation()
+		return
 	# An older save can already be at construction after buying only Wind Power.
 	if id == "turbine" and not _done(pd, pp, id) and not SkillTree.is_unlocked(research_for_step("wind")):
 		GameState.story_flags["course:index"] = STEPS.find("wind")
@@ -396,7 +357,7 @@ static func tick(view: Node) -> void:
 			if id == "mining" and SkillTreeView.is_open:
 				return
 			if id == "comms":
-				NewsFeed.post("Surface station online. The first transmission has been received.", NewsFeed.Kind.EVENT)
+				NewsFeed.post_story("first_surface_transmission")
 			if id == "bolo":
 				for event: String in ["city_founded", "building_completed", "research_completed", "excavation_ready"]:
 					GameState.story_flags["bark:" + event] = true
@@ -404,7 +365,7 @@ static func tick(view: Node) -> void:
 				SettingsManager.tutorial_ever_done = true
 				SettingsManager.save_settings()
 				GameState._complete_advisor_roster()
-				NewsFeed.post("The colony is yours to lead.", NewsFeed.Kind.EVENT)
+				NewsFeed.post_story("first_government_handover")
 			else:
 				GameState.story_flags["course:index"] = index() + 1
 				GameState.story_flags["course:confirmed"] = false
@@ -413,35 +374,21 @@ static func tick(view: Node) -> void:
 			if not research_for_step(id).is_empty() and SkillTreeView.is_open:
 				HUDManager._try_close_skill_tree()
 			view.call("_refresh_colony_course")
+			_play_completion_line(id)
 			GameState.save()
 			return
 		_open_action(view, id)
 		return
-	var speaker := ""
-	if GameState.active_advisor.is_empty():
-		speaker = "Mother Superior" if index() % 2 == 0 else "High Father"
-	var line: String = LINES[id]
-	match id:
-		"housing_fill":
-			if Economy.free_population(pd, pp) >= 0:
-				line = "Open the Residential slot notice and fill both housing slots before we expand."
-		"solar_fill":
-			var power := ProductionManager.get_global_energy_split()
-			if power.x >= power.y:
-				line = "Open the Energy District's slot notice and fill both slots with Solar Arrays."
-		"wind":
-			if research_for_step(id) == "solar_matrix":
-				line = "Research Solar Matrix to supply the factory. We can install it in our Energy District on this terrain."
-		"turbine":
-			if building[0] == "solar_matrix":
-				line = "Build the Solar Matrix in the fifth slot. Set aside one Goods for each month it runs."
-	var lines := [[speaker, line]]
-	if id == "buy":
-		lines.append([speaker, "If the Goods store is full, sell two to make room for the order."])
+	var lines := _dialogue_lines(pd, pp, id)
+	if lines.is_empty():
+		lines = [["", id.replace("_", " ").capitalize()]]
 	var short := _missing(_cost(pd, pp, id))
 	if not short.is_empty():
-		lines.append([speaker, _supply_line(id) + "\n" + Narrative.amounts_text(short)])
-	Narrative.play("", "colony_tutorial", {"id": "course:" + id, "lines": lines, "once": false,
+		var supplies := Narrative.scene_lines("tutorial_supplies", [_supply_branch(id)])
+		if not supplies.is_empty():
+			supplies[0][1] += "\n" + Narrative.amounts_text(short)
+			lines.append_array(supplies)
+	Narrative.play("colony_tutorial", {"id": "course:" + id, "lines": lines, "once": false,
 		"on_done": func(_exit: String) -> void:
 			if not active() or step() != id:
 				return
@@ -449,25 +396,72 @@ static func tick(view: Node) -> void:
 			for resource: String in supplies:
 				Economy.add(resource, float(supplies[resource]))
 			if not supplies.is_empty():
-				Narrative.log_event("Tutorial supplies: " + Narrative.amounts_text(supplies))
+				Narrative.log_event(Narrative.ui("log.tutorial_supplies", {"amounts": Narrative.amounts_text(supplies)}))
 			GameState.story_flags[BUILD_TARIFF_FLAG] = true
 			GameState.story_flags["course:confirmed"] = true
 			GameState.save()
 			_open_action(view, id)
 			_focus_action(view, pd, id)})
 
-static func _supply_line(id: String) -> String:
+static func _dialogue_lines(pd: PlanetData, pp: PlanetProgress, id: String) -> Array:
+	var branches: Array = []
+	var tokens := {}
+	match id:
+		"city":
+			branches.append("assisted" if placement_assisted() else "unassisted")
+		"inbox", "bolo":
+			branches.append("mother_superior" if GameState.active_advisor == "mother_superior" else "high_father")
+		"housing_fill":
+			branches.append("housing_short" if Economy.free_population(pd, pp) < 0 else "housing_covered")
+		"energy", "solar_fill":
+			var power := ProductionManager.get_global_energy_split()
+			branches.append("grid_deficit" if power.y > power.x + 0.001 else "grid_covered")
+		"wind", "turbine":
+			branches.append(_grid_building(pd))
+		"overflow":
+			tokens["capacity"] = Economy.fmt(Economy.cap("ferrite"))
+		"first_goods":
+			var factory := BuildingDef.find("refinery")
+			tokens["ferrite_input"] = Economy.fmt(float(factory.inputs.get("ferrite", 4.0)))
+		"sell":
+			tokens["ferrite_sale"] = Economy.fmt(FERRITE_SALE)
+		"buy":
+			if Trade.room("goods") < 1.0:
+				branches.append("goods_full")
+	return Narrative.scene_lines("tutorial_" + id, branches, tokens)
+
+static func _play_completion_line(id: String) -> void:
+	var scene := ""
+	var branches: Array = []
+	match id:
+		"advisor":
+			scene = "advisor_appointment"
+			branches = [GameState.active_advisor]
+		"housing_five":
+			scene = "tutorial_settler_arrival"
+			branches = ["after_housing_five"]
+		"habitat":
+			if not ProductionManager.has_running_facility("residential"):
+				return
+			scene = "tutorial_settler_arrival"
+			branches = ["after_habitat"]
+		"bolo":
+			scene = "tutorial_bolo_handover"
+	if not scene.is_empty():
+		var lines := Narrative.scene_lines(scene, branches)
+		if not lines.is_empty():
+			Narrative.play(scene, {"id": "course:completed:" + id, "lines": lines})
+
+static func _supply_branch(id: String) -> String:
 	if id == "factory":
-		return "The first factory needs construction supplies and enough ore for a trial run. I've set aside the missing stock."
+		return "factory_shortfall"
 	if id == "buy":
-		return "The Ferrite sale covered part of this order. The colony's supply budget will cover the difference."
+		return "trade_shortfall"
 	if id == "bolo":
-		return "The treasury can cover the remainder of the handover fee."
+		return "handover_shortfall"
 	if not research_for_step(id).is_empty():
-		return "The survey archive has the research data we're missing. I'll release it to the lab."
-	if BUILDINGS.has(id) or id == "turbine" or DISTRICTS.has(id) or DISTRICT_LEVELS.has(id) or id == "city_2":
-		return "I've approved the supplies missing from this construction order."
-	return "I've approved the supplies needed for this assignment."
+		return "research_shortfall"
+	return "missing_resources"
 
 static func _focus_action(view: Node, pd: PlanetData, id: String) -> void:
 	if not is_instance_valid(view):
@@ -500,7 +494,8 @@ static func _open_action(view: Node, id: String) -> void:
 				var delivery := maxf(2.0, 22.0 - before)
 				GameState.add_resource("ferrite", delivery)
 				var lost := before + delivery - Trade.stock("ferrite")
-				NewsFeed.post("Ferrite store full. %s Ferrite did not fit." % Economy.fmt(lost), NewsFeed.Kind.EVENT)
+				if lost > 0.0001:
+					NewsFeed.post_story("ferrite_overflow", {"lost_ferrite": Economy.fmt(lost)})
 				note("overflow")
 
 static func notifications() -> Array:
@@ -515,21 +510,23 @@ static func notifications() -> Array:
 	var energy := host(pd, "energy")
 	var city := host(pd, "city")
 	if Economy.free_population(pd, pp) < 0 and housing != null:
-		rows.append(_notification_row("population", "population", "Housing is short. Output has fallen.",
-			"Open Residential to add housing.", housing))
+		rows.append(_notification_row("population", "population", housing))
 	var power := ProductionManager.get_global_energy_split()
 	if power.y > power.x + 0.001 and energy != null:
-		rows.append(_notification_row("energy", "energy", "Energy is short", "Open the Energy District.", energy))
+		rows.append(_notification_row("energy", "energy", energy))
 	if energy != null and not reached("commercial") and pp.slots_used_in_district(energy.label) < 3:
-		rows.append(_notification_row("energy_slot", "energy", "Energy District has empty building slots", "Add more Solar Arrays.", energy))
+		rows.append(_notification_row("energy_slot", "energy", energy))
 	if housing != null and not reached("solar_fill") and pp.slots_used_in_district(housing.label) < 3:
-		rows.append(_notification_row("housing_slot", "population", "Residential has empty building slots", "Add more homes.", housing))
+		rows.append(_notification_row("housing_slot", "population", housing))
 	if city != null and not reached("market") and Leveling.city_district_count(pd, city) < 3:
-		rows.append(_notification_row("city_slot", "city", "The City has room for a district", "Open the City to place Commerce.", city))
+		rows.append(_notification_row("city_slot", "city", city))
 	return rows
 
-static func _notification_row(id: String, icon: String, title: String, body: String, poi: POIData) -> Dictionary:
-	return {"id": "course:" + id, "kind": "warn", "icon": icon, "title": title, "text": body,
+static func _notification_row(id: String, icon: String, poi: POIData) -> Dictionary:
+	var key := "notice.course." + id
+	return {"id": "course:" + id, "kind": "warn", "icon": icon,
+		"title": Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, key + ".title"),
+		"text": Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, key + ".body"),
 		"act": {"course": id, "district": poi.label}}
 
 static func allows_notification(id: String) -> bool:

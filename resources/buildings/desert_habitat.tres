@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "desert_habitat"
-display_name = "Desert Habitat"
-description = "Shaded desert housing. Must stand on a Desert."
 allowed_poi_types = Array[int]([7])
 allowed_planet_types = Array[int]([])
 base_cost = 120.0

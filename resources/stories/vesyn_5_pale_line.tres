@@ -67,7 +67,6 @@ target_id = 4
 
 [sub_resource type="Resource" id="Resource_8osx2"]
 script = ExtResource("8_osycq")
-text = "One sketch keeps coming back in the ledgers: a line through the ruins, aimed at the sky. Surveying it properly will take time."
 exits = Array[ExtResource("2_70vgn")]([SubResource("Resource_6ux5k")])
 id = 3
 graph_position = Vector2(460, 80)
@@ -84,7 +83,6 @@ target_id = 7
 
 [sub_resource type="Resource" id="Resource_mugp2"]
 script = ExtResource("8_osycq")
-text = "Your first catalogue finally pays off: the instruments were never tools. Placed back on their shelves, they form a sighting line."
 exits = Array[ExtResource("2_70vgn")]([SubResource("Resource_e25vh")])
 id = 5
 graph_position = Vector2(460, 340)
@@ -95,7 +93,6 @@ target_id = 7
 
 [sub_resource type="Resource" id="Resource_sc1s2"]
 script = ExtResource("8_osycq")
-text = "The bronze is long sold, but your buyers still pay for the story, and their old sketches show a sighting line."
 exits = Array[ExtResource("2_70vgn")]([SubResource("Resource_k1ul6")])
 id = 6
 graph_position = Vector2(460, 580)
@@ -106,7 +103,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_urixp"]
 script = ExtResource("8_osycq")
-text = "The survey follows the stones to the horizon. At moonrise, the bearing passes through the centre of the Moon."
 exits = Array[ExtResource("2_70vgn")]([SubResource("Resource_rdn66")])
 id = 7
 graph_position = Vector2(840, 340)

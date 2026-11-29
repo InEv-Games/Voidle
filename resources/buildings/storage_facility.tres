@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "storage_facility"
-display_name = "Storage Facility"
-description = "Nine Warehouses' worth of storage."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 2700.0

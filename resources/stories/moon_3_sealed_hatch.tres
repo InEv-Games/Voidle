@@ -55,7 +55,6 @@ target_id = 4
 
 [sub_resource type="Resource" id="Resource_8ubwb"]
 script = ExtResource("7_ldxe2")
-text = "The marks end at a sealed hatch. A path along the rim gives your crew room to bring down the equipment."
 exits = Array[ExtResource("2_oi2fs")]([SubResource("Resource_gbntf")])
 id = 3
 graph_position = Vector2(460, 80)
@@ -76,7 +75,6 @@ talker = "Survey Lead"
 
 [sub_resource type="Resource" id="Resource_tqyuj"]
 script = ExtResource("7_ldxe2")
-text = "The charge loosened a plate. We can see a second seal underneath."
 exits = Array[ExtResource("2_oi2fs")]([SubResource("Resource_cqn0l")])
 id = 5
 graph_position = Vector2(460, 340)
@@ -92,7 +90,6 @@ talker = "Survey Lead"
 
 [sub_resource type="Resource" id="Resource_imw1f"]
 script = ExtResource("7_ldxe2")
-text = "We followed the markings by hand. They run straight into the seal."
 exits = Array[ExtResource("2_oi2fs")]([SubResource("Resource_0hyik")])
 id = 6
 graph_position = Vector2(460, 580)
@@ -107,7 +104,6 @@ resources = {
 [sub_resource type="Resource" id="Resource_ls5h1"]
 script = ExtResource("2_oi2fs")
 target_id = 8
-label = "Teach our crews."
 actions = Array[ExtResource("3_ycgyf")]([SubResource("Resource_4rvhs")])
 
 [sub_resource type="Resource" id="Resource_0jwg4"]
@@ -123,7 +119,6 @@ flag = "moon_opened_first"
 [sub_resource type="Resource" id="Resource_xerhb"]
 script = ExtResource("2_oi2fs")
 target_id = 8
-label = "Open the hatch while the instruments are in place."
 actions = Array[ExtResource("3_ycgyf")]([SubResource("Resource_0jwg4"), SubResource("Resource_k5kft")])
 
 [sub_resource type="Resource" id="Resource_0busc"]
@@ -132,7 +127,6 @@ talker = "Survey Lead"
 
 [sub_resource type="Resource" id="Resource_jb2nv"]
 script = ExtResource("7_ldxe2")
-text = "This is a builder's mark. We can copy the assembly or open the hatch while the instruments are in place."
 exits = Array[ExtResource("2_oi2fs")]([SubResource("Resource_ls5h1"), SubResource("Resource_xerhb")])
 id = 7
 graph_position = Vector2(840, 340)
@@ -144,7 +138,6 @@ target_id = 9
 
 [sub_resource type="Resource" id="Resource_d6c5w"]
 script = ExtResource("7_ldxe2")
-text = "Your crews return with a diagram of the seal and the route to the next chamber."
 exits = Array[ExtResource("2_oi2fs")]([SubResource("Resource_ueuwe")])
 id = 8
 graph_position = Vector2(1220, 340)

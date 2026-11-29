@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "orbital_mirrors"
-display_name = "Orbital Mirrors"
-description = "+15% energy across the planet below."
 allowed_poi_types = Array[int]([6])
 allowed_planet_types = Array[int]([])
 base_cost = 1500.0

@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "low_gravity_exchange"
-display_name = "Low-Gravity Exchange"
-description = "Moon-only. Cargo leaves the Moon cheaply, so its market pays more than any on your home world."
 allowed_poi_types = Array[int]([8])
 allowed_planet_types = Array[int]([6])
 surface_only = true

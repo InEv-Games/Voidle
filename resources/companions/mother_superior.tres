@@ -7,10 +7,6 @@
 script = ExtResource("1_cdef")
 companion_id = "mother_superior"
 display_name = "Mother Superior"
-role = "Ship caretaker"
-bio = "One of the two synthetic minds that ran I-330 and signed the First Book of Rules. She raised the colony's first generation aboard."
-hint = ""
-pitch = "I can help you organise supplies and give the colony room to grow."
 order = 0
 portrait = ExtResource("2_port")
 bonus_resource = "credits"

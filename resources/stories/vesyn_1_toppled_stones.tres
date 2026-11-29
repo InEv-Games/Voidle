@@ -38,7 +38,6 @@ target_id = 4
 
 [sub_resource type="Resource" id="Resource_beu1f"]
 script = ExtResource("6_6j2nd")
-text = "Your surveyors lift the last toppled stone. Beneath it, a stair runs down into the dark. Clearing it will take crews, supplies and time."
 exits = Array[ExtResource("2_fb3j0")]([SubResource("Resource_73168")])
 id = 3
 graph_position = Vector2(460, 80)
@@ -62,7 +61,6 @@ flag = "vesyn_scholars"
 [sub_resource type="Resource" id="Resource_5ciko"]
 script = ExtResource("2_fb3j0")
 target_id = 6
-label = "Catalogue everything."
 actions = Array[ExtResource("3_smols")]([SubResource("Resource_cru11"), SubResource("Resource_x0mad")])
 
 [sub_resource type="Resource" id="Resource_m8gpm"]
@@ -78,12 +76,10 @@ flag = "vesyn_sold"
 [sub_resource type="Resource" id="Resource_ka7h8"]
 script = ExtResource("2_fb3j0")
 target_id = 7
-label = "Sell the bronze to fund the dig."
 actions = Array[ExtResource("3_smols")]([SubResource("Resource_m8gpm"), SubResource("Resource_3ud6n")])
 
 [sub_resource type="Resource" id="Resource_0gywx"]
 script = ExtResource("6_6j2nd")
-text = "The stair is clear. At the bottom lies a dry chamber: shelves of bronze instruments, and no dust at all."
 exits = Array[ExtResource("2_fb3j0")]([SubResource("Resource_5ciko"), SubResource("Resource_ka7h8")])
 id = 5
 graph_position = Vector2(460, 340)
@@ -94,7 +90,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_ik2tf"]
 script = ExtResource("6_6j2nd")
-text = "The catalogue fills three crates of notes. Someone kept this place clean, and not long ago."
 exits = Array[ExtResource("2_fb3j0")]([SubResource("Resource_aq3ea")])
 id = 6
 graph_position = Vector2(840, 340)
@@ -105,7 +100,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_e4utk"]
 script = ExtResource("6_6j2nd")
-text = "The bronze sells fast. One buyer asks, a little too casually, whether you found a compass."
 exits = Array[ExtResource("2_fb3j0")]([SubResource("Resource_s4wu1")])
 id = 7
 graph_position = Vector2(840, 580)

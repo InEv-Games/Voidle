@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "ore_sorting_workshop"
-display_name = "Ore Sorting Workshop"
-description = "Sorts Ferrite into Goods by hand."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 150.0

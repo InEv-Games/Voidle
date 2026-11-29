@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "warehouse"
-display_name = "Warehouse"
-description = "Adds storage for every raw mineral and processed product."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 300.0

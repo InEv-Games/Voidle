@@ -1,0 +1,11 @@
+event_id,resource,impact,months
+fuel_convoy_delayed,fuel,0.15,4
+fuel_convoy_arrived,fuel,-0.12,3
+ferrite_survey_orders,ferrite,0.12,3
+ferrite_stock_release,ferrite,-0.10,4
+goods_transit_hold,goods,0.10,3
+goods_surplus_lot,goods,-0.10,3
+science_archive_release,science,-0.08,4
+science_telemetry_orders,science,0.08,3
+moonstone_manifest_review,moonstone,0.12,4
+rare_sample_tenders,rare_elements,0.10,3

@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "civil_administration"
-display_name = "Civil Administration"
-description = "Opens Government and allows a press assistant to be appointed."
 allowed_poi_types = Array[int]([7])
 surface_only = true
 base_cost = 450.0

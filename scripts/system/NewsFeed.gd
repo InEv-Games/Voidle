@@ -27,48 +27,6 @@ const BUILD_BATCH_SEC := 6.0
 ## Most events kept waiting (older ones drop).
 const MAX_QUEUE := 12
 
-## Flavour lines: {city} {district} {planet} {n} {m} are filled from the
-## player's own settlements (FLAVOUR_HOME needs no settlement).
-const FLAVOUR := [
-	"Three workers lost their lives in an accident at {district}. The safety board promises a review.",
-	"{city} night market elects a cat as honorary mayor. Turnout: unusually high.",
-	"Commuters in {district} report the trams are on time for the {n}th day running.",
-	"A citizen of {city} claims to have counted every solar panel on {planet}. Officials decline to check.",
-	"{district} celebrates its founding day with fireworks and one minor fire.",
-	"Local poll: {n}% of {city} residents would rather live on the Moon. The rest have seen the Moon.",
-	"A shipment of left boots arrives in {district}. Right boots are 'on the way'.",
-	"{city} schoolchildren win the planetary model-rocket contest. Nobody was hurt this year.",
-	"Power flickers across {district}; engineers blame a very determined pigeon.",
-	"The {city} archive finds a ledger from the first settlers. Mostly complaints about the weather.",
-	"A strike in {district} ends after {m} hours when the canteen brings back dessert.",
-	"Housing prices in {city} rise again. Residents rise earlier to afford them.",
-	"{district} foreman promoted after a record shift; the record is disputed by {district}'s other foreman.",
-	"A sinkhole opens near {district}. Geologists call it 'interesting', residents call it something else.",
-	"{city} unveils a statue of its founder. The founder asks for a better nose.",
-	"Night shift in {district} spots strange lights above the horizon. Probably a freighter. Probably.",
-	"{n} couples marry on the same day in {city}. The registry office requests a holiday.",
-	"Dust storm warning lifted for {district}. Laundry may go back out.",
-	"A {city} chef invents a dish made entirely of mineral by-products. Reviews are mixed.",
-	"Census: {planet} now counts more vending machines than parks. A committee is formed.",
-]
-const FLAVOUR_HOME := [
-	"Astronomers name a new comet after a cleaning robot. The robot is unavailable for comment.",
-	"Historians debate whether the old ruins were a temple, a market or a very large bench.",
-	"Weather service promises clear skies. Weather disagrees.",
-	"Interplanetary radio hit of the week: 'Orbit Me Tender'.",
-	"Scientists confirm the sky is still up. Funding renewed.",
-	"Lost and found reports a single glove, a spanner and a very confused drone.",
-	"Survey: most citizens can't name the planet's capital. Most citizens live in it.",
-	"A retired miner sets the record for the longest nap on record. Nobody woke him to tell him.",
-]
-## Live status lines: {credits} {science} {pop} {cap} {energy} {planet} {cities}.
-const STATUS := [
-	"Treasury report: {credits} credits in the vaults.",
-	"Research desks have {science} Science waiting to be spent.",
-	"Census: {pop} people live in housing for {cap}.",
-	"Grid operator: the energy balance stands at {energy}.",
-	"{planet} now counts {cities} Cit{ies} and {districts} districts.",
-]
 
 ## Waiting items: { text, kind, title, detail, loc } — `detail` (important
 ## news) shows as a tooltip when the item is hovered; `loc` ({ seed, label }
@@ -126,24 +84,24 @@ func post(text: String, kind: Kind = Kind.EVENT, detail: String = "", title: Str
 	while _queue.size() > MAX_QUEUE:
 		_queue.remove_at(0)
 
+func post_story(event_id: String, tokens: Dictionary = {}, detail := "", title := "", by_press := false, loc: Dictionary = {}) -> bool:
+	var key := "news." + event_id
+	var headline := Narrative.csv_text(Narrative.NEWS_CSV, key + ".headline", tokens)
+	if headline.is_empty():
+		return false
+	var assistant := GameState.press_assistant_name() if by_press else ""
+	var text := headline if assistant.is_empty() else '%s: "%s"' % [assistant, headline]
+	post(text, Kind.EVENT, Narrative.csv_text(Narrative.NEWS_CSV, key + ".detail", tokens, detail),
+		headline if title.is_empty() else title, loc)
+	return true
+
 func post_planet_level(planet_seed: int, level: int) -> void:
 	var pd := GameState.get_planet_data(planet_seed)
-	var pname := pd.planet_name if pd else "A world"
+	var pname := pd.planet_name if pd else Narrative.ui("world.new")
 	var new_pick := level in Balance.cfg.trait_slot_levels.slice(1)
-	var headline := "%s reaches planet level %d.%s" % [pname, level, "  A trait slot can be opened." if new_pick else ""]
-	var assistant := GameState.press_assistant_name()
-	if not assistant.is_empty():
-		headline = "%s confirms %s has reached planet level %d.%s" % [assistant, pname, level,
-			"  A trait slot can be opened." if new_pick else ""]
-	post(headline,
-		Kind.EVENT, "The planet can now hold %d Cities.%s" % [Leveling.max_cities(GameState.get_planet(planet_seed)),
-			"\nOpen it on the planet page (Science + Rare Metals) and pick a trait." if new_pick else ""],
-		"%s // Level %d" % [pname, level], {"seed": planet_seed})
-
-func post_press_statement(statement: String) -> void:
-	var assistant := GameState.press_assistant_name()
-	if not assistant.is_empty():
-		post('%s: "%s"' % [assistant, statement], Kind.EVENT)
+	var event_id := "planet_trait_slot" if new_pick else "planet_level"
+	post_story(event_id, {"world": pname, "level": level, "cities": Leveling.max_cities(GameState.get_planet(planet_seed))},
+		"", pname, true, {"seed": planet_seed})
 
 # ── Sources ──────────────────────────────────────────────────────────────────
 
@@ -156,8 +114,8 @@ func _connect_sources() -> void:
 			for p: POIData in pd.custom_pois:
 				if p.type_tag == def.type_key():
 					newest = p.label   # the one just placed is the last of its kind
-			post("Surveyors stake out a new %s on %s." % [def.display_name, pd.planet_name], Kind.EVENT,
-				def.description, def.display_name, {"seed": seed_val, "label": newest}))
+			post_story("district_founded", {"district": def.display_name, "world": pd.planet_name},
+				def.description, def.display_name, false, {"seed": seed_val, "label": newest}))
 	ProductionManager.building_constructed.connect(func(seed_val: int, key: String, bid: String) -> void:
 		var k := "%d|%s" % [seed_val, bid]
 		_build_batch[k] = int(_build_batch.get(k, 0)) + 1
@@ -169,32 +127,29 @@ func _connect_sources() -> void:
 	ProductionManager.city_leveled.connect(func(seed_val: int, label: String, level: int, _opened: bool) -> void:
 		var pd := GameState.get_planet_data(seed_val)
 		var city := _find_poi(pd, label)
-		post("%s grows to City level %d." % [city.shown_name() if city else "A City", level], Kind.EVENT,
-			"A City of level %d may hold %d districts." % [level, Leveling.city_max_districts(level)],
-			city.shown_name() if city else "City", {"seed": seed_val, "label": label}))
+		var name := city.shown_name() if city else Narrative.ui("world.city")
+		post_story("city_level", {"city": name, "level": level, "districts": Leveling.city_max_districts(level)},
+			"", name, true, {"seed": seed_val, "label": label}))
 	SkillTree.skill_unlocked.connect(func(id: String) -> void:
 		if id == "lunar_program":
 			flag_new_objective()   # the final rocket joins the objectives
 		var node = SkillTree.nodes.get(id, null)
 		if node != null and float(node.cost) > 0.0:
-			post("Research complete: %s." % node.name, Kind.EVENT,
-				"%s\n\n%s" % [node.description, node.effect_desc], node.name, {"tree": true}))
+			var title: String = node.localized_name()
+			post_story("research_complete", {"research": title},
+				"%s\n\n%s" % [node.localized_description(), node.effect_desc], title, false, {"tree": true}))
 	GameState.minerals_discovered.connect(func(body_seed: int, ids: Array) -> void:
 		var pd := GameState.get_planet_data(body_seed)
 		var names: Array[String] = []
 		for id in ids:
 			names.append(Economy.display_name(String(id)))
 		if not names.is_empty():
-			post("Prospectors on %s report %s in the ground." % [pd.planet_name if pd else "a new world", ", ".join(names)],
-				Kind.EVENT, "Every extraction building on this world now mines %s." % ", ".join(names), "Minerals found",
-				{"seed": body_seed}))
+			post_story("mineral_discovered", {"world": pd.planet_name if pd else Narrative.ui("world.new"),
+				"minerals": ", ".join(names)}, "", "", false, {"seed": body_seed}))
 	GameState.lander_reached_moon.connect(func(moon_seed: int) -> void:
-		post("The lander reaches lunar orbit. Settlers wait for a landing site.", Kind.EVENT,
-			"Open the Moon, scan its surface (free) and pick where the first City lands.", "Lander in orbit",
-			{"seed": moon_seed, "lander": true}))
+		post_story("lunar_orbit", {}, "", "", true, {"seed": moon_seed, "lander": true}))
 	GameState.civilization_reached.connect(func(civ: int) -> void:
-		post("The rocket arrives. Historians already call it the dawn of Civilization Type %d." % civ, Kind.EVENT,
-			"Civilization Type 0 is complete.", "Civilization Type %d" % civ))
+		post_story("civilization_reached", {"type": civ}, "", "", true))
 
 func _flush_build_batch() -> void:
 	for k: String in _build_batch:
@@ -205,14 +160,13 @@ func _flush_build_batch() -> void:
 		if def == null:
 			continue
 		var loc := {"seed": int(parts[0]), "label": String(_build_where.get(k, ""))}
-		var tip := def.description
+		var tip := def.localized_description()
 		var makes := def.output_label()
 		if makes != "":
-			tip += "\n\nEach: " + makes
-		if n == 1:
-			post("Ribbon cut: a new %s opens on %s." % [def.display_name, pd.planet_name if pd else "a colony"], Kind.EVENT, tip, def.display_name, loc)
-		else:
-			post("Ribbon cut: %d new %s open on %s." % [n, def.display_name, pd.planet_name if pd else "a colony"], Kind.EVENT, tip, def.display_name, loc)
+			tip += "\n\n" + Narrative.ui("building.output_each", {"output": makes})
+		var name := def.localized_name()
+		post_story("buildings_completed" if n > 1 else "building_completed", {"building": name, "count": n,
+			"world": pd.planet_name if pd else Narrative.ui("world.colony")}, tip, name, false, loc)
 	_build_batch.clear()
 	_build_where.clear()
 
@@ -236,12 +190,21 @@ func _flavour() -> String:
 			else:
 				districts.append(p.shown_name())
 	if cities.is_empty() or districts.is_empty() or _rng.randf() < 0.15:
-		return FLAVOUR_HOME[_rng.randi() % FLAVOUR_HOME.size()]
-	var t: String = FLAVOUR[_rng.randi() % FLAVOUR.size()]
+		return random_copy("flavour_home")
+	var t := random_copy("flavour_local")
 	return t.replace("{city}", cities[_rng.randi() % cities.size()]) \
 		.replace("{district}", districts[_rng.randi() % districts.size()]) \
 		.replace("{planet}", planet).replace("{n}", str(_rng.randi_range(3, 97))) \
 		.replace("{m}", str(_rng.randi_range(2, 30)))
+
+func random_copy(part: String) -> String:
+	var matches: Array[Dictionary] = []
+	for row: Dictionary in Narrative.text_rows(Narrative.NEWS_CSV):
+		if row.get("part") == part:
+			matches.append(row)
+	if matches.is_empty():
+		return ""
+	return Narrative.localized_field(matches[_rng.randi() % matches.size()], "text_en", "text_tr")
 
 static func _find_poi(pd: PlanetData, label: String) -> POIData:
 	if pd == null:
@@ -278,7 +241,7 @@ func _status() -> String:
 		else:
 			districts += 1
 	var e := ProductionManager.get_global_energy()
-	var t: String = STATUS[_rng.randi() % STATUS.size()]
+	var t := random_copy("status")
 	return t.replace("{credits}", Economy.fmt(GameState.credits)) \
 		.replace("{science}", Economy.fmt(GameState.science_points)) \
 		.replace("{pop}", Economy.fmt(Economy.used_population(home, pp))) \

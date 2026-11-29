@@ -6,8 +6,6 @@
 script = ExtResource("1_def")
 pop_cost = 250
 building_id = "civic_office"
-display_name = "Civic Office"
-description = "The Capital's first office: permits, taxes and a few clerks doing research on the side."
 allowed_poi_types = Array[int]([0])
 allowed_planet_types = Array[int]([])
 base_cost = 150.0

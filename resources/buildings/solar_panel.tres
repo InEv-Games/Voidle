@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "solar_panel"
-display_name = "Solar Array"
-description = "Basic solar power."
 allowed_poi_types = Array[int]([2])
 allowed_planet_types = Array[int]([])
 base_cost = 75.0

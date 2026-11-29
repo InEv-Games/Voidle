@@ -97,6 +97,8 @@ static func open(host: Node, site_id: String) -> void:
 func _ready() -> void:
 	($Center/Card as Control).add_to_group(&"tutorial_passthrough")   # the tutorial never blocks it
 	add_to_group(&"story_dialog")   # story scenes wait until it is closed
+	_later.label_text = Narrative.ui("button.later")
+	($Center/Card/Front/Panel/Col/Details/ReturnsRow/Key as Label).text = Narrative.ui("dig.returns_at_least")
 	_later.pressed.connect(_close)
 	_next.pressed.connect(_on_next)
 	# what the button's step would bring stands in its tip, not in the card
@@ -123,8 +125,8 @@ func _process(_delta: float) -> void:
 	if _page != Page.DIGGING:
 		return
 	if Excavations.stage(site) == Excavations.Stage.READY:
-		_time.text = "READY"
-		_next.label_text = "CONTINUE"
+		_time.text = Narrative.ui("button.ready")
+		_next.label_text = Narrative.ui("button.continue")
 	else:
 		_time.text = Excavations.time_text(Excavations.time_left(site))
 
@@ -185,7 +187,7 @@ func _counter_text() -> String:
 	var world := w.planet() if w != null else null
 	var at := w.sites.find(site) + 1 if w != null else 1
 	var total := w.sites.size() if w != null else 1
-	return "Excavation  //  %s %d / %d" % [world.planet_name.to_upper() if world != null else "", at, total]
+	return Narrative.ui("dig.counter", {"world": world.planet_name.to_upper() if world != null else "", "step": at, "total": total})
 
 var _closing := false
 
@@ -194,6 +196,7 @@ func _close() -> void:
 		return
 	_closing = true
 	set_process_unhandled_input(false)
+	_clear_choices()
 	pop_out(_card, get_parent())
 
 ## Types `text` into the body; the buttons and choices fade in when it's done.
@@ -265,12 +268,12 @@ func _show_site() -> void:
 	_page = Page.SITE
 	_next_tip = ""
 	_show_face(null)
-	_body.text = site.teaser
-	_next.label_text = "INVESTIGATE"
+	_body.text = Narrative.csv_text(Narrative.SCENES_CSV, "dig." + site.site_id + ".teaser")
+	_next.label_text = Narrative.ui("button.investigate")
 	var why := ""
 	var w := Excavations.world_of_site(site.site_id)
 	if w == null or Excavations.next_site(w) != site:
-		why = "Finish the excavation before it first"
+		why = Narrative.ui("dig.previous_required")
 	_next.disabled = why != ""
 	_block.text = why
 	_block.visible = why != ""
@@ -284,7 +287,7 @@ func _play(page: Page, entry: String) -> void:
 	_rewards.visible = false
 	_later.visible = page == Page.OPENING   # nothing is paid yet
 	_next.counter_items = PackedStringArray()
-	_next.label_text = "CONTINUE"
+	_next.label_text = Narrative.ui("button.continue")
 	_next.disabled = false
 	_next.visible = true
 	_mgr = VSMManager.new()
@@ -293,7 +296,13 @@ func _play(page: Page, entry: String) -> void:
 	_mgr.story_finished.connect(_on_finished)
 	_mgr.start(site.story, entry)
 
-func _on_line(speaker: String, text: String) -> void:
+func _on_line(speaker: String, _graph_text: String) -> void:
+	var line := _mgr._current as VSMDialogueNodeData
+	if line == null:
+		return
+	var row := Narrative.excavation_entry(site.site_id, "line.%d" % line.id)
+	var text := Narrative.localized_field(row, "text_en", "text_tr")
+	speaker = String(row.get("speaker", speaker))
 	speaker = Narrative.voice(speaker)   # no narrator: the advisor tells the dig (playtest 12.11)
 	Narrative.log_line(site.site_id, speaker, text)   # the Narrative Log has the digs' stories too
 	_clear_choices()
@@ -303,7 +312,7 @@ func _on_line(speaker: String, text: String) -> void:
 	_next.visible = true
 	_type(text)
 	# the choices stand under the line they answer: no "continue" in between
-	if _visible_exits(_mgr._current as VSMDialogueNodeData) > 1:
+	if _visible_exits(line) > 1:
 		_mgr.advance()
 
 func _visible_exits(line: VSMDialogueNodeData) -> int:
@@ -317,16 +326,22 @@ func _on_choices(texts: Array[String]) -> void:
 	_clear_choices()
 	_next.visible = false
 	for i in texts.size():
-		var b := IconButton.create(texts[i], "confirm", IconButton.Variant.DEFAULT)
+		var exit := _exit_at(i)
+		var line := _mgr._current as VSMDialogueNodeData
+		var row := Narrative.excavation_entry(site.site_id, "choice.%d.%d" % [line.id, line.exits.find(exit)]) \
+			if line != null and exit != null else {}
+		var label := Narrative.localized_field(row, "text_en", "text_tr")
+		var b := IconButton.create(label, "confirm", IconButton.Variant.DEFAULT)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN   # stacked down the left
-		_explain_choice(b, _exit_at(i))   # what it gives and whether it is remembered (playtest 07.11)
+		_explain_choice(b, exit, String(row.get("tooltip_id", "")))
 		var at := i
 		b.pressed.connect(func() -> void:
 			if _typing != null:
 				_skip_typing()
 				return
 			AudioManager.play("click")
-			Narrative.log_line(site.site_id, "Player", texts[at], "choice")
+			TooltipManager.hide_anchored_tip(b)
+			Narrative.log_line(site.site_id, "Player", label, "choice")
 			_mgr.choose(at))
 		_choices.add_child(b)
 
@@ -341,7 +356,7 @@ func _exit_at(i: int) -> VSMExitLink:
 
 ## A choice shows what it gives (icon amounts on the button) and, in its tip,
 ## that later stories remember it, so a choice reads as a choice.
-func _explain_choice(b: IconButton, exit: VSMExitLink) -> void:
+func _explain_choice(b: IconButton, exit: VSMExitLink, tooltip_id: String) -> void:
 	if exit == null:
 		return
 	var gives := {}
@@ -353,17 +368,29 @@ func _explain_choice(b: IconButton, exit: VSMExitLink) -> void:
 		elif a is StorySetFlag or a is StoryJoinCompanion:
 			remembered = true
 	var lines: Array[String] = []
-	if not gives.is_empty():   # not how much: the find is a surprise (playtest 12.11)
-		lines.append("Adds to what the dig returns.")
-	if remembered:
-		lines.append("Later excavations remember this choice.")
+	if not tooltip_id.is_empty():
+		var tokens := {}
+		for id: String in gives:
+			var mult := Balance.cfg.excavation_reward_mult
+			var base := float(site.reward.get(id, 0.0))
+			tokens[id + "_reward"] = Economy.fmt(roundf((base + float(gives[id])) * mult) - roundf(base * mult))
+		var tip := Narrative.csv_text(Narrative.TOOLTIPS_CSV, tooltip_id, tokens)
+		if not tip.is_empty():
+			lines.append(tip)
+	elif not gives.is_empty():
+		lines.append(Narrative.ui("dig.extra_reward"))
+	if remembered and tooltip_id.is_empty():
+		lines.append(Narrative.ui("dig.remember_choice"))
 	if lines.is_empty():
 		return
-	b.mouse_entered.connect(func() -> void: TooltipManager.show_tip("Choice", "\n\n".join(lines)))
-	b.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
+	b.mouse_entered.connect(func() -> void:
+		TooltipManager.set_focus_anchor(b)
+		TooltipManager.show_tip(b.label_text, "\n\n".join(lines)))
+	b.mouse_exited.connect(func() -> void: TooltipManager.hide_anchored_tip(b))
 
 func _clear_choices() -> void:
-	for c in _choices.get_children():
+	for c: Control in _choices.get_children():
+		TooltipManager.hide_anchored_tip(c)
 		_choices.remove_child(c)
 		c.queue_free()
 
@@ -382,7 +409,7 @@ func _show_pay() -> void:
 	_later.visible = true
 	_next.visible = true
 	_details.visible = false
-	_next.label_text = "EXCAVATE"
+	_next.label_text = Narrative.ui("button.excavate")
 	var cost := Excavations.cost_of(site)
 	var items := PackedStringArray()
 	for id: String in cost:
@@ -398,15 +425,14 @@ func _show_pay() -> void:
 	var pct_c := int(round((1.0 - Excavations.CITY_COST_MULT) * 100.0))
 	var dim := UIStyle.hex(&"text_subtle")
 	var tip: Array[String] = [
-		"[color=#%s]Digging time[/color]  %s" % [dim, Excavations.time_text(Excavations.duration_of(site))],
+		"[color=#%s]%s[/color]  %s" % [dim, Narrative.ui("dig.duration"), Excavations.time_text(Excavations.duration_of(site))],
 		# what it returns stays a surprise until the crews are back (playtest 12.11)
-		"[color=#%s]What the crews find comes back when they are done.[/color]" % dim]
+		"[color=#%s]%s[/color]" % [dim, Narrative.tooltip("dig.returns")]]
 	if near != null:
-		tip.append("[color=#%s]Inside %s's reach: %d%% faster, %d%% cheaper.[/color]" % [
-			UIStyle.hex(&"good"), near.shown_name(), pct_t, pct_c])
+		tip.append("[color=#%s]%s[/color]" % [UIStyle.hex(&"good"), Narrative.tooltip("dig.reach",
+			{"city": near.shown_name(), "time": pct_t, "cost": pct_c})])
 	else:
-		tip.append("[color=#%s]Digs inside a City's reach go %d%% faster and cost %d%% less.[/color]" % [
-			dim, pct_t, pct_c])
+		tip.append("[color=#%s]%s[/color]" % [dim, Narrative.tooltip("dig.near_city", {"time": pct_t, "cost": pct_c})])
 	_next_tip = "\n".join(tip)
 
 func _show_digging() -> void:
@@ -418,11 +444,11 @@ func _show_digging() -> void:
 	_details.visible = false
 	_rewards.visible = false
 	_later.visible = false
-	_body.text = "Your crews are at work. Come back when they're done."
+	_body.text = Narrative.ui("dig.work_in_progress")
 	_time_box.visible = true
 	_time.text = Excavations.time_text(Excavations.time_left(site))
 	_next.counter_items = PackedStringArray()
-	_next.label_text = "CLOSE"
+	_next.label_text = Narrative.ui("button.close")
 	_next.visible = true
 	_next.disabled = false
 
@@ -437,7 +463,7 @@ func _show_end() -> void:
 	_reveal(_rewards)
 	_speaker.visible = false
 	_next.visible = true
-	_next.label_text = "DONE"
+	_next.label_text = Narrative.ui("button.done")
 	var who: CompanionDef = result["companion"]
 	if who != null:
 		AudioManager.play("achievement")
@@ -458,7 +484,7 @@ func _missing_bb() -> String:
 		var short := float(cost[id]) - Economy.payable_amount(id)
 		if short > 0.0:
 			parts.append("%s %s" % [UIIcons.bb(id, 13, bad), Economy.fmt(short)])
-	return "Missing   " + "   ".join(parts)
+	return Narrative.ui("economy.need", {"amounts": "   ".join(parts)})
 
 func _amounts_bb(amounts: Dictionary) -> String:
 	var parts: Array[String] = []

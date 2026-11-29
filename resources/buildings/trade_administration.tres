@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "trade_administration"
-display_name = "Trade Administration"
-description = "Enables standing orders and overflow sales in Trade."
 allowed_poi_types = Array[int]([8])
 surface_only = true
 base_cost = 450.0

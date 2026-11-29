@@ -7,8 +7,17 @@ extends Resource
 enum OutputType { NONE, ENERGY, CREDITS, RAW_MINERAL, REFINED_MINERAL, SCIENCE, POPULATION, GOODS, FUEL, RARE }
 
 @export var building_id:       String   = ""
-@export var display_name:      String   = ""
-@export var description:       String   = ""
+var display_name: String:
+	get: return localized_name()
+var description: String:
+	get: return localized_description()
+
+func localized_name() -> String:
+	return Narrative.csv_text(Narrative.BUILDINGS_CSV, building_id + ".name", {}, building_id)
+
+func localized_description() -> String:
+	return Narrative.csv_text(Narrative.BUILDINGS_CSV, building_id + ".description")
+
 @export var allowed_poi_types: Array[POIData.POIType] = []
 @export var allowed_planet_types: Array[PlanetData.Type] = []
 @export var surface_only:      bool     = false
@@ -44,14 +53,14 @@ func planet_cap() -> int:
 
 func facility_build_block(pp: PlanetProgress, poi: POIData) -> String:
 	if surface_only and (poi.is_orbital() or poi.poi_type not in allowed_poi_types):
-		return "Build in a matching surface district."
+		return Narrative.ui("build.need_surface")
 	if is_wonder:
 		if poi.parent_city == "":
-			return "Build in a surface district attached to a City."
+			return Narrative.ui("build.need_city_district")
 		if pp.has_wonder_in_city(poi.parent_city):
-			return "This City already has a Wonder or a Wonder under construction."
+			return Narrative.ui("build.wonder_present")
 		if not GameState.has_finished_building(pp.planet_seed, "wonder_construction_bureau"):
-			return "Build a Wonder Construction Bureau on this world."
+			return Narrative.ui("build.need_wonder_bureau")
 	return ""
 ## Required skill node to unlock this building. Empty = unlocked by default.
 @export var unlock_skill:      String   = ""
@@ -279,12 +288,12 @@ func site_block_reason(poi: POIData, pd: PlanetData = null) -> String:
 	if feat != "" and not (building_id == "wind_turbine" and ColonyTutorial.allows_legacy_wind_site(pd, poi)):
 		return feat
 	if requires_coastal and not poi.coastal:
-		return "Needs a coastal site"
+		return Narrative.ui("build.need_coast")
 	if requires_atmosphere or requires_liquid_sea:
 		if pd != null and requires_atmosphere and not pd.has_atmosphere:
-			return "Needs a world with an atmosphere"
+			return Narrative.ui("build.need_atmosphere")
 		if pd != null and requires_liquid_sea and not has_liquid_sea(pd):
-			return "Needs a liquid sea"
+			return Narrative.ui("build.need_liquid_sea")
 	if not required_terrain.is_empty() and not (poi.terrain in required_terrain):
 		return "Needs %s" % " or ".join(PackedStringArray(required_terrain.map(func(t: int) -> String: return terrain_label(t))))
 	if required_tag != "":

@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "wonder_excavator"
-display_name = "Deep Excavation Complex"
-description = "Increases this City's production of raw minerals, Goods, Fuel and Rare Elements by 10%."
 allowed_poi_types = Array[int]([1])
 surface_only = true
 is_wonder = true

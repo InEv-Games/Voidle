@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "logistics_center"
-display_name = "Logistics Center"
-description = "Capital support: +10% raw and processed output in this City. Stacks with more copies."
 allowed_poi_types = Array[int]([0])
 allowed_planet_types = Array[int]([])
 base_cost = 600.0

@@ -12,13 +12,18 @@ const FALLBACK_PORTRAIT := "res://resources/companions/portraits/silhouette.svg"
 ## Saved in companions_joined: don't rename one that shipped.
 @export var companion_id: String = ""
 @export var display_name: String = ""
-## "Wandering trader"
-@export var role: String = ""
-@export_multiline var bio: String = ""
-## In the gallery before they join: where to look.
-@export_multiline var hint: String = ""
-## What they say they can do for you, on the advisor's card (the opening choice).
-@export_multiline var pitch: String = ""
+var role: String:
+	get: return _profile_text("role")
+var bio: String:
+	get: return _profile_text("bio")
+var hint: String:
+	get: return _profile_text("hint")
+var pitch: String:
+	get: return _profile_text("pitch")
+
+func _profile_text(part: String) -> String:
+	return Narrative.csv_text(Narrative.SCENES_CSV, "profile.%s.%s" % [companion_id, part])
+
 ## Their place in the gallery.
 @export var order: int = 0
 ## Empty: the silhouette, until the art is in.

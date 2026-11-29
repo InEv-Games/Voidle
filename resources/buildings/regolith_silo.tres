@@ -6,8 +6,6 @@
 script = ExtResource("1_def")
 pop_cost = 100
 building_id = "regolith_silo"
-display_name = "Regolith Silo"
-description = "Sealed bins that keep lunar materials out of the dust."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([6])
 base_cost = 350.0

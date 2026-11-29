@@ -42,7 +42,6 @@ talker = "Survey Lead"
 
 [sub_resource type="Resource" id="Resource_t5py6"]
 script = ExtResource("7_sjfjv")
-text = "We found another hatch across the plain. Same marks. We will need heavy gear to reach the chamber."
 exits = Array[ExtResource("2_oy4c1")]([SubResource("Resource_c4bvu")])
 id = 3
 graph_position = Vector2(460, 80)
@@ -63,7 +62,6 @@ resources = {
 [sub_resource type="Resource" id="Resource_vm0jj"]
 script = ExtResource("2_oy4c1")
 target_id = 6
-label = "Use them for our own cities."
 actions = Array[ExtResource("3_0w7fy")]([SubResource("Resource_sjwxo")])
 
 [sub_resource type="Resource" id="Resource_dh5gy"]
@@ -75,7 +73,6 @@ resources = {
 [sub_resource type="Resource" id="Resource_c3bdl"]
 script = ExtResource("2_oy4c1")
 target_id = 7
-label = "Study them first."
 actions = Array[ExtResource("3_0w7fy")]([SubResource("Resource_dh5gy")])
 
 [sub_resource type="Resource" id="Resource_llwm8"]
@@ -84,7 +81,6 @@ talker = "Survey Lead"
 
 [sub_resource type="Resource" id="Resource_cou0c"]
 script = ExtResource("7_sjfjv")
-text = "There are plans for a city here. The first section matches the foundations under our feet."
 exits = Array[ExtResource("2_oy4c1")]([SubResource("Resource_vm0jj"), SubResource("Resource_c3bdl")])
 id = 5
 graph_position = Vector2(460, 340)
@@ -96,7 +92,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_x3dhy"]
 script = ExtResource("7_sjfjv")
-text = "The first lunar quarter goes up on foundations older than your calendar."
 exits = Array[ExtResource("2_oy4c1")]([SubResource("Resource_3l4rd")])
 id = 6
 graph_position = Vector2(840, 340)
@@ -107,7 +102,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_75817"]
 script = ExtResource("7_sjfjv")
-text = "Your scientists fill a wall with copies. The arithmetic is flawless and a little unsettling."
 exits = Array[ExtResource("2_oy4c1")]([SubResource("Resource_nvlxb")])
 id = 7
 graph_position = Vector2(840, 580)
@@ -118,7 +112,6 @@ target_id = 9
 
 [sub_resource type="Resource" id="Resource_x62ne"]
 script = ExtResource("7_sjfjv")
-text = "The last sheet contains a series of bearings. One begins here and continues beyond the Moon."
 exits = Array[ExtResource("2_oy4c1")]([SubResource("Resource_3vgka")])
 id = 8
 graph_position = Vector2(1220, 340)

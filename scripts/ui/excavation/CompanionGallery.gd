@@ -14,7 +14,7 @@ extends Control
 ## slots: ‹ BACK above a hero ("Advisor: …" / COMPANIONS), the list card and,
 ## beside it, the picked one standing full height with, at their feet, a small
 ## hero (role / NAME) over a card with their bonus, words and ASSIGN. Before
-## they are met: a dark silhouette, "Not met yet" / ??? and where to look.
+## they are met: a dark silhouette, Narrative.ui("agents.unknown") / ??? and where to look.
 ## Esc, ‹ BACK or a click outside closes it.
 ## Layout: scenes/ui/excavation/CompanionGallery.tscn.
 
@@ -41,6 +41,7 @@ var _items: Array[ListItem] = []
 var _ids: Array[String] = []
 var _status: RichTextLabel = null
 var _assign: IconButton = null
+var _personal: IconButton = null
 var _invite: IconButton = null   # Bolo's people's offer, when it waits
 var _picked := ""
 var ministry := "chancellery"   # where APPOINT puts the picked Agent (GameState.CHANCELLERY)
@@ -65,7 +66,7 @@ func _title_of(ministry_id: String) -> String:
 func _ready() -> void:
 	_name.set_title_size(NAME_SIZE)
 	_name.set_outline()   # over the Agent's portrait
-	var back := LeftPanel.back_button("BACK")
+	var back := LeftPanel.back_button(Narrative.ui("button.back"))
 	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	back.pressed.connect(func() -> void:
 		AudioManager.play("click")
@@ -86,7 +87,7 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.add_theme_font_size_override(&"normal_font_size", 11)
 	info.add_child(_status)
-	_assign = IconButton.create("APPOINT AS %s" % _title_of(ministry).to_upper(), "confirm", IconButton.Variant.POSITIVE)
+	_assign = IconButton.create(Narrative.ui("agents.appoint_as", {"office": _title_of(ministry)}).to_upper(), "confirm", IconButton.Variant.POSITIVE)
 	_assign.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_assign.pressed.connect(_on_assign)
 	# what appointing changes (whose bonus goes, whose comes, the price) is its
@@ -100,7 +101,7 @@ func _ready() -> void:
 	actions.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	($Center/Card/Row/Detail/Foot as VBoxContainer).add_child(actions)
 	actions.add_child(_assign)
-	_invite = IconButton.create("LISTEN TO BOLO", "notes", IconButton.Variant.DEFAULT)
+	_invite = IconButton.create(Narrative.ui("agents.bolo_invite"), "notes", IconButton.Variant.DEFAULT)
 	_invite.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_invite.pressed.connect(func() -> void:
 		AudioManager.play("click")
@@ -108,6 +109,10 @@ func _ready() -> void:
 		_close()   # the scene plays in the panel under this screen
 		Excavations.hear_bolo_invitation())
 	actions.add_child(_invite)
+	_personal = IconButton.create(Narrative.ui("agents.personal"), "notes", IconButton.Variant.DEFAULT)
+	_personal.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_personal.pressed.connect(_hear_personal_scene)
+	actions.add_child(_personal)
 	# the portrait a little larger than its room (PORTRAIT_SCALE), about its centre
 	_portrait.resized.connect(func() -> void: _portrait.pivot_offset = _portrait.size * 0.5)
 	_portrait.scale = Vector2.ONE * PORTRAIT_SCALE
@@ -124,18 +129,18 @@ func _build_list() -> void:
 	var unmet := 0
 	var sitting := CompanionDef.find(GameState.minister_of(ministry))
 	var hero := $Center/Card/Hero as HeroHeader
-	hero.title = "AGENTS"
-	hero.caption = "%s: %s" % [_title_of(ministry), sitting.display_name] if sitting != null else "%s: vacant" % _title_of(ministry)
+	hero.title = Narrative.ui("agents.title")
+	hero.caption = "%s: %s" % [_title_of(ministry), sitting.display_name] if sitting != null else Narrative.ui("agents.office_vacant", {"office": _title_of(ministry)})
 	for def: CompanionDef in CompanionDef.all():
 		var met := GameState.unlocked_advisors.has(def.companion_id)
 		if not met:
 			unmet += 1
 		var office := GameState.ministry_of(def.companion_id)
 		var it := ListItem.create(def.display_name.to_upper() if met else "???", "population" if met else "unknown",
-			_title_of(office).to_upper() if office != "" else "", [], ("%s  //  Lv %d" % [def.role, GameState.agent_level(def.companion_id)]) if met else "Not met yet")
+			_title_of(office).to_upper() if office != "" else "", [], ("%s  //  Lv %d" % [def.role, GameState.agent_level(def.companion_id)]) if met else Narrative.ui("agents.unknown"))
 		_add_item(it, def.companion_id)
 	for n in maxi(UNMET_SHOWN - unmet, 1):
-		_add_item(ListItem.create("???", "unknown", "", [], "Not met yet"), FUTURE + str(n))
+		_add_item(ListItem.create("???", "unknown", "", [], Narrative.ui("agents.unknown")), FUTURE + str(n))
 
 func _add_item(it: ListItem, id: String) -> void:
 	it.pressed.connect(func() -> void:
@@ -158,11 +163,11 @@ func _pick(id: String) -> void:
 		else CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	# not met: a black silhouette, nothing of who they are (playtest 12.11)
 	_portrait.modulate = Color.WHITE if met else Color(0, 0, 0, 1)
-	_name.caption = def.role if met else "Not met yet"
+	_name.caption = def.role if met else Narrative.ui("agents.unknown")
 	_name.title = def.display_name.to_upper() if met else "???"
 	_bonus.text = def.bonus_bb(11) if def != null else ""
 	_bonus.visible = met and ministry != GameState.PRESS_ASSISTANT
-	_bio.text = def.bio if met else (def.hint if def != null else "Others will join you in the civilizations ahead.")
+	_bio.text = def.bio if met else (def.hint if def != null else Narrative.ui("agents.future"))
 	_refresh_assign()
 	_detail.modulate.a = 0.0
 	create_tween().tween_property(_detail, "modulate:a", 1.0, 0.15)
@@ -170,6 +175,7 @@ func _pick(id: String) -> void:
 ## ACTIVE, or ASSIGN with why it can't be done yet (the term's time left …).
 func _refresh_assign() -> void:
 	_invite.visible = _picked == "bolo" and Excavations.bolo_invitation_ready()
+	_personal.visible = not Narrative.next_personal_scene(_picked).is_empty()
 	var def := CompanionDef.find(_picked) if not _picked.begins_with(FUTURE) else null
 	var met := def != null and GameState.unlocked_advisors.has(_picked)
 	if not met:
@@ -181,8 +187,8 @@ func _refresh_assign() -> void:
 	if office != "":
 		_assign.visible = false
 		var left := GameState.ministry_ready_at(office) - GameState.calendar_seconds
-		_status.text = "[color=#%s]Your %s.[/color]%s" % [UIStyle.hex(&"good"), _title_of(office),
-			("  Serves at least %s more." % GameState.calendar_span_text(left)) if left > 0.0 else ""]
+		_status.text = "[color=#%s]%s[/color]%s" % [UIStyle.hex(&"good"), Narrative.ui("agents.sitting", {"office": _title_of(office)}),
+			("  " + Narrative.ui("agents.remaining", {"duration": GameState.calendar_span_text(left)})) if left > 0.0 else ""]
 		return
 	var hard := GameState.appoint_block(_picked, ministry)
 	var cost := GameState.early_appoint_cost(ministry) if hard == "" else 0.0
@@ -205,27 +211,65 @@ func _appoint_tip() -> String:
 	var sitting := CompanionDef.find(GameState.minister_of(ministry))
 	var lines: Array[String] = []
 	lines.append("[color=#%s]%s[/color]  %s  >  %s" % [dim, _title_of(ministry),
-		sitting.display_name if sitting != null else "vacant", def.display_name])
+		sitting.display_name if sitting != null else Narrative.ui("agents.vacant"), def.display_name])
 	if ministry == GameState.PRESS_ASSISTANT:
-		lines.append("Gives press statements in the News feed.")
+		lines.append(Narrative.tooltip("government.press"))
 	else:
 		if sitting != null:
-			lines.append("[color=#%s]Ends:[/color]  %s" % [UIStyle.hex(&"bad"), sitting.bonus_bb(12)])
-		lines.append("[color=#%s]Starts:[/color]  %s" % [UIStyle.hex(&"good"), def.bonus_bb(12)])
+			lines.append("[color=#%s]%s[/color]  %s" % [UIStyle.hex(&"bad"), Narrative.ui("agents.ends"), sitting.bonus_bb(12)])
+		lines.append("[color=#%s]%s[/color]  %s" % [UIStyle.hex(&"good"), Narrative.ui("agents.starts"), def.bonus_bb(12)])
 	var cost := GameState.early_appoint_cost(ministry)
 	if cost > 0.0:
-		var left := GameState.ministry_ready_at(ministry) - GameState.calendar_seconds
-		lines.append("[color=#%s]%s's term runs %s more:[/color]  %s %s" % [dim,
-			sitting.display_name if sitting != null else "The minister", GameState.calendar_span_text(left),
-			UIIcons.bb(Economy.CREDITS, 12, Economy.color_of(Economy.CREDITS)), HUDManager.fmt_credits(cost)])
-	lines.append("[color=#%s]%s serves at least five years.[/color]" % [dim, def.display_name])
+		if _is_tutorial_bolo_handover():
+			lines.append(_bolo_handover_text(cost))
+		else:
+			var left := GameState.ministry_ready_at(ministry) - GameState.calendar_seconds
+			lines.append("[color=#%s]%s[/color]  %s %s" % [dim, Narrative.tooltip("agents.appoint_cost", {
+				"agent": sitting.display_name if sitting != null else Narrative.ui("agents.minister"),
+				"duration": GameState.calendar_span_text(left)}),
+				UIIcons.bb(Economy.CREDITS, 12, Economy.color_of(Economy.CREDITS)), HUDManager.fmt_credits(cost)])
+	lines.append("[color=#%s]%s[/color]" % [dim, Narrative.tooltip("agents.term", {"agent": def.display_name})])
 	return "\n".join(lines)
 
 func _on_assign() -> void:
+	if _is_tutorial_bolo_handover():
+		TooltipManager.hide_tip()
+		ConfirmPanel.ask(self, _assign.label_text.capitalize(), _bolo_handover_text(GameState.early_appoint_cost(ministry)),
+			_assign.label_text, _assign_picked, false)
+		return
+	_assign_picked()
+
+func _is_tutorial_bolo_handover() -> bool:
+	return (_picked == "bolo" and ministry == GameState.CHANCELLERY
+		and ColonyTutorial.active() and ColonyTutorial.step() == "bolo")
+
+func _bolo_handover_text(cost: float) -> String:
+	var amount := HUDManager.fmt_credits(cost) + " " + Economy.display_name(Economy.CREDITS)
+	return Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.bolo.handover_fee", {"handover_cost": amount})
+
+func _hear_personal_scene() -> void:
+	var id := Narrative.next_personal_scene(_picked)
+	var advisor := CompanionDef.find(_picked)
+	if id.is_empty() or advisor == null:
+		return
+	var line := Narrative.csv_text(Narrative.SCENES_CSV, id)
+	if line.is_empty() or not Narrative.play("personal", {"id": id, "now": true,
+		"lines": [[advisor.display_name, line]], "on_done": func(_exit: String) -> void: GameState.save()}):
+		return
+	AudioManager.play("click")
+	on_closed = Callable()
+	_close()
+
+func _assign_picked() -> void:
+	var handover := _is_tutorial_bolo_handover()
 	if _picked.begins_with(FUTURE) or not GameState.appoint_now(_picked, ministry):
 		AudioManager.play("error")
 		return
 	AudioManager.play("click")
+	if handover:
+		on_closed = Callable()
+		_close()
+		return
 	_build_list()
 	_pick(_picked)
 

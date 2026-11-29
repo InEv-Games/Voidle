@@ -30,30 +30,30 @@ const STEP_OUT := 0.1
 const PREVIEW_DELAY := 1.0
 const PREVIEW_IN := 0.8
 
-## Start worlds: id → [title, icon, text, playable in this build].
+## Start worlds: id → [icon, available].
 const WORLDS := {
-	"terran": ["TERRAN WORLD", "planet", "Seas, forests and mountains: the cradle of the colony.", true],
-	"red":    ["RED WORLD", "planet", "Found a City on a red desert world to start there.", false],
-	"ice":    ["ICE WORLD", "planet", "Found a City on an ice world to start there.", false],
+	"terran": ["planet", true],
+	"red":    ["planet", false],
+	"ice":    ["planet", false],
 }
 const WORLD_ORDER := ["terran", "red", "ice"]
-## Moons: id → [title, icon, text, open].
+## Moons: id → [icon, available].
 const MOONS := {
-	"rocky": ["ROCKY MOON", "moon", "A grey, airless moon close by: the colony's first step off-world.", true],
-	"icy":   ["ICY MOON", "moon", "A frozen moon with water under its crust. Comes with later civilizations.", false],
-	"twin":  ["TWIN MOONS", "moon", "Two moons in one sky. Comes with later civilizations.", false],
+	"rocky": ["moon", true],
+	"icy":   ["moon", false],
+	"twin":  ["moon", false],
 }
 const MOON_ORDER := ["rocky", "icy", "twin"]
-## Civilizations: id → [title, icon, text, open].
+## Civilizations: id → [icon, available].
 const CIVS := {
-	"c0": ["TYPE 0", "city", "Pre-Planetary Civilization. Build your first colony.", true],
-	"c1": ["TYPE 1", "explore", "Planetary Civilization. Reached when the final rocket arrives.", false],
-	"c2": ["TYPE 2", "map", "Stellar Civilization.", false],
-	"c3": ["TYPE 3", "map", "Galactic Civilization.", false],
-	"c4": ["TYPE 4", "map", "Universal Civilization.", false],
-	"c5": ["TYPE 5", "map", "Multiverse Civilization.", false],
-	"c6": ["TYPE 6", "map", "Interdimensional and Creative Civilization.", false],
-	"c7": ["TYPE 7", "map", "What lies past it, no one aboard I-330 can say. Comes after Civilization Type 6.", false],
+	"c0": ["city", true],
+	"c1": ["explore", false],
+	"c2": ["map", false],
+	"c3": ["map", false],
+	"c4": ["map", false],
+	"c5": ["map", false],
+	"c6": ["map", false],
+	"c7": ["map", false],
 }
 ## The civilization slider's stops, 0 to 6 (NewGamePanel's first step). Type 7
 ## is a spoiler (playtest 12.11): it stays out of the slider for now.
@@ -68,27 +68,13 @@ const COLONY_LOGOS := {
 	"planet": "World",
 }
 const COLONY_TRAITS := {
-	"light_watch": {"title": "Light Watch", "resource": "energy",
-		"districts": [DistrictDef.Type.GENERATOR, DistrictDef.Type.ORBITAL_ENERGY],
-		"effect": "Energy Districts generate 10% more Energy.",
-		"story": "After the first blackout, every neighborhood began training a keeper for the night shift."},
-	"spare_room": {"title": "A Spare Room", "resource": "population",
-		"districts": [DistrictDef.Type.RESIDENTIAL, DistrictDef.Type.ORBITAL_RESIDENTIAL],
-		"effect": "Residential Districts provide 10% more housing.",
-		"story": "The first houses kept a room empty for someone who had yet to arrive."},
-	"first_stall": {"title": "The First Stall", "resource": "credits",
-		"districts": [DistrictDef.Type.COMMERCIAL, DistrictDef.Type.ORBITAL_COMMERCIAL],
-		"effect": "Commercial Districts produce 10% more Credits.",
-		"story": "The colony posted its first price list before it built a town hall. The plate still hangs at the market."},
-	"second_reading": {"title": "Second Reading", "resource": "science",
-		"districts": [DistrictDef.Type.SCIENCE, DistrictDef.Type.ORBITAL_SCIENCE],
-		"effect": "Science Districts produce 10% more Science.",
-		"story": "An error on the first surface map nearly sent the settlers into the wrong valley. Labs have checked each other's readings ever since."},
-	"last_crate": {"title": "The Last Crate", "resource": "raw",
+	"light_watch": {"resource": "energy", "districts": [DistrictDef.Type.GENERATOR, DistrictDef.Type.ORBITAL_ENERGY]},
+	"spare_room": {"resource": "population", "districts": [DistrictDef.Type.RESIDENTIAL, DistrictDef.Type.ORBITAL_RESIDENTIAL]},
+	"first_stall": {"resource": "credits", "districts": [DistrictDef.Type.COMMERCIAL, DistrictDef.Type.ORBITAL_COMMERCIAL]},
+	"second_reading": {"resource": "science", "districts": [DistrictDef.Type.SCIENCE, DistrictDef.Type.ORBITAL_SCIENCE]},
+	"last_crate": {"resource": "raw",
 		"districts": [DistrictDef.Type.MINING, DistrictDef.Type.ORBITAL_PRODUCTION],
-		"minerals": ["ferrite", "moonstone"],
-		"effect": "Production Districts extract 10% more Ferrite and Moonstone.",
-		"story": "On the first quarry's last shift, the crew filled one more crate by sorting the discarded stone."},
+		"minerals": ["ferrite", "moonstone"]},
 }
 
 ## The worlds' noise reads the seed as a float offset: seeds stay in this
@@ -143,7 +129,7 @@ static func seed_of(text: String) -> int:
 
 ## Picked now: opened across games and playable in this build.
 static func _world_open(id: String) -> bool:
-	return bool(WORLDS[id][3]) and (id == "terran" or SettingsManager.unlocked_starts.has(id))
+	return bool(WORLDS[id][1]) and (id == "terran" or SettingsManager.unlocked_starts.has(id))
 
 ## A City stands on `pd`: its kind of world opens as a start (across games).
 static func note_city(pd: PlanetData) -> void:
@@ -157,7 +143,7 @@ static func note_city(pd: PlanetData) -> void:
 		return
 	SettingsManager.unlocked_starts.append(id)
 	SettingsManager.save_settings()
-	NewsFeed.post("New start world unlocked: %s." % String(WORLDS[id][0]).capitalize(), NewsFeed.Kind.EVENT)
+	NewsFeed.post_story("start_world_unlocked", {"world": Narrative.ui("start.%s.title" % id)})
 
 ## The standard starting supplies given to every run started from New Game.
 const STANDARD_BONUS := {"credits": 500.0, "science": 50.0}

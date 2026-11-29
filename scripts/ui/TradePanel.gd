@@ -32,13 +32,6 @@ const BTN_W := 40.0
 const GAP := 4
 const MODE_GLYPH := {"off": "–", "sell": "▼", "buy": "▲", "keep": "■"}
 ## The small line under BACK: a bit of the market's life, one picked per opening.
-const MARKET_LINES := [
-	"Haulers dock and undock all day; every crate you trade moves the board.",
-	"Brokers shout over the hum of the cargo lifts. Prices settle as the shifts change.",
-	"The exchange never sleeps: big orders make waves that fade within minutes.",
-	"Traders watch the screens and each other. Buy cheap, sell dear, don't flood the floor.",
-	"A freighter captain swears the Goods price moved because she sneezed.",
-]
 ## Up green, down red — prices and their charts (playtest 31.10).
 const UP_COL := Color(0.45, 0.95, 0.55)
 const DOWN_COL := Color(1.0, 0.45, 0.42)
@@ -76,10 +69,10 @@ func _ready() -> void:
 
 	# BACK (to the panel's own content) as a text button above the hero, then
 	# the market's name — the left panel's hero, like every other menu
-	var back := LeftPanel.back_button("BACK")
+	var back := LeftPanel.back_button(Narrative.ui("button.back"))
 	back.pressed.connect(close)
 	v.add_child(back)
-	v.add_child(HeroHeader.create("Trade", "MARKET"))
+	v.add_child(HeroHeader.create(Narrative.ui("trade.column.trade"), Narrative.ui("trade.header").to_upper()))
 	# one small line of colour under it (warnings show here for a moment)
 	_status = _label("", 9, UIStyle.color(&"text_subtle"))
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -185,19 +178,18 @@ func _show_trade_tip() -> void:
 	var is_all := Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META) or _joy_shoulder(true)
 	var is_x10 := Input.is_key_pressed(KEY_SHIFT) or _joy_shoulder(false)
 	var mode := 2 if is_all else (1 if is_x10 else 0)
-	var opts: Array[String] = []
-	for i in 3:
-		opts.append(("[color=#%s]%s[/color]" % [UIStyle.hex(&"text_bright"), ["one lot", "Shift ×10", "Ctrl/Cmd all"][i]]) if i == mode else ["one lot", "Shift ×10", "Ctrl/Cmd all"][i])
+	var opts: Array[String] = [Narrative.ui("trade.size.normal"), Narrative.ui("trade.size.ten"), Narrative.ui("trade.size.all")]
+	opts[mode] = "[color=#%s]%s[/color]" % [UIStyle.hex(&"text_bright"), opts[mode]]
 	lines.append("[color=#%s]%s[/color]" % [UIStyle.hex(&"text_muted"), " // ".join(opts)])
 	# then the deal on one line: what comes in, then what goes out
 	if qty <= 0.0:
 		lines.append("[color=#%s]%s[/color]" % [UIStyle.hex(&"bad"),
-			"Nothing to sell" if selling else ("Storage is full" if Trade.room(id) <= 0.0 else "Not enough Credits")])
+			Narrative.ui("trade.short_stock") if selling else Narrative.ui("trade.full_storage" if Trade.room(id) <= 0.0 else "trade.short_credits")])
 	elif selling:
 		lines.append(_amount_bb("+", Economy.CREDITS, credits, false) + "    " + _amount_bb("−", id, qty, true))
 	else:
 		lines.append(_amount_bb("+", id, qty, false) + "    " + _amount_bb("−", Economy.CREDITS, credits, true))
-	TooltipManager.show_tip(("Sell " if selling else "Buy ") + pname, "\n".join(lines))
+	TooltipManager.show_tip(Narrative.ui("trade.sell_title" if selling else "trade.buy_title", {"resource": pname}), "\n".join(lines))
 
 ## "− [icon] 22K": an amount by its resource icon, red when it is paid,
 ## the resource's colour when it is gained (body size: the title stays larger).
@@ -219,8 +211,8 @@ func _build_rows() -> void:
 	for c in _list.get_children():
 		c.queue_free()
 	_rows.clear()
-	_status.text = "Research Trade Access (150 Science) to buy and sell." if not Trade.has_access() \
-		else MARKET_LINES[randi() % MARKET_LINES.size()]
+	_status.text = Narrative.ui("trade.unlock", {"cost": Economy.fmt(SkillTree.get_next_cost("trade_access"))}) if not Trade.has_access() \
+		else NewsFeed.random_copy("trade_status")
 	for id: String in Trade.products():
 		if ColonyTutorial.active() and id not in ["ferrite", "goods"]:
 			continue
@@ -233,29 +225,26 @@ func _build_rows() -> void:
 func _column_head() -> Control:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", GAP)
-	var cols := [
-		["PRICE", ICON_BOX + GAP + PRICE_W, "Price", func() -> String:
-			return "What one unit costs now. Buying raises it, selling lowers it; it drifts back."],
-		["TREND", -1.0, "Trend", func() -> String:
-			return "The last minutes of its price against the usual price (dotted)."],
-		["AUTOMATION", TARGET_W + GAP + ROW_H - 2.0, "Automation", func() -> String:
-			return "Set a target and a mode. Standing orders trade each colony month." \
-				if Trade.has_automation() else Trade.automation_block()],
-		["TRADE", BTN_W * 2.0 + GAP, "Trade", func() -> String:
-			return "Sell or buy one lot. Shift ×10, Ctrl/Cmd everything you can."],
-	]
-	for c: Array in cols:
-		if ColonyTutorial.active() and c[0] == "AUTOMATION":
+	var widths := {"price": ICON_BOX + GAP + PRICE_W, "trend": -1.0,
+		"automation": TARGET_W + GAP + ROW_H - 2.0, "trade": BTN_W * 2.0 + GAP}
+	for id: String in widths:
+		if ColonyTutorial.active() and id == "automation":
 			continue
-		var l := _label(String(c[0]), 8, UIStyle.color(&"text_muted"))
+		var title := Narrative.ui("trade.column." + id)
+		var width := float(widths[id])
+		var l := _label(title.to_upper(), 8, UIStyle.color(&"text_muted"))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		if float(c[1]) > 0.0:
-			_fixed(l, float(c[1]), 12.0)
+		if width > 0.0:
+			_fixed(l, width, 12.0)
 		else:
 			l.custom_minimum_size = Vector2(CHART_W, 12.0)
 			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # over the chart, which stretches
 		l.mouse_filter = Control.MOUSE_FILTER_STOP
-		_tip(l, String(c[2]), c[3])
+		var column := id
+		_tip(l, title, func() -> String:
+			if column == "automation" and not Trade.has_automation():
+				return Trade.automation_block()
+			return Narrative.tooltip("trade.column." + column))
 		head.add_child(l)
 	return head
 
@@ -334,11 +323,9 @@ func _product_row(id: String) -> Control:
 	box.add_child(icon)
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	if unfound:
-		_tip(box, "Undiscovered", func() -> String: return "A mineral you haven't found yet. " + block + ".")
+		_tip(box, Narrative.ui("trade.not_found"), func() -> String: return Narrative.tooltip("trade.undiscovered", {"reason": block}))
 	else:
-		_tip(box, Economy.display_name(id), func() -> String:
-			return "%s %s a unit now (usually %s).%s" % [UIIcons.bb(Economy.CREDITS, 11, Economy.color_of(Economy.CREDITS)), _price(Trade.unit_price(id)),
-			_price(Trade.reference_price(id)), _trend(id)])
+		_tip(box, Economy.display_name(id), func() -> String: return _unit_tip(id))
 	row.add_child(box)
 
 	# the unit price in credits, right by the icon, in a box like it
@@ -369,9 +356,7 @@ func _product_row(id: String) -> Control:
 	price.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prow.add_child(price)
 	pbox.mouse_filter = Control.MOUSE_FILTER_STOP
-	_tip(pbox, "Price", func() -> String:
-		return "%s %s a unit, buying or selling. Big trades move it as they go.%s" % [
-			UIIcons.bb(Economy.CREDITS, 11, Economy.color_of(Economy.CREDITS)), _price(Trade.unit_price(id)), _trend(id)])
+	_tip(pbox, Narrative.ui("trade.column.price"), func() -> String: return _unit_tip(id))
 	row.add_child(pbox)
 
 	var chart := _Sparkline.new()
@@ -379,16 +364,16 @@ func _product_row(id: String) -> Control:
 	_fixed(chart, CHART_W, ROW_H - 8.0)
 	chart.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # fills the room up to the automation
 	chart.mouse_filter = Control.MOUSE_FILTER_STOP
-	_tip(chart, "%s price" % Economy.display_name(id), func() -> String:
+	_tip(chart, Narrative.ui("trade.price_title", {"resource": Economy.display_name(id)}), func() -> String:
 		var minutes := float(Trade.history(id).size()) * Trade.HISTORY_STEP / 60.0
-		return "The last %.0f min of its price against the usual price (dotted).\nGreen: up, dearer than usual, good to sell. Red: down, cheap, good to buy." % maxf(minutes, 1.0))
+		return Narrative.tooltip("trade.history", {"minutes": roundi(maxf(minutes, 1.0))}))
 	row.add_child(chart)
 
 	# automation: a target and the square mode button (greyed until researched)
 	var o := Trade.order(id)
 	var target := LineEdit.new()
 	_fixed(target, TARGET_W, ROW_H - 4.0)
-	target.placeholder_text = "target"
+	target.placeholder_text = Narrative.ui("trade.target")
 	target.text = Economy.fmt(float(o["target"])) if float(o["target"]) > 0.0 else ""
 	target.add_theme_font_size_override("font_size", 10)
 	var mode := _compact_button(MODE_GLYPH.get(String(o["mode"]), "–"), UIStyle.DEFAULT)
@@ -404,26 +389,26 @@ func _product_row(id: String) -> Control:
 			_status.text = "⚠ %s: %s" % [Economy.display_name(id), why]
 			get_tree().create_timer(4.0).timeout.connect(func() -> void:
 				if is_instance_valid(_status) and _status.text.begins_with("⚠"):
-					_status.text = MARKET_LINES[randi() % MARKET_LINES.size()])
+					_status.text = NewsFeed.random_copy("trade_status"))
 		_refresh()
 	target.text_submitted.connect(func(_t: String) -> void: apply.call(String(Trade.order(id)["mode"])))
 	target.focus_exited.connect(func() -> void:
 		if target.editable:
 			apply.call(String(Trade.order(id)["mode"])))
 	mode.pressed.connect(func() -> void: _open_mode_menu(mode, id, apply))
-	_tip(target, "Automation target", func() -> String:
-		return "The amount the standing order works towards." if Trade.has_automation() else Trade.automation_block())
-	_tip(mode, "Automation", func() -> String:
+	_tip(target, Narrative.ui("trade.target.title"), func() -> String:
+		return Narrative.tooltip("trade.target") if Trade.has_automation() else Trade.automation_block())
+	_tip(mode, Narrative.ui("trade.column.automation"), func() -> String:
 		if not Trade.has_automation():
 			return Trade.automation_block()
-		return "%s\n\n%s\n\nClick to change: Off // Sell until // Buy until // Keep it at." % [
-			Trade.mode_label(String(Trade.order(id)["mode"])), Trade.order_text(id)])
+		return Narrative.tooltip("trade.change_mode", {"mode": Trade.mode_label(String(Trade.order(id)["mode"])),
+			"description": Trade.order_text(id)}))
 	row.add_child(target)
 	row.add_child(mode)
 	target.visible = not ColonyTutorial.active()
 	mode.visible = not ColonyTutorial.active()
 
-	var sell := _compact_button("SELL", UIStyle.NEGATIVE)   # sell red, buy green
+	var sell := _compact_button(Narrative.ui("trade.button.sell"), UIStyle.NEGATIVE)   # sell red, buy green
 	_fixed(sell, BTN_W, ROW_H - 2.0)
 	sell.disabled = not live
 	sell.pressed.connect(func() -> void:
@@ -431,7 +416,7 @@ func _product_row(id: String) -> Control:
 		_trade_tip_key = "")   # the tip shows the next click
 	_trade_tip(sell, id, true)
 	row.add_child(sell)
-	var buy := _compact_button("BUY", UIStyle.POSITIVE)
+	var buy := _compact_button(Narrative.ui("trade.button.buy"), UIStyle.POSITIVE)
 	_fixed(buy, BTN_W, ROW_H - 2.0)
 	buy.disabled = not live
 	buy.pressed.connect(func() -> void:
@@ -535,11 +520,17 @@ func _refresh() -> void:
 			target.text = Economy.fmt(t) if t > 0.0 else ""
 
 ## " ▲12%" / " ▼8%" against the reference price ("" when close to it).
+static func _unit_tip(id: String) -> String:
+	var tip := Narrative.ui("trade.unit_price", {"icon": UIIcons.bb(Economy.CREDITS, 11, Economy.color_of(Economy.CREDITS)),
+		"price": _price(Trade.unit_price(id)), "reference": _price(Trade.reference_price(id)), "trend": _trend(id)})
+	var market := Trade.market_event_tip(id)
+	return tip if market.is_empty() else tip + "\n\n" + market
+
 static func _trend(id: String) -> String:
 	var d := Trade.price_mult(id) - 1.0
 	if absf(d) < 0.01:
 		return ""
-	return "\n%s%d%% against the reference." % ["▲" if d > 0.0 else "▼", int(round(absf(d) * 100.0))]
+	return "\n" + Narrative.tooltip("trade.relative", {"direction": "▲" if d > 0.0 else "▼", "percent": roundi(absf(d) * 100.0)})
 
 static func _price(v: float) -> String:
 	return "%.2f" % v if v < 10.0 else Economy.fmt(v)

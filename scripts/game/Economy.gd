@@ -335,10 +335,17 @@ static func cost_block(cost: Dictionary) -> String:
 		var need: float = float(cost[id])
 		if need > 0.0 and payable_amount(id) + 0.0001 < need:
 			missing.append("%s %s" % [fmt(need - payable_amount(id)), display_name(id)])
-	return "" if missing.is_empty() else "Need " + ", ".join(missing)
+	if missing.is_empty():
+		return ""
+	var amounts := ", ".join(missing)
+	return Narrative.csv_text(Narrative.UI_CSV, "economy.need", {"amounts": amounts}, "Need " + amounts)
 
 static func can_pay(cost: Dictionary) -> bool:
-	return cost_block(cost) == ""
+	for id: String in cost:
+		var need := float(cost[id])
+		if need > 0.0 and payable_amount(id) + 0.0001 < need:
+			return false
+	return true
 
 ## Takes the whole cost, or nothing if any part is short.
 static func pay(cost: Dictionary) -> bool:

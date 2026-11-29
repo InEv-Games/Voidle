@@ -1,0 +1,326 @@
+text_id,text_en,text_tr
+agents.minister,The minister,Görevdeki yetkili
+colony_trait.light_watch.title,Light Watch,Işık Nöbeti
+colony_trait.spare_room.title,A Spare Room,Boş Bir Oda
+colony_trait.first_stall.title,The First Stall,İlk Tezgâh
+colony_trait.second_reading.title,Second Reading,İkinci Ölçüm
+colony_trait.last_crate.title,The Last Crate,Son Sandık
+resources.raw,Raw Resources,Ham Maddeler
+resources.free,Available,Boşta
+resources.net,Net,Net
+resources.monthly,{amount} / month,{amount} / ay
+resources.worlds,Worlds,Dünyalar
+glossary.commercial,Commercial District,Commercial District
+glossary.science_d,Science District,Science District
+glossary.industrial,Production District,Production District
+glossary.upgrade_tree,Upgrade Tree,Upgrade Tree
+glossary.grid,Energy grid,Enerji şebekesi
+glossary.deficit,Deficit,Açık
+glossary.housing,Housing,Konut
+glossary.workers,Workers,İş gücü
+glossary.cycle,Production cycle,Üretim döngüsü
+glossary.storage,Storage,Depolama
+glossary.trade,Trade,Trade
+glossary.idle,Idle population,Boştaki nüfus
+glossary.kardashev,Kardashev scale,Kardaşev ölçeği
+settings.language,LANGUAGE,DİL
+settings.tutorial,TUTORIAL,ÖĞRETİCİ
+settings.tutorial.note,Every new colony begins with the tutorial. Choose placement assist in New Game.,Her yeni koloni öğreticiyle başlar. Yerleştirme yardımını Yeni Oyun ekranında seç.
+settings.title,Settings,Ayarlar
+settings.audio,AUDIO,SES
+settings.display,DISPLAY,GÖRÜNTÜ
+settings.master_volume,Master Volume,Genel Ses
+settings.music,Music,Müzik
+settings.ui_sounds,UI Sounds,Arayüz Sesleri
+settings.effects,Effects,Efektler
+settings.fullscreen,Fullscreen,Tam Ekran
+settings.night_shadows,Night Shadows,Gece Gölgeleri
+world.home,the home world,ana dünya
+world.colony,the colony,koloni
+list.or, or , veya 
+event.minor.reward,Receive one of these rewards. {rewards}.,Şu ödüllerden birini al. {rewards}.
+event.spend,Spend {amount}.,{amount} harca.
+event.power_cut,Energy output at {place} falls by {percent}% for {months} colony months.,{place} bölgesinde enerji üretimi {months} koloni ayı boyunca %{percent} düşer.
+event.loss_none,No affected buildings remain in the area.,Bölgede etkilenecek bina kalmadı.
+event.loss,Permanently lose {buildings}.,Bu binaları kalıcı olarak kaybet. {buildings}.
+event.destroyed,We lost these buildings. {buildings}.,Bu binaları kaybettik. {buildings}.
+event.emergency.tip,Prevent the damage. Total energy demand rises by 20% for one colony month.,Hasarı önle. Toplam enerji talebi bir koloni ayı boyunca %20 artar.
+event.emergency.locked,Requires an operating Emergency Response Center.,Çalışan bir Emergency Response Center gerekir.
+event.emergency.label,Use emergency power,Acil enerji kullan
+event.emergency.result,The emergency crews contained the damage. Total energy demand is 20% higher for one month.,Acil ekipler hasarı önledi. Toplam enerji talebi bir ay boyunca %20 daha yüksek.
+event.accept_outcome,Accept the outcome,Sonucu kabul et
+welcome.open,The berth is open. I have the shift report.,Kabin açık. Vardiya raporu hazır.
+welcome.stock,Here's what the ledgers show. {gains}.,Defterlere göre stok değişimi şöyle. {gains}.
+welcome.stock_same,Our stores are at the same levels as when you left.,Stoklar bıraktığın seviyede.
+welcome.decision,There's one decision I held for you. I'll brief you now.,Senin kararını bekleyen bir olay var. Şimdi anlatacağım.
+trade.unit_price,{icon} {price} a unit now (usually {reference}).{trend},Birim fiyat {icon} {price}. Referans fiyat {reference}.{trend}
+trade.need_access,Research Trade Access,Trade Access araştırmasını tamamla
+trade.untradeable,Not tradeable,Alınıp satılamaz
+trade.find_moon,Found by a Production district on the Moon,Ay’daki bir Production District çıkarabilir
+trade.find_mineral,Found by a Production district,Production District çıkarabilir
+trade.make_some,Opens once you make some,İlk üretiminden sonra açılır
+trade.need_automation,Research Trade Automation to unlock the Trade Administration.,Trade Administration için Trade Automation araştırmasını tamamla.
+trade.need_office,An operating Trade Administration is required for standing orders.,Otomatik emirler için çalışan bir Trade Administration gerekir.
+agents.personal,TALK,KONUŞ
+agents.bolo_invite,LISTEN TO BOLO,BOLO’YU DİNLE
+agents.title,AGENTS,AJANLAR
+agents.unknown,Not met yet,Henüz tanışmadınız
+button.continue,CONTINUE,DEVAM ET
+button.next,NEXT,İLERİ
+button.skip,SKIP,ATLA
+button.log,LOG,GÜNLÜK
+button.back,BACK,GERİ
+button.close,CLOSE,KAPAT
+button.done,DONE,TAMAM
+button.ready,READY,HAZIR
+button.confirm,CONFIRM,ONAYLA
+button.investigate,INVESTIGATE,İNCELE
+button.excavate,EXCAVATE,KAZIYA BAŞLA
+button.cancel,CANCEL,İPTAL
+button.launch,LAUNCH,FIRLAT
+dialogue.narrator,NARRATOR,ANLATICI
+log.title,Narrative Log,Hikâye Günlüğü
+log.you,YOU,SEN
+log.remarks,Remarks,Notlar
+dig.previous_required,Finish the excavation before it first,Önce sıradaki önceki kazıyı tamamla
+dig.work_in_progress,Your crews are at work. Come back when they're done.,Ekiplerin çalışıyor. İşleri bitince tekrar gel.
+dig.extra_reward,Adds to what the dig returns.,Kazının ödülünü artırır.
+dig.remember_choice,Later excavations remember this choice.,Sonraki kazılar bu seçimi hatırlar.
+build.need_surface,Build in a matching surface district.,Uygun bir yüzey district’inde kur.
+build.need_city_district,Build in a surface district attached to a City.,Bir şehre bağlı yüzey district’inde kur.
+build.wonder_present,This City already has a Wonder or a Wonder under construction.,Bu şehirde bir Wonder tamamlandı veya yapımı sürüyor.
+build.need_wonder_bureau,Build a Wonder Construction Bureau on this world.,Bu dünyada Wonder Construction Bureau kur.
+build.need_coast,Needs a coastal site,Kıyı sahası gerekir
+build.need_atmosphere,Needs a world with an atmosphere,Atmosferi olan bir dünya gerekir
+build.need_liquid_sea,Needs a liquid sea,Sıvı deniz gerekir
+economy.need,Need {amounts},Gerekenler {amounts}
+research.later,Later civilization,Sonraki medeniyet
+research.geography.name,{terrain} Specialisation,{terrain} Uzmanlığı
+research.geography.description,Learn to make better use of this terrain.,Bu araziden daha iyi yararlanmayı öğren.
+new_game.logo_locked,Colony logo selection is locked in the demo.,Demoda koloni logosu seçimi kilitli.
+world.new,a new world,yeni bir dünya
+log.empty,Nothing has been said yet.,Henüz bir konuşma kaydedilmedi.
+log.personal,Personal conversation,Kişisel konuşma
+log.colony_event,Colony event,Koloni olayı
+dig.follow_tutorial,Follow the current tutorial step,Öğreticideki mevcut adımı tamamla
+dig.already_started,Already started,Kazı zaten başladı
+new_game.civilization,CIVILIZATION TYPE,MEDENİYET TİPİ
+new_game.world,START WORLD,BAŞLANGIÇ DÜNYASI
+new_game.setup,COLONY SETUP,KOLONİ KURULUMU
+new_game.begin,BEGIN,BAŞLA
+new_game.assist,PLACEMENT ASSIST,YERLEŞTİRME YARDIMI
+new_game.leader_name,Leader name,Lider adı
+new_game.colony_name,Colony name,Koloni adı
+new_game.world_name,World name,Gezegen adı
+new_game.no_logo,No logo,Logo yok
+new_game.no_logo_demo,LOGO LOCKED,LOGO KİLİTLİ
+new_game.locked,Locked.,Kilitli.
+new_game.unlocked_later,Unlocked. Starting here comes in a later build.,Kilit açıldı. Buradan başlama seçeneği sonraki sürümde gelecek.
+new_game.assist_on,Placement assist on,Yerleştirme yardımı açık
+new_game.assist_off,Placement assist off,Yerleştirme yardımı kapalı
+inbox.title,Notifications,Bildirimler
+inbox.dig,EXCAVATIONS,KAZILAR
+inbox.expedition,EXPEDITIONS,SEFERLER
+inbox.task,TASKS,GÖREVLER
+inbox.story,STORY,HİKÂYE
+inbox.warn,WARNINGS,UYARILAR
+inbox.new,NEW,YENİ
+inbox.dismiss,Dismiss,Gizle
+inbox.launch_title,Launch the rocket?,Roketi fırlatmak istiyor musun?
+inbox.launch_body,The rocket is built at the Spaceport. Pick its destination after it is ready. Cost {cost}.,Roket Spaceport’ta hazırlanır. Hazır olunca hedefini seç. Maliyet {cost}.
+start.terran.title,TERRAN WORLD,YEŞİL DÜNYA
+start.terran.description,"Seas, forests and mountains: the cradle of the colony.","Denizleri, ormanları ve dağlarıyla koloninin kurulduğu dünya."
+start.red.title,RED WORLD,KIZIL DÜNYA
+start.red.description,Found a City on a red desert world to start there.,Başlangıçta kızıl bir çöl dünyasında şehir kur.
+start.ice.title,ICE WORLD,BUZ DÜNYASI
+start.ice.description,Found a City on an ice world to start there.,Başlangıçta bir buz dünyasında şehir kur.
+start.rocky.title,ROCKY MOON,KAYALIK AY
+start.rocky.description,"A grey, airless moon close by: the colony's first step off-world.","Yakında, gri ve havasız bir Ay. Koloninin başka bir dünyaya ilk adımı."
+start.icy.title,ICY MOON,BUZLU AY
+start.icy.description,A frozen moon with water under its crust. Comes with later civilizations.,Kabuğunun altında su bulunan donmuş bir Ay. Sonraki medeniyetlerde açılır.
+start.twin.title,TWIN MOONS,İKİZ AYLAR
+start.twin.description,Two moons in one sky. Comes with later civilizations.,Aynı gökyüzünde iki Ay. Sonraki medeniyetlerde açılır.
+start.c0.title,TYPE 0,TİP 0
+start.c0.description,Pre-Planetary Civilization. Build your first colony.,Gezegen öncesi medeniyet. İlk kolonini kur.
+start.c1.title,TYPE 1,TİP 1
+start.c1.description,Planetary Civilization. Reached when the final rocket arrives.,Gezegen medeniyeti. Son roket hedefine ulaşınca açılır.
+start.c2.title,TYPE 2,TİP 2
+start.c2.description,Stellar Civilization.,Yıldız medeniyeti.
+start.c3.title,TYPE 3,TİP 3
+start.c3.description,Galactic Civilization.,Galaksi medeniyeti.
+start.c4.title,TYPE 4,TİP 4
+start.c4.description,Universal Civilization.,Evren medeniyeti.
+start.c5.title,TYPE 5,TİP 5
+start.c5.description,Multiverse Civilization.,Çoklu evren medeniyeti.
+start.c6.title,TYPE 6,TİP 6
+start.c6.description,Interdimensional and Creative Civilization.,Boyutlararası ve yaratıcı medeniyet.
+start.c7.title,TYPE 7,TİP 7
+start.c7.description,"What lies past it, no one aboard I-330 can say. Comes after Civilization Type 6.",I-330’daki hiç kimse ötesinde ne olduğunu bilmiyor. Tip 6 medeniyetten sonra gelir.
+inbox.empty,Nothing to do right now.,Şu anda bekleyen iş yok.
+save.delete_title,Delete slot {slot}?,{slot}. kayıt silinsin mi?
+save.delete_body,"{summary}
+
+Deleting this save is permanent.","{summary}
+
+Bu kaydı silersen geri getiremezsin."
+save.delete,DELETE,SİL
+save.empty,Empty,Boş
+save.load_error,Can't be loaded,Kayıt yüklenemedi
+save.summary,Civilization Type {civ}  //  {played} played  //  {saved},Tip {civ} medeniyet  //  {played} oynandı  //  {saved}
+civilization.type,Type {type},Tip {type}
+demo.title,CIVILIZATION TYPE 0 COMPLETE,TİP 0 MEDENİYET TAMAMLANDI
+demo.arrival,Your rocket reached {planet}. Its transmission is in the colony archive.,Roketin {planet} hedefine ulaştı. Gönderdiği yayın koloni arşivinde.
+demo.stats,{minutes} min played  //  {worlds} worlds settled  //  {cities} cities  //  {research} research,{minutes} dk oynandı  //  {worlds} yerleşilen dünya  //  {cities} şehir  //  {research} araştırma
+demo.thanks,Thank you for playing the Voidle demo. Your settlements keep running. You can stay and explore the maps.,Voidle demosunu oynadığın için teşekkürler. Yerleşimlerin çalışmaya devam ediyor. Kalıp haritaları keşfedebilirsin.
+demo.keep_playing,KEEP PLAYING,OYUNA DEVAM ET
+button.main_menu,MAIN MENU,ANA MENÜ
+world.city,A City,Bir şehir
+building.output_each,Each: {output},Bina başına {output}
+trade.header,Market,Pazar
+trade.column.price,Price,Fiyat
+trade.column.trend,Trend,Eğilim
+trade.column.automation,Automation,Otomasyon
+trade.column.trade,Trade,Ticaret
+trade.mode.off,Off,Kapalı
+trade.mode.sell,Sell until,Fazlasını sat
+trade.mode.buy,Buy until,Hedefe kadar al
+trade.mode.keep,Keep it at,Stoku koru
+trade.button.buy,BUY,AL
+trade.button.sell,SELL,SAT
+trade.unlock,Research Trade Access ({cost} Science) to buy and sell.,Alım satım için Trade Access araştırmasını tamamla ({cost} Science).
+trade.target,target,hedef
+trade.target.title,Automation target,Otomasyon hedefi
+trade.not_found,Undiscovered,Keşfedilmedi
+trade.short_stock,Nothing to sell,Satılacak stok yok
+trade.full_storage,Storage is full,Depo dolu
+trade.short_credits,Not enough Credits,Yetersiz Credits
+trade.buy_title,Buy {resource},{resource} satın al
+trade.sell_title,Sell {resource},{resource} sat
+trade.price_title,{resource} price,{resource} fiyatı
+trade.size.normal,one lot,bir parti
+trade.size.ten,Shift ×10,Shift ×10
+trade.size.all,Ctrl/Cmd all,Ctrl/Cmd tamamı
+trade.limit,Target is above the storage limit ({limit}),Hedef depo sınırını aşıyor ({limit})
+log.actor_joined,{agent} joins you.,{agent} aramıza katıldı.
+log.actor_appointed,{agent} is appointed as your advisor.,{agent} danışmanın olarak atandı.
+log.excavation_reward,Recovered: {amounts}.,Kazıdan çıkanlar: {amounts}.
+log.guide_reward,Step done: {step}. Reward: {amounts}.,Tamamlanan adım: {step}. Ödül: {amounts}.
+log.tutorial_supplies,Tutorial supplies: {amounts},Öğretici desteği: {amounts}
+log.guide_supplies,Your advisor provided supplies for the next step. {amounts}.,Danışmanın sonraki adımın malzemelerini sağladı. {amounts}.
+agents.choice.title,YOUR ADVISOR,DANIŞMANIN
+agents.choice.caption,Facilitator  //  Year {year},Facilitator  //  Yıl {year}
+agents.appoint,APPOINT,ATA
+agents.future,Others will join you in the civilizations ahead.,Sonraki medeniyetlerde başka ajanlarla tanışacaksın.
+log.caption,What has been said,Konuşma geçmişi
+button.later,LATER,SONRA
+dig.returns_at_least,Returns at least,Asgari getiri
+agents.minimum_term,Serves at least five years once appointed.,Atandıktan sonra en az beş yıl görev yapar.
+new_game.moon,MOON,AY
+new_game.planet,PLANET,GEZEGEN
+dig.duration,Digging time,Kazı süresi
+guide.how.press,"Click it. Use the arrow keys to select, then Enter.",Tıkla. Klavyede yön tuşlarıyla seçip Enter’a bas.
+guide.how.place,"Click a spot on the globe. Use WASD to aim, then Enter.",Gezegende bir noktaya tıkla. Klavyede WASD ile yer seçip Enter’a bas.
+guide.how.wait,Construction continues while the game runs.,Oyun ilerledikçe inşaat devam eder.
+guide.progress,Tutorial  //  {step} / {total},Öğretici  //  {step} / {total}
+guide.skip,SKIP TUTORIAL,ÖĞRETİCİYİ ATLA
+guide.skip_title,Skip the first steps?,İlk adımlar atlansın mı?
+guide.skip_body,"The checklist closes. You receive these rewards now.
+
+{rewards}","Hedef listesi kapanır. Bu ödülleri hemen alırsın.
+
+{rewards}"
+guide.optional,Optional objectives,İsteğe bağlı hedefler
+guide.first_steps,First steps,İlk adımlar
+guide.optional_body,Complete the objectives in any order. Each one pays its reward when completed.,Hedefleri istediğin sırada tamamla. Her hedef bittiğinde kendi ödülü verilir.
+guide.optional_progress,Optional  //  {step} / {total},İsteğe bağlı  //  {step} / {total}
+guide.press_city,Press NEW CITY,NEW CITY düğmesine bas
+guide.place_city,Pick a site on the globe and name the City,Gezegende bir yer seçip şehre ad ver
+guide.press_trade,Press TRADE,TRADE düğmesine bas
+guide.press_tree,Press UPGRADE TREE,UPGRADE TREE düğmesine bas
+guide.how.trade,Click it or press T.,Tıkla ya da T tuşuna bas.
+guide.how.tree,Click it or press U.,Tıkla ya da U tuşuna bas.
+guide.how.research,Click the highlighted node. Use the arrow keys and Enter to select it with the keyboard.,Vurgulu düğüme tıkla. Klavyede yön tuşları ve Enter ile seç.
+guide.research,Research {name},{name} araştırmasını tamamla
+guide.city_full,{city} is full. Open it and press CITY LV.,{city} dolu. Şehri açıp CITY LV düğmesine bas.
+guide.open,Open {name},{name} panelini aç
+guide.add_district,Press ADD DISTRICT,ADD DISTRICT düğmesine bas
+guide.choose,Choose {name},{name} seç
+guide.place_district,Place it within the City's reach,Şehir sınırları içinde bir yere kur
+guide.district,the district,district
+guide.empty_slot,Press an EMPTY SLOT,Boş bir EMPTY SLOT düğmesine bas
+agents.appoint_as,Appoint as {office},{office} olarak ata
+agents.office_vacant,{office} (vacant),{office} (boş)
+agents.sitting,Your {office}.,Görevi: {office}.
+agents.remaining,Serves for at least {duration} more.,Görev süresine en az {duration} var.
+agents.vacant,vacant,boş
+agents.ends,Ends:,Sona erer:
+agents.starts,Starts:,Başlar:
+agents.replace,REPLACE,DEĞİŞTİR
+agents.met,{count} met,{count} kişiyle tanışıldı
+government.title,Government,Hükûmet
+government.year,Year {year},Yıl {year}
+government.leader,You lead the colony.,Koloninin lideri sensin.
+government.locked,Opens after the tutorial.,Öğreticiden sonra açılır.
+government.vacant,This office is vacant. Appoint one of your Agents.,Bu makam boş. Ajanlarından birini ata.
+dig.counter,Excavation  //  {world} {step} / {total},Kazı  //  {world} {step} / {total}
+legacy_guide.action.1,Pick a site on the planet  →  Name your Capital,Gezegende bir yer seç ve başkentini adlandır.
+legacy_guide.action.2,Place a Residential District  →  Build  →  Low-rise Housing,Residential District yerleştir ve Low-rise Housing kur.
+legacy_guide.action.3,Place a Commercial District  →  Build  →  Market,Commercial District yerleştir ve Market kur.
+legacy_guide.action.4,Place an Energy District  →  Build  →  Solar Array,Energy District yerleştir ve Solar Array kur.
+legacy_guide.action.5,Open the City  →  Capital District  →  LEVEL UP,City’yi aç ve Capital District seviyesini yükselt.
+legacy_guide.action.6,Open the City  →  Press  CITY LEVEL UP,City’yi aç ve City Level Up düğmesine bas.
+legacy_guide.action.7,Place a Science District  →  Build  →  Field Lab,Science District yerleştir ve Field Lab kur.
+legacy_guide.action.8,Open  ✦ Upgrade Tree  →  Research  Mining Operations,Upgrade Tree üzerinden Mining Operations araştırmasını tamamla.
+legacy_guide.quest.first_residents.title,First Residents,İlk Yerleşimciler
+legacy_guide.quest.first_residents.description,Place a Residential District and build Low-rise Housing.,Residential District yerleştir ve Low-rise Housing kur.
+legacy_guide.quest.open_for_business.title,Open for Business,Pazar Açılıyor
+legacy_guide.quest.open_for_business.description,Place a Commercial District and build a Market.,Commercial District yerleştir ve Market kur.
+legacy_guide.quest.power_grid.title,Power Grid,Enerji Şebekesi
+legacy_guide.quest.power_grid.description,Place an Energy District and build a Solar Array.,Energy District yerleştir ve Solar Array kur.
+legacy_guide.quest.district_upgrade.title,Expand the Grid,Capital Genişlemesi
+legacy_guide.quest.district_upgrade.description,Raise the Capital District to Lv 2.,Capital District seviyesini 2’ye çıkar.
+legacy_guide.quest.city_level_up.title,Growing City,Büyüyen Şehir
+legacy_guide.quest.city_level_up.description,Raise your City to Level 2.,City seviyesini 2’ye çıkar.
+legacy_guide.quest.research_wing.title,Research Wing,Araştırma Birimi
+legacy_guide.quest.research_wing.description,Place a Science District and build a Field Lab.,Science District yerleştir ve Field Lab kur.
+legacy_guide.quest.mining_ops.title,Mining Operations,Mining Operations
+legacy_guide.quest.mining_ops.description,Research Mining Operations in the Upgrade Tree.,Upgrade Tree üzerinden Mining Operations araştırmasını tamamla.
+legacy_guide.quest.fuel.title,Fuel for the Journey,Yolculuk İçin Yakıt
+legacy_guide.quest.fuel.description,Research Fuel Processing and make or buy Fuel.,Fuel Processing araştırmasını tamamla. Ardından Fuel üret veya satın al.
+legacy_guide.quest.rocketry.title,Rocketry,Rocketry
+legacy_guide.quest.rocketry.description,Research Rocketry and build a Spaceport in a Science District with a free slot.,Rocketry araştırmasını tamamla ve boş yuvası olan bir Science District’e Spaceport kur.
+legacy_guide.quest.orbital.title,Into Orbit,Yörüngeye Çıkış
+legacy_guide.quest.orbital.description,"Research Orbital Assembly, then found your Orbit from the planet panel: the Spaceport launches its Orbit City. The Moon needs it.",Orbital Assembly araştırmasını tamamla. Gezegen panelinden Orbit City’yi başlat.
+legacy_guide.quest.lunar_program.title,Lunar Program,Lunar Program
+legacy_guide.quest.lunar_program.description,Research Lunar Program.,Lunar Program araştırmasını tamamla.
+legacy_guide.quest.lander.title,To the Moon,Ay’a Yolculuk
+legacy_guide.quest.lander.description,Open the Moon and prepare the lander. Check the expedition panel for the required resources.,Ay’ı aç ve iniş aracını hazırla. Gereken kaynakları sefer panelinde görebilirsin.
+legacy_guide.quest.moon_city.title,First Lunar City,Ay’daki İlk Şehir
+legacy_guide.quest.moon_city.description,"The lander set up the Moon's Central Orbit. Scan the surface (free) and look around with the lenses, then initiate colonization and pick the site of the first City. Craters, caves and ion storm regions each offer different district bonuses.","İniş aracı Central Orbit’i kurdu. Yüzeyi tara, lenslerle etrafı incele ve ilk City’nin yerini seç."
+legacy_guide.quest.moon_mining.title,Lunar Mining,Ay Madenciliği
+legacy_guide.quest.moon_mining.description,Build a Production District on the Moon. Extraction buildings there mine Moonstone.,Ay’da bir Production District kur. Çıkarma binaları burada Moonstone çıkarır.
+legacy_guide.quest.lunar_materials.title,Lunar Materials,Lunar Materials
+legacy_guide.quest.lunar_materials.description,Research Lunar Materials. It is required for the Moon's building research and the final rocket.,Ay binalarının araştırmaları ve son roket için Lunar Materials araştırmasını tamamla.
+legacy_guide.quest.moonstone_100.title,100 Local Moonstone,Ay’dan 100 Moonstone
+legacy_guide.quest.moonstone_100.description,Mine 100 Moonstone on the Moon. Bought Moonstone doesn't count.,Ay’dan 100 Moonstone çıkar. Satın aldığın Moonstone hedefe sayılmaz.
+legacy_guide.quest.advanced_rocket.title,Advanced Rocket,Gelişmiş Roket
+legacy_guide.quest.advanced_rocket.description,"Research Advanced Planetary Rocket, then prepare the rocket on your home world's page. It launches from your home Spaceport.",Advanced Planetary Rocket araştırmasını tamamla. Roketi ana gezegeninin panelinden hazırla.
+legacy_guide.quest.civilization_1.title,Reach Civilization Type 1,Tip 1 Medeniyete Ulaş
+legacy_guide.quest.civilization_1.description,Right-click a planet in the Solar System view to set the rocket's target. Its arrival completes Civilization Type 0.,Roketin hedefini seçmek için güneş sistemi görünümünde bir gezegene sağ tıkla. Roketin varışı Tip 0’ı tamamlar.
+legacy_guide.capital_founded,Capital founded,Başkent kuruldu
+legacy_guide.reward,Reward  {amount},Ödül  {amount}
+legacy_guide.next_step,Done. Continue with the next step.,Tamamlandı. Sonraki adıma geç.
+legacy_guide.objective,Tutorial  //  Objective,Öğretici  //  Hedef
+legacy_guide.goal,Main goal: reach Civilization Type 1,Ana hedef: Tip 1 medeniyete ulaş
+legacy_guide.objective_progress,Objective {step} / {total},Hedef {step} / {total}
+legacy_guide.construction,CONSTRUCTION,İNŞAAT
+legacy_guide.construction_body,Construction is underway. You can explore while you wait.,İnşaat sürüyor. Beklerken gezegeni keşfedebilirsin.
+legacy_guide.click_continue,[ click anywhere to continue ],[ devam etmek için tıkla ]
+legacy_guide.skip_body,Skip the tutorial objectives and continue toward Civilization Type 1.,Öğretici hedeflerini atla ve Tip 1 medeniyete ilerle.
+legacy_guide.tip,Tip,İpucu
+legacy_guide.stockpile,YOUR STOCKPILE,STOKLARIN
+legacy_guide.stockpile_body,Hover over Raw Resources on the top bar to see your stock.,Stok miktarını görmek için üst çubuktaki Ham Maddeler alanının üstüne gel.
+legacy_guide.grant,Tutorial supplies  {amount},Öğretici desteği  {amount}
+legacy_guide.place_district,Place {district},{district} yerleştir
+legacy_guide.district,a district,District
+legacy_guide.build,Build {building},{building} kur

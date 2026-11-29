@@ -38,7 +38,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_horizontal = 3
 caption = ""
-title = "SPEAKER"
+title = ""
 
 [node name="Box" type="PanelContainer" parent="Card/Front" unique_id=1635763580]
 custom_minimum_size = Vector2(0, 100)
@@ -56,7 +56,7 @@ mouse_filter = 2
 theme_type_variation = &"PopupBody"
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
-text = "The line."
+text = ""
 fit_content = true
 scroll_active = false
 
@@ -72,34 +72,6 @@ theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Log" parent="Card/Front/Box/Row/Side/Choices" unique_id=1241191544 instance=ExtResource("3_button")]
-custom_minimum_size = Vector2(68, 26)
-layout_mode = 2
-label_text = "LOG"
-icon_name = "notes"
-counter_items = PackedStringArray()
-
-[node name="Log2" parent="Card/Front/Box/Row/Side/Choices" unique_id=768218598 instance=ExtResource("3_button")]
-custom_minimum_size = Vector2(68, 26)
-layout_mode = 2
-label_text = "LOG"
-icon_name = "notes"
-counter_items = PackedStringArray()
-
-[node name="Log3" parent="Card/Front/Box/Row/Side/Choices" unique_id=2077458288 instance=ExtResource("3_button")]
-custom_minimum_size = Vector2(68, 26)
-layout_mode = 2
-label_text = "LOG"
-icon_name = "notes"
-counter_items = PackedStringArray()
-
-[node name="Log4" parent="Card/Front/Box/Row/Side/Choices" unique_id=1382925662 instance=ExtResource("3_button")]
-custom_minimum_size = Vector2(68, 26)
-layout_mode = 2
-label_text = "LOG"
-icon_name = "notes"
-counter_items = PackedStringArray()
-
 [node name="Buttons" type="HBoxContainer" parent="Card/Front/Box/Row/Side" unique_id=1191659365]
 layout_mode = 2
 theme_override_constants/separation = 6
@@ -109,7 +81,7 @@ alignment = 2
 custom_minimum_size = Vector2(72, 26)
 layout_mode = 2
 theme_type_variation = &"ButtonNeutral"
-label_text = "SKIP"
+label_text = ""
 icon_name = "close"
 variant = 2
 counter_items = PackedStringArray()
@@ -117,7 +89,7 @@ counter_items = PackedStringArray()
 [node name="Log" parent="Card/Front/Box/Row/Side/Buttons" unique_id=1237892380 instance=ExtResource("3_button")]
 custom_minimum_size = Vector2(68, 26)
 layout_mode = 2
-label_text = "LOG"
+label_text = ""
 icon_name = "notes"
 counter_items = PackedStringArray()
 
@@ -125,7 +97,7 @@ counter_items = PackedStringArray()
 custom_minimum_size = Vector2(101, 26)
 layout_mode = 2
 theme_type_variation = &"ButtonPositive"
-label_text = "CONTINUE"
+label_text = ""
 icon_name = "confirm"
 variant = 1
 counter_items = PackedStringArray()

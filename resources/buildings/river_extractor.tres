@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "river_extractor"
-display_name = "River Extractor"
-description = "Sifts river sediment. Must stand on a River."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 100.0

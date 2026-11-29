@@ -6,8 +6,6 @@
 script = ExtResource("1_def")
 pop_cost = 2250
 building_id = "fusion_reactor"
-display_name = "Fusion Reactor"
-description = "Large, steady power. Burns Fuel Rods."
 allowed_poi_types = Array[int]([2])
 allowed_planet_types = Array[int]([])
 base_cost = 1350.0

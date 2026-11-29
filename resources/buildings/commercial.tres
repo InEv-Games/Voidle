@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "commercial"
-display_name = "Market"
-description = "A local market."
 allowed_poi_types = Array[int]([8])
 allowed_planet_types = Array[int]([])
 base_cost = 75.0

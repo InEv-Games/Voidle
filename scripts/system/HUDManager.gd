@@ -855,8 +855,8 @@ func _add_theme_builder(p: ModalPopup) -> void:
 
 func show_settings_popup() -> void:
 	AudioManager.play("ui_click")
-	var p := ModalPopup.open(self, "Settings", "settings", "", 300)   # above the pause menu
-	p.use_hero("Audio // Display // Tutorial", "SETTINGS")
+	var p := ModalPopup.open(self, Narrative.ui("settings.title"), "settings", "", 300)
+	p.use_hero(Narrative.ui("settings.language"), Narrative.ui("settings.title").to_upper())
 	# one way out: the X beside the hero (and Esc / a click outside)
 	(p.card.get_node("VBox/Buttons") as Control).visible = false
 	var section := func(t: String) -> void:
@@ -888,28 +888,37 @@ func show_settings_popup() -> void:
 		row.add_child(sl)
 		row.add_child(pct)
 		p.add_content(row)
-	section.call("AUDIO")
-	slider_row.call("Master Volume", SettingsManager.master_volume, func(v: float): SettingsManager.set_master_volume(v))
-	slider_row.call("Music", SettingsManager.music_volume, func(v: float): SettingsManager.set_music_volume(v))
-	slider_row.call("UI Sounds", SettingsManager.ui_volume, func(v: float): SettingsManager.set_ui_volume(v))
-	slider_row.call("Effects", SettingsManager.sfx_volume, func(v: float): SettingsManager.set_sfx_volume(v))
+	section.call(Narrative.ui("settings.audio"))
+	slider_row.call(Narrative.ui("settings.master_volume"), SettingsManager.master_volume, func(v: float): SettingsManager.set_master_volume(v))
+	slider_row.call(Narrative.ui("settings.music"), SettingsManager.music_volume, func(v: float): SettingsManager.set_music_volume(v))
+	slider_row.call(Narrative.ui("settings.ui_sounds"), SettingsManager.ui_volume, func(v: float): SettingsManager.set_ui_volume(v))
+	slider_row.call(Narrative.ui("settings.effects"), SettingsManager.sfx_volume, func(v: float): SettingsManager.set_sfx_volume(v))
 	p.add_content(HSeparator.new())
-	section.call("DISPLAY")
+	section.call(Narrative.ui("settings.display"))
 	var fs_chk := CheckButton.new()
-	fs_chk.text = "Fullscreen"
+	fs_chk.text = Narrative.ui("settings.fullscreen")
 	fs_chk.focus_mode = Control.FOCUS_NONE
 	fs_chk.button_pressed = SettingsManager.is_fullscreen
 	fs_chk.toggled.connect(func(on: bool): SettingsManager.set_fullscreen(on))
 	fs_chk.mouse_entered.connect(func(): CursorManager.set_state(CursorManager.State.POINTER))
 	fs_chk.mouse_exited.connect(func(): CursorManager.set_state(CursorManager.State.NORMAL))
 	p.add_content(fs_chk)
-	slider_row.call("Night Shadows", SettingsManager.night_shadow, func(v: float): SettingsManager.set_night_shadow(v))
+	slider_row.call(Narrative.ui("settings.night_shadows"), SettingsManager.night_shadow, func(v: float): SettingsManager.set_night_shadow(v))
 	_add_theme_builder(p)
 	p.add_content(HSeparator.new())
-	section.call("TUTORIAL")
+	section.call(Narrative.ui("settings.language"))
+	var language := OptionButton.new()
+	language.add_item("English")
+	language.add_item("Türkçe")
+	language.selected = 1 if SettingsManager.language == "tr" else 0
+	language.item_selected.connect(func(index: int) -> void:
+		SettingsManager.set_language("tr" if index == 1 else "en"))
+	p.add_content(language)
+	p.add_content(HSeparator.new())
+	section.call(Narrative.ui("settings.tutorial"))
 	var note := Label.new()
 	note.theme_type_variation = &"SubLabel"
-	note.text = "Every new colony begins with the tutorial. Choose placement assist in New Game."
+	note.text = Narrative.ui("settings.tutorial.note")
 	p.add_content(note)
 	# The old checklist still supports resetting its steps in existing saves.
 	if GameState.story_flags.get(ColonyTutorial.FLAG, false):
@@ -952,7 +961,7 @@ func _maybe_celebrate_moon() -> void:
 		return
 	GameState.moon_city_celebrated = true
 	AudioManager.play("building_done")
-	NewsFeed.post("First step on the Moon: your civilization now spans two worlds.")
+	NewsFeed.post_story("moon_city", {}, "", "", true)
 
 ## The final rocket left the Moon: the news bar tells it; clicking the item
 ## opens the star system view, where its flight is drawn.
@@ -961,8 +970,8 @@ func _on_expedition_changed(kind: String) -> void:
 		return
 	var tgt := GameState.get_planet_data(int(GameState.expedition("rocket").get("target_seed", -1)))
 	AudioManager.play("building_done")
-	NewsFeed.post("The final rocket leaves for %s. Click to watch its flight." % (tgt.planet_name if tgt != null else "a new world"),
-		NewsFeed.Kind.EVENT, "", "", {"solar": true})
+	NewsFeed.post_story("final_rocket_launch", {"world": tgt.planet_name if tgt != null else Narrative.ui("world.new")},
+		"", "", true, {"solar": true})
 
 ## Shows the Moon with the lander: in place when the planet view is open,
 ## otherwise through a scene change (PlanetaryView picks up the request).
@@ -1026,8 +1035,7 @@ func _update_shortcut_fallback() -> void:
 ## hover) — no popup panel of its own.
 func _on_achievement_unlocked(def) -> void:
 	AudioManager.play("achievement", 2.0)
-	NewsFeed.post("Achievement unlocked: %s." % def.title, NewsFeed.Kind.EVENT,
-		def.description, "Achievement  //  %s" % def.title)
+	NewsFeed.post_story("achievement_unlocked", {"achievement": def.title}, def.description, def.title)
 
 ## The Upgrade Tree button the player can see (the LeftPanel's, else the HUD's).
 func _visible_skill_btn() -> Button:

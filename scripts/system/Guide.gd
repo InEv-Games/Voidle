@@ -28,8 +28,6 @@
 ## rewards paid: GameState.story_flags "guide_paid:<step>" (never twice).
 extends CanvasLayer
 
-const GRAPH := "res://resources/narrative/tutorial.tres"
-const RECORDS := "res://resources/narrative/ship_records.tres"
 ## (10.11: no "Open the Capital District" step any more: it sent the player
 ## into the Capital and the next step straight back out to add a district.)
 const STEPS := ["guide_city", "guide_district", "guide_building", "guide_commerce",
@@ -37,18 +35,6 @@ const STEPS := ["guide_city", "guide_district", "guide_building", "guide_commerc
 ## What the research steps research.
 const RESEARCH_NODE := "start_production"
 const TRADE_NODE := "trade_access"
-const TITLES := {
-	"guide_city": "Found your first City",
-	"guide_district": "Place a Residential District",
-	"guide_building": "Build the first homes",
-	"guide_commerce": "Open a Market",
-	"guide_energy": "Power the City",
-	"guide_science": "Start the research",
-	"guide_research": "Research Mining Operations",
-	"guide_production": "Start mining",
-	"guide_trade": "Open Trade",
-	"guide_done": "Continue developing your City",
-}
 ## Paid when the step is done (resource id → amount; shown as icons).
 const REWARDS := {
 	"guide_district": {"credits": 200.0},
@@ -59,33 +45,6 @@ const REWARDS := {
 	"guide_research": {"science": 50.0},
 	"guide_production": {"credits": 400.0},
 	"guide_trade": {"credits": 600.0},
-}
-## The steps the tutorial graph has no line for: said as plain lines, by advisor.
-const LINES := {
-	"guide_district": {
-		"mother_superior": "People need homes before anything else. Place a Residential District within the City.",
-		"high_father": "Housing first. Add a Residential District inside the City's reach."},
-	"guide_building": {
-		"mother_superior": "Now open it and give the families their first homes: Low-rise Housing.",
-		"high_father": "Open the Residential District, choose an empty slot and build Low-rise Housing."},
-	"guide_commerce": {
-		"mother_superior": "People need somewhere to trade. A Commercial District with a Market keeps the City's coffers filling.",
-		"high_father": "Add a Commercial District, then a Market in it. It turns the residents' work into steady income."},
-	"guide_energy": {
-		"mother_superior": "Everything we build draws power. An Energy District with a Solar Array will keep the lights on.",
-		"high_father": "The grid runs short as the City grows. Place an Energy District and fit a Solar Array."},
-	"guide_science": {
-		"mother_superior": "Curious minds are worth more than anything we carried here. Give them a Science District and a Field Lab.",
-		"high_father": "Research needs a Science District. Fit a Field Lab to start the work."},
-	"guide_research": {
-		"mother_superior": "What the lab learns, we can use. Open the Upgrade Tree and research Mining Operations: the ground under us is waiting.",
-		"high_father": "Open the Upgrade Tree. Spend the lab's Science on Mining Operations; it opens Production Districts."},
-	"guide_production": {
-		"mother_superior": "This world has minerals to give. Place a Production District and dig a Surface Quarry.",
-		"high_father": "Add a Production District and fit a Surface Quarry. Ferrite is what we build with from here on."},
-	"guide_trade": {
-		"mother_superior": "What we mine, others will want. Research Trade Access, then open Trade and see what the market pays.",
-		"high_father": "Research Trade Access in the Upgrade Tree, then press TRADE. Buy what you lack, sell what you have too much of."},
 }
 const FIRST_RUIN := "vesyn_toppled_stones"
 ## The guided run keeps the player on its step (10.11): over the game's UI
@@ -101,9 +60,9 @@ class _Blocker extends Control:
 				return false
 		return true
 ## How to press what pulses, for the mouse and for the keys.
-const HOW_PRESS := "Click it  //  keys: ↑ ↓ to it, Enter"
-const HOW_PLACE := "Click a spot on the globe  //  keys: WASD to aim, Enter to place"
-const HOW_WAIT := "It builds by itself; the game runs on."
+const HOW_PRESS := "guide.how.press"
+const HOW_PLACE := "guide.how.place"
+const HOW_WAIT := "guide.how.wait"
 const PULSE := Color(2.0, 1.85, 1.3, 1.0)
 
 var _card: ObjectivesCard = null
@@ -219,7 +178,7 @@ func _advance(step: String) -> void:
 	GameState.tutorial_step = STEPS[mini(i + 1, STEPS.size() - 1)]
 	_set_target(null)
 	AudioManager.play("building_done")
-	NewsFeed.post("Tutorial: %s." % String(TITLES[step]), NewsFeed.Kind.EVENT, "", "", {}, false)
+	NewsFeed.post_story("guide_progress", {"step": _step_title(step)})
 
 func _pay(step: String) -> void:
 	var flag := "guide_paid:" + step
@@ -228,7 +187,7 @@ func _pay(step: String) -> void:
 	GameState.story_flags[flag] = true
 	var r: Dictionary = REWARDS.get(step, {})
 	if not r.is_empty():
-		Narrative.log_event("Step done: %s. Reward: %s." % [String(TITLES.get(step, step)), Narrative.amounts_text(r)])
+		Narrative.log_event(Narrative.ui("log.guide_reward", {"step": _step_title(step), "amounts": Narrative.amounts_text(r)}))
 	for id: String in r:
 		if id == Economy.CREDITS:
 			GameState.earn_credits(float(r[id]))
@@ -248,9 +207,9 @@ func _show_step(step: String) -> void:
 	_subs_text = ""
 	_ensure_card()
 	var i := STEPS.find(step)
-	_hero.caption = "Tutorial  //  %d / %d" % [i + 1, STEPS.size()]
-	_hero.title = String(TITLES[step]).to_upper()
-	_card.tip_title = String(TITLES[step])
+	_hero.caption = Narrative.ui("guide.progress", {"step": i + 1, "total": STEPS.size()})
+	_hero.title = _step_title(step).to_upper()
+	_card.tip_title = _step_title(step)
 	var def := CompanionDef.find(_advisor())
 	# the advisor says the step in the CommsCard (Narrative, below); the card only
 	# holds the step: its title, what is left and the reward (no line said twice)
@@ -267,12 +226,10 @@ func _show_step(step: String) -> void:
 	var on_done := Callable()
 	if step == "guide_done":
 		on_done = func(_exit: String) -> void: _finish()
-	var queued: bool
-	if LINES.has(step):
-		queued = Narrative.play("", step, {"id": "guide:" + step, "main": false, "on_done": on_done,
-			"lines": [[def.display_name if def != null else "Mother Superior", _line_text(step)]]})
-	else:
-		queued = Narrative.play(GRAPH, "%s_%s" % [step, _advisor()], {"id": step, "main": false, "on_done": on_done})
+	# Preserve the scene names written by the previous tutorial in save files.
+	var id := step if step in ["guide_city", "guide_done"] else "guide:" + step
+	var queued := Narrative.play(step, {"id": id, "main": false, "on_done": on_done,
+		"lines": [[def.display_name if def != null else "Mother Superior", _line_text(step)]]})
 	if not queued and step == "guide_done":
 		_finish()   # said already (a game closed right after it)
 
@@ -285,7 +242,7 @@ func _finish() -> void:
 	_set_target(null)
 	if _card != null and is_instance_valid(_card):
 		_card.active = false
-	NewsFeed.post("Tutorial complete. The City is yours to grow.", NewsFeed.Kind.EVENT)
+	NewsFeed.post_story("guide_complete")
 	_side_opened()
 
 ## The digs show now (side_open): their marks on the open world, the notifications.
@@ -441,9 +398,8 @@ func _ask_skip() -> void:
 	var host := get_tree().current_scene
 	if host == null:
 		return
-	ConfirmPanel.ask(host, "Skip the first steps?",
-		"The checklist goes away and you get all of its rewards now:\n\n%s" % "   ".join(parts),
-		"SKIP", skip_tutorial, false)
+	ConfirmPanel.ask(host, Narrative.ui("guide.skip_title"),
+		Narrative.ui("guide.skip_body", {"rewards": "   ".join(parts)}), Narrative.ui("button.skip"), skip_tutorial, false)
 
 ## Ends the checklist and pays every reward not paid yet.
 func skip_tutorial() -> void:
@@ -456,7 +412,7 @@ func skip_tutorial() -> void:
 	if _card != null and is_instance_valid(_card):
 		_card.active = false
 	AudioManager.play("building_done")
-	NewsFeed.post("First steps skipped: their rewards are yours.", NewsFeed.Kind.EVENT)
+	NewsFeed.post_story("guide_skipped")
 	_side_opened()
 
 ## Settings → Reset Tutorial: the guided run again, from the step this game
@@ -477,10 +433,10 @@ func _process_checklist(delta: float) -> void:
 	if _shown_step != CHECKLIST:
 		_shown_step = CHECKLIST
 		_ensure_card()
-		_hero.caption = "Optional  //  first steps"
-		_hero.title = "FIRST STEPS"
-		_card.tip_title = "First steps"
-		_desc.text = "[color=#%s]Do them in any order; each one pays when it is done.[/color]" % UIStyle.hex(&"text_subtle")
+		_hero.caption = Narrative.ui("guide.optional")
+		_card.tip_title = Narrative.ui("guide.first_steps")
+		_hero.title = _card.tip_title.to_upper()
+		_desc.text = "[color=#%s]%s[/color]" % [UIStyle.hex(&"text_subtle"), Narrative.ui("guide.optional_body")]
 		_desc.visible = true
 		_reward.visible = false
 		_reward_rule.visible = false
@@ -506,23 +462,23 @@ func _process_checklist(delta: float) -> void:
 		if done and not GameState.story_flags.has("guide_paid:" + step):
 			_pay(step)
 			AudioManager.play("building_done")
-			NewsFeed.post("First step done: %s." % String(TITLES[step]), NewsFeed.Kind.EVENT, "", "", {}, false)
+			NewsFeed.post_story("guide_step_complete", {"step": _step_title(step)})
 		if done:
-			lines.append("%s [color=#%s]%s[/color]" % [UIIcons.bb("confirm", 10, UIStyle.color(&"good")), dim, TITLES[step]])
+			lines.append("%s [color=#%s]%s[/color]" % [UIIcons.bb("confirm", 10, UIStyle.color(&"good")), dim, _step_title(step)])
 		else:
 			left += 1
 			var rb := _reward_icons(step)
-			lines.append("[color=#%s]·[/color]  %s%s" % [good, TITLES[step], ("   " + rb) if rb != "" else ""])
+			lines.append("[color=#%s]·[/color]  %s%s" % [good, _step_title(step), ("   " + rb) if rb != "" else ""])
 	var t := "\n".join(lines)
 	if t != _subs_text:
 		_subs_text = t
 		_checks.text = t
-		_hero.caption = "Optional  //  %d / %d" % [STEPS.size() - 1 - left, STEPS.size() - 1]
+		_hero.caption = Narrative.ui("guide.optional_progress", {"step": STEPS.size() - 1 - left, "total": STEPS.size() - 1})
 	if left == 0:
 		GameState.tutorial_step = "done"
 		if _card != null and is_instance_valid(_card):
 			_card.active = false
-		NewsFeed.post("All first steps done. The City is yours to grow.", NewsFeed.Kind.EVENT)
+		NewsFeed.post_story("guide_complete")
 		_side_opened()
 
 func _reward_icons(step: String) -> String:
@@ -540,7 +496,7 @@ func _subs(step: String) -> Array:
 	var pd := GameState.get_planet_data(GameState.home_planet_seed)
 	var pp := GameState.get_planet(GameState.home_planet_seed)
 	if pd == null or pp == null:
-		return [{"text": TITLES[step], "find": [], "how": "", "done": false}]
+		return [{"text": _step_title(step), "find": [], "how": "", "done": false}]
 	var city := _city(pd)
 	var city_name := city.shown_name().to_upper() if city != null else ""
 	var city_word := city.shown_name() if city != null else "the City"
@@ -548,37 +504,37 @@ func _subs(step: String) -> Array:
 	match step:
 		"guide_city":
 			return [
-				{"text": "Press NEW CITY", "find": ["NEW CITY"], "how": HOW_PRESS,
+				{"text": Narrative.ui("guide.press_city"), "find": ["NEW CITY"], "how": HOW_PRESS,
 					"done": placing == DistrictDef.Type.CITY or city != null},
-				{"text": "Pick a spot on the globe and name the City", "find": [], "how": HOW_PLACE,
+				{"text": Narrative.ui("guide.place_city"), "find": [], "how": HOW_PLACE,
 					"done": city != null},
 				{"text": "", "find": [], "how": HOW_WAIT, "hidden": true,
 					"done": city != null and not city.constructing}]
 		"guide_district":
 			return _district_subs(pd, city_name, city_word, DistrictDef.Type.RESIDENTIAL, "Residential District", placing)
 		"guide_building":
-			return _building_subs(pd, pp, DistrictDef.Type.RESIDENTIAL, "Low-rise Housing")
+			return _building_subs(pd, pp, DistrictDef.Type.RESIDENTIAL, "low_rise_housing")
 		"guide_commerce":
 			return _district_subs(pd, city_name, city_word, DistrictDef.Type.COMMERCIAL, "Commercial District", placing) \
-				+ _building_subs(pd, pp, DistrictDef.Type.COMMERCIAL, "Market")
+				+ _building_subs(pd, pp, DistrictDef.Type.COMMERCIAL, "commercial")
 		"guide_energy":
 			return _district_subs(pd, city_name, city_word, DistrictDef.Type.GENERATOR, "Energy District", placing) \
-				+ _building_subs(pd, pp, DistrictDef.Type.GENERATOR, "Solar Array")
+				+ _building_subs(pd, pp, DistrictDef.Type.GENERATOR, "solar_panel")
 		"guide_science":
 			return _district_subs(pd, city_name, city_word, DistrictDef.Type.SCIENCE, "Science District", placing) \
-				+ _building_subs(pd, pp, DistrictDef.Type.SCIENCE, "Field Lab")
+				+ _building_subs(pd, pp, DistrictDef.Type.SCIENCE, "field_observatory")
 		"guide_research":
-			return _research_subs(RESEARCH_NODE, "Mining Operations")
+			return _research_subs(RESEARCH_NODE)
 		"guide_production":
 			return _district_subs(pd, city_name, city_word, DistrictDef.Type.MINING, "Production District", placing) \
-				+ _building_subs(pd, pp, DistrictDef.Type.MINING, "Surface Quarry")
+				+ _building_subs(pd, pp, DistrictDef.Type.MINING, "surface_quarry")
 		"guide_trade":
 			var traded: bool = TradePanel.is_open or GameState.story_flags.has("guide_trade_seen")
 			if TradePanel.is_open:
 				GameState.story_flags["guide_trade_seen"] = true
-			return _research_subs(TRADE_NODE, "Trade Access", traded) + [
-				{"text": "Press TRADE", "find": ["TRADE"], "how": "Click it  //  keys: T", "done": traded}]
-	return [{"text": TITLES[step], "find": [], "how": "", "done": false}]
+			return _research_subs(TRADE_NODE, traded) + [
+				{"text": Narrative.ui("guide.press_trade"), "find": ["TRADE"], "how": "guide.how.trade", "done": traded}]
+	return [{"text": _step_title(step), "find": [], "how": "", "done": false}]
 
 ## The guided run never stalls on a price (11.11: no credits left for the
 ## Science District after the City's level-up): what a step's district or
@@ -600,23 +556,24 @@ func _grant_missing(key: String, cost: Dictionary) -> void:
 			GameState.earn_credits(ceilf(float(short[id])))
 		else:
 			Economy.add(id, ceilf(float(short[id])))
-	NewsFeed.post("Your advisor finds what the next step needs.", NewsFeed.Kind.EVENT, "", "", {}, false)
+	NewsFeed.post_story("guide_supplies")
 	var adv_def := CompanionDef.find(_advisor())
 	Narrative.say(adv_def.display_name if adv_def != null else "Mother Superior",
-		"I found what the next step needs. Take it, and keep going.")
-	Narrative.log_event("Your advisor found what the next step needs: %s." % Narrative.amounts_text(short))
+		Narrative.csv_text(Narrative.SCENES_CSV, "legacy.guide.supplies"))
+	Narrative.log_event(Narrative.ui("log.guide_supplies", {"amounts": Narrative.amounts_text(short)}))
 
 ## Open the Upgrade Tree and research `node` (what it costs and the player
 ## lacks is granted: the guided run never stalls). `later`: a step after it is done.
-func _research_subs(node: String, nname: String, later := false) -> Array:
+func _research_subs(node: String, later := false) -> Array:
+	var nname := Narrative.csv_text(Narrative.RESEARCH_CSV, node + ".name")
 	var have := SkillTree.is_unlocked(node)
 	if not have:
 		_grant_missing("research:" + node, {Economy.SCIENCE: SkillTree.get_next_cost(node)})
 	return [
-		{"text": "Press UPGRADE TREE", "find": ["UPGRADE TREE"], "how": "Click it  //  keys: U",
+		{"text": Narrative.ui("guide.press_tree"), "find": ["UPGRADE TREE"], "how": "guide.how.tree",
 			"done": SkillTreeView.is_open or have or later},
-		{"text": "Research %s" % nname, "find": [],
-			"how": "Click the lit node  //  keys: arrows to it, Enter", "done": have or later}]
+		{"text": Narrative.ui("guide.research", {"name": nname}), "find": [],
+			"how": "guide.how.research", "done": have or later}]
 
 func _district_subs(pd: PlanetData, city_name: String, city_word: String, type: int, dname: String, placing: int) -> Array:
 	var have := _has_district(pd, type)
@@ -635,8 +592,8 @@ func _district_subs(pd: PlanetData, city_name: String, city_word: String, type: 
 			if not checklist_mode() and GameState.credits < price and not GameState.story_flags.has(flag):
 				GameState.story_flags[flag] = true
 				GameState.earn_credits(price - GameState.credits)
-				NewsFeed.post("Your advisor finds the funds for the City's level-up.", NewsFeed.Kind.EVENT, "", "", {}, false)
-			lead.append({"text": "%s is full: open it and press CITY LV" % city_word, "find": ["CITY LV", city_name],
+				NewsFeed.post_story("guide_upgrade_funds")
+			lead.append({"text": Narrative.ui("guide.city_full", {"city": city_word}), "find": ["CITY LV", city_name],
 				"how": HOW_PRESS, "done": false})
 	# the district's price only once there is room for it (the level-up comes first)
 	var ddef := DistrictDef.find(type as DistrictDef.Type)
@@ -644,23 +601,21 @@ func _district_subs(pd: PlanetData, city_name: String, city_word: String, type: 
 			and not pp.city_upgrading.has(city.label):
 		_grant_missing("district:%d" % type, DistrictDef.placement_full_cost(ddef, pd, city.label))
 	return lead + [
-		{"text": "Open %s" % city_word, "find": [city_name], "how": HOW_PRESS,
+		{"text": Narrative.ui("guide.open", {"name": city_word}), "find": [city_name], "how": HOW_PRESS,
 			"done": _visible("ADD DISTRICT") or picking or placing == type or have},
-		{"text": "Press ADD DISTRICT", "find": ["ADD DISTRICT"], "how": HOW_PRESS,
+		{"text": Narrative.ui("guide.add_district"), "find": ["ADD DISTRICT"], "how": HOW_PRESS,
 			"done": picking or placing == type or have},
-		{"text": "Choose %s" % dname, "find": [dname.to_upper()], "how": HOW_PRESS,
+		{"text": Narrative.ui("guide.choose", {"name": dname}), "find": [dname.to_upper()], "how": HOW_PRESS,
 			"done": placing == type or have},
-		{"text": "Place it within the City's reach", "find": [], "how": HOW_PLACE, "done": have},
+		{"text": Narrative.ui("guide.place_district"), "find": [], "how": HOW_PLACE, "done": have},
 		{"text": "", "find": [], "how": HOW_WAIT, "hidden": true, "done": _has_district(pd, type, true)}]
 
-const STEP_BUILDINGS := {"Low-rise Housing": "low_rise_housing", "Market": "commercial",
-	"Solar Array": "solar_panel", "Field Lab": "field_observatory", "Surface Quarry": "surface_quarry"}
-
-func _building_subs(pd: PlanetData, pp: PlanetProgress, type: int, bname: String) -> Array:
+func _building_subs(pd: PlanetData, pp: PlanetProgress, type: int, building_id: String) -> Array:
 	var host := _district_of(pd, type)
 	var host_name := host.shown_name().to_upper() if host != null else ""
 	var have := _has_building(pd, pp, type)
-	var bdef := BuildingDef.find(String(STEP_BUILDINGS.get(bname, "")))
+	var bdef := BuildingDef.find(building_id)
+	var bname := bdef.display_name if bdef != null else ""
 	if not have and host != null and not host.constructing and bdef != null:
 		_grant_missing("building:" + bdef.building_id, Economy.building_full_cost(pp, bdef, host.label))
 	# its own page, not any district's (an EMPTY SLOT shows on every one)
@@ -668,10 +623,10 @@ func _building_subs(pd: PlanetData, pp: PlanetProgress, type: int, bname: String
 	var on_page: bool = host != null and scene != null and scene.get("_active_district_poi") == host
 	var picking := on_page and _visible(bname.to_upper())
 	return [
-		{"text": "Open %s" % (host.shown_name() if host != null else "the district"), "find": [host_name],
+		{"text": Narrative.ui("guide.open", {"name": host.shown_name() if host != null else Narrative.ui("guide.district")}), "find": [host_name],
 			"how": HOW_PRESS, "done": on_page or have},
-		{"text": "Press an EMPTY SLOT", "find": ["EMPTY SLOT"] if on_page else [], "how": HOW_PRESS, "done": picking or have},
-		{"text": "Choose %s" % bname, "find": [bname.to_upper()], "how": HOW_PRESS, "done": have},
+		{"text": Narrative.ui("guide.empty_slot"), "find": ["EMPTY SLOT"] if on_page else [], "how": HOW_PRESS, "done": picking or have},
+		{"text": Narrative.ui("guide.choose", {"name": bname}), "find": [bname.to_upper()], "how": HOW_PRESS, "done": have},
 		{"text": "", "find": [], "how": HOW_WAIT, "hidden": true, "done": _has_building(pd, pp, type, true)}]
 
 ## The checklist on the card: done ones ticked, the current one bright with its "how".
@@ -688,7 +643,7 @@ func _refresh_checks(subs: Array) -> void:
 		elif i == _progress + 1:
 			lines.append("[color=#%s]›[/color] %s" % [good, s["text"]])
 			if String(s.get("how", "")) != "":
-				lines.append("   [color=#%s][font_size=9]%s[/font_size][/color]" % [dim, s["how"]])
+				lines.append("   [color=#%s][font_size=9]%s[/font_size][/color]" % [dim, Narrative.ui(String(s["how"]))])
 		else:
 			lines.append("[color=#%s]·  %s[/color]" % [dim, s["text"]])
 	var t := "\n".join(lines)
@@ -848,17 +803,12 @@ func _set_target(c: Control) -> void:
 
 ## The advisor's words for a step, as the card shows them.
 func _line_text(step: String) -> String:
-	if LINES.has(step):
-		var by: Dictionary = LINES[step]
-		return String(by.get(_advisor(), by["mother_superior"]))
-	var data := load(GRAPH) as VSMData
-	if data == null:
-		return ""
-	var entry := data.get_entry("%s_%s" % [step, _advisor()])
-	if entry == null or entry.exits.is_empty():
-		return ""
-	var n := data.get_node_by_id(entry.exits[0].target_id) as VSMDialogueNodeData
-	return n.text if n != null else ""
+	var key := step + "."
+	var fallback := Narrative.csv_text(Narrative.SCENES_CSV, key + "mother_superior")
+	return Narrative.csv_text(Narrative.SCENES_CSV, key + _advisor(), {}, fallback)
+
+func _step_title(step: String) -> String:
+	return Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.legacy." + step + ".title", {}, step)
 
 var _skip: IconButton = null
 
@@ -880,7 +830,7 @@ func _ensure_card() -> void:
 	_reward = _rich(12)
 	_card.content.add_child(_reward)
 	# the optional checklist can be skipped: every reward not paid yet comes at once (11.11)
-	_skip = IconButton.create("SKIP TUTORIAL", "flag", IconButton.Variant.DEFAULT)
+	_skip = IconButton.create(Narrative.ui("guide.skip"), "flag", IconButton.Variant.DEFAULT)
 	_skip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_skip.visible = false
 	_skip.pressed.connect(_ask_skip)
@@ -904,16 +854,16 @@ func _refresh_extras() -> void:
 	# 10.11: the side stories are notifications now (Inbox), not card buttons
 	if ColonyTutorial.active() or not side_open():
 		return   # after the tutorial (playtest 12.11)
+	if Excavations.is_done(FIRST_RUIN) and GameState.bolo_intro_route.is_empty():
+		Excavations.play_bolo_excavation()
 	if not Narrative.has_played("archive_lazarus") and not Inbox.has("story:record") \
 			and not GameState.story_flags.has("inbox_told:record"):
 		GameState.story_flags["inbox_told:record"] = true
-		Inbox.post("story:record", "story", "notes", "Read the ship record",
-			"A short read: the ship's log of how I-330 came to land here.", {"story": "record"})
+		Inbox.post_story("story:record", "ship_record", "notes", {"story": "record"})
 	if not Narrative.has_played("first_ruin_signal") and not Excavations.is_done(FIRST_RUIN) \
 			and not Inbox.has("story:ruin") and not GameState.story_flags.has("inbox_told:ruin"):
 		GameState.story_flags["inbox_told:ruin"] = true
-		Inbox.post("story:ruin", "story", "explore", "The Toppled Stones",
-			"Your surveyors found a ruin near the City. Open it to start an excavation.", {"story": "ruin"})
+		Inbox.post_story("story:ruin", "first_ruin", "explore", {"story": "ruin"})
 
 ## A side story from the notifications panel: the ship record, or the first
 ## ruin's signal and then its excavation card.
@@ -928,7 +878,7 @@ func play_side_story(which: String) -> void:
 		Excavations.read_briefing()
 		return
 	if which == "record":
-		Narrative.play(RECORDS, "archive_lazarus", {"id": "archive_lazarus", "now": true})
+		Narrative.play("archive_lazarus", {"now": true})
 		Inbox.remove("story:record")
 	elif which == "ruin":
 		Inbox.remove("story:ruin")
@@ -936,6 +886,6 @@ func play_side_story(which: String) -> void:
 			var host := get_tree().current_scene
 			if host != null:
 				StoryDialog.open(host, FIRST_RUIN)
-		if not Narrative.play(GRAPH, "first_ruin_signal_" + _advisor(), {"id": "first_ruin_signal", "now": true,
-				"on_done": site_open}):
+		if not Narrative.play("first_ruin_signal", {"now": true, "on_done": site_open,
+				"lines": [["", _line_text("first_ruin_signal")]]}):
 			site_open.call("")   # heard already: straight to the site

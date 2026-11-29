@@ -35,18 +35,18 @@ static func open(host: Node) -> void:
 	if not council and not GameState.legacy_government_available():
 		CompanionGallery.open(host)
 		return
-	var p := ModalPopup.open(host, "Government", "groups", "", LAYER)
+	var p := ModalPopup.open(host, Narrative.ui("government.title"), "groups", "", LAYER)
 	_popup = p
-	var caption := "Year %d" % GameState.calendar_year()
+	var caption := Narrative.ui("government.year", {"year": GameState.calendar_year()})
 	if not GameState.colony_name.is_empty():
 		caption = "%s  //  %s" % [GameState.colony_name, caption]
-	var hero := p.use_hero(caption, "GOVERNMENT")
+	var hero := p.use_hero(caption, Narrative.ui("government.title").to_upper())
 	p.card.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())   # the ministries have their own cards
 	(p.card.get_node("VBox/Buttons") as Control).visible = false   # the ✕ by the hero, Esc
 	p.closed.connect(func() -> void: _popup = null)
 	# AGENTS: every Agent met, at the hero's end by the ✕
-	var agents := IconButton.create("AGENTS", "population", IconButton.Variant.DEFAULT,
-		"%d met" % GameState.unlocked_advisors.size())
+	var agents := IconButton.create(Narrative.ui("agents.title"), "population", IconButton.Variant.DEFAULT,
+		Narrative.ui("agents.met", {"count": GameState.unlocked_advisors.size()}))
 	agents.size_flags_vertical = Control.SIZE_SHRINK_END   # level with the title
 	agents.pressed.connect(func() -> void:
 		AudioManager.play("click")
@@ -138,14 +138,14 @@ static func _slot(host: Node, p: ModalPopup, m: Dictionary, i: int, fronts: Arra
 	card.add_child(inner)
 	var dim := UIStyle.hex(&"text_subtle")
 	if leader:
-		inner.add_child(_text("You lead the colony."))
+		inner.add_child(_text(Narrative.ui("government.leader")))
 	elif not open_slot:
-		inner.add_child(_text("[color=#%s]Locked. Opens when the tutorial is over.[/color]" % dim))
+		inner.add_child(_text("[color=#%s]%s[/color]" % [dim, Narrative.ui("government.locked")]))
 		col.modulate = Color(0.6, 0.62, 0.7, 0.85)
 	elif def == null:
-		inner.add_child(_text("[color=#%s]Vacant: appoint one of your Agents.[/color]" % dim))
+		inner.add_child(_text("[color=#%s]%s[/color]" % [dim, Narrative.ui("government.vacant")]))
 	elif press:
-		inner.add_child(_text("[font_size=13]%s[/font_size]\nSpeaks to the press in the News feed." % def.display_name))
+		inner.add_child(_text("[font_size=13]%s[/font_size]\n%s" % [def.display_name, Narrative.tooltip("government.press")]))
 	else:
 		inner.add_child(_text("[font_size=13]%s[/font_size]\n[color=#%s]%s  //  Lv %d[/color]\n%s" % [
 			def.display_name, dim, def.role, GameState.agent_level(agent_id), def.bonus_bb(12)]))
@@ -154,7 +154,7 @@ static func _slot(host: Node, p: ModalPopup, m: Dictionary, i: int, fronts: Arra
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	front.add_child(buttons)
-	var btn := IconButton.create("REPLACE" if def != null else "APPOINT", "population", IconButton.Variant.DEFAULT)
+	var btn := IconButton.create(Narrative.ui("agents.replace" if def != null else "agents.appoint"), "population", IconButton.Variant.DEFAULT)
 	btn.pressed.connect(func() -> void:
 		AudioManager.play("click")
 		p.close()
@@ -163,7 +163,7 @@ static func _slot(host: Node, p: ModalPopup, m: Dictionary, i: int, fronts: Arra
 	if def != null:
 		btn.mouse_entered.connect(func() -> void:
 			TooltipManager.live(func() -> void:
-				TooltipManager.show_tip("Replace", _replace_tip(mid, def))))
+				TooltipManager.show_tip(Narrative.ui("agents.replace").capitalize(), _replace_tip(mid, def))))
 		btn.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	buttons.add_child(btn)
 	if leader or not open_slot:   # keep the cards aligned
@@ -182,16 +182,16 @@ static func _slot(host: Node, p: ModalPopup, m: Dictionary, i: int, fronts: Arra
 ## what replacing them now costs.
 static func _replace_tip(mid: String, def: CompanionDef) -> String:
 	var dim := UIStyle.hex(&"text_subtle")
-	var lines: Array[String] = ["[color=#%s]Ends:[/color]  %s" % [UIStyle.hex(&"bad"), def.bonus_bb(12)]]
+	var lines: Array[String] = ["[color=#%s]%s[/color]  %s" % [UIStyle.hex(&"bad"), Narrative.ui("agents.ends"), def.bonus_bb(12)]]
 	var left := GameState.ministry_ready_at(mid) - GameState.calendar_seconds
 	var cost := GameState.early_appoint_cost(mid)
 	if left > 0.0 and cost > 0.0:
-		lines.append("[color=#%s]Serves at least %s more: replacing them now costs[/color]  %s %s" % [dim,
-			GameState.calendar_span_text(left), UIIcons.bb(Economy.CREDITS, 12, Economy.color_of(Economy.CREDITS)),
-			HUDManager.fmt_credits(cost)])
+		lines.append("[color=#%s]%s[/color]  %s %s" % [dim, Narrative.tooltip("agents.replace_cost", {
+			"duration": GameState.calendar_span_text(left)}),
+			UIIcons.bb(Economy.CREDITS, 12, Economy.color_of(Economy.CREDITS)), HUDManager.fmt_credits(cost)])
 	else:
-		lines.append("[color=#%s]Their term is over: replacing them is free.[/color]" % dim)
-	lines.append("[color=#%s]Pick who takes their seat in AGENTS.[/color]" % dim)
+		lines.append("[color=#%s]%s[/color]" % [dim, Narrative.tooltip("agents.replace_free")])
+	lines.append("[color=#%s]%s[/color]" % [dim, Narrative.tooltip("agents.replace_pick")])
 	return "\n".join(lines)
 
 static func _text(bb: String) -> RichTextLabel:

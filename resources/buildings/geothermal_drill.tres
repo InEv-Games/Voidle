@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "geothermal_drill"
-display_name = "Plains Factory"
-description = "Processes Ferrite into Goods. Must stand on a Plain."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 200.0

@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "mountain_observatory"
-display_name = "Volcanic Observatory"
-description = "Monitors tremors and volcanic activity. Must stand on a Volcanic Field."
 allowed_poi_types = Array[int]([4])
 allowed_planet_types = Array[int]([])
 base_cost = 75.0

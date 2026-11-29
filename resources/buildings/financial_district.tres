@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "financial_district"
-display_name = "Financial Office"
-description = "Capital support: +10% Credits in this City (the Capital, its districts and every building). Stacks with more copies."
 allowed_poi_types = Array[int]([0])
 allowed_planet_types = Array[int]([])
 base_cost = 600.0

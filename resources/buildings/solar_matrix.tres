@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "solar_matrix"
-display_name = "Solar Matrix"
-description = "Tracking solar fields."
 allowed_poi_types = Array[int]([2])
 allowed_planet_types = Array[int]([])
 base_cost = 150.0

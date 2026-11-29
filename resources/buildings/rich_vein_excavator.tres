@@ -6,8 +6,6 @@
 script = ExtResource("1_def")
 pop_cost = 750
 building_id = "rich_vein_excavator"
-display_name = "Advanced Excavator"
-description = "Heavy surface excavation: more raw output per slot than a Mine."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 800.0

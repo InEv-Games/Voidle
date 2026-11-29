@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "plasma_smelter"
-display_name = "Fuel Refinery"
-description = "Fuel in bulk from Ferrite."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 1350.0

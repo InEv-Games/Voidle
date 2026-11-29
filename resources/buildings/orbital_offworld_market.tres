@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "orbital_offworld_market"
-display_name = "Offworld Market"
-description = "Orbital trade. Produces credits."
 allowed_poi_types = Array[int]([6])
 allowed_planet_types = Array[int]([])
 base_cost = 1500.0

@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "wind_turbine"
-display_name = "Wind Turbine"
-description = "Wind power. Must stand on a Mountain on a world with an atmosphere."
 allowed_poi_types = Array[int]([2])
 allowed_planet_types = Array[int]([])
 base_cost = 75.0

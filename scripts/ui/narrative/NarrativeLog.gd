@@ -35,6 +35,9 @@ static func show_log(host: Node) -> ModalPopup:
 	return p
 
 func _ready() -> void:
+	var hero := $Side/Col/Head/Hero as HeroHeader
+	hero.caption = Narrative.ui("log.caption")
+	hero.title = Narrative.ui("log.title").to_upper()
 	_hero_close = $Side/Col/Head/Close
 	_hero_close.pressed.connect(close)
 	(($Side/Col/Head/Hero as HeroHeader).get_node("Title") as Label).autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -61,7 +64,7 @@ func confirm_button() -> IconButton:
 func _add_new() -> void:
 	var all: Array = GameState.narrative_log
 	if all.is_empty() and _entries.get_child_count() == 0:
-		_entries.add_child(_text("[color=#%s]Nothing has been said yet.[/color]" % UIStyle.hex(&"text_subtle")))
+		_entries.add_child(_text("[color=#%s]%s[/color]" % [UIStyle.hex(&"text_subtle"), Narrative.ui("log.empty")]))
 		return
 	if _shown == 0 and _entries.get_child_count() > 0 and not all.is_empty():
 		for c in _entries.get_children():   # the "nothing yet" note
@@ -101,13 +104,13 @@ func _add_entry(e: Dictionary) -> void:
 	var name_l := Label.new()
 	name_l.theme_type_variation = &"HeaderLabel"
 	if kind == "choice":
-		name_l.text = "YOU"
+		name_l.text = Narrative.ui("log.you")
 		box.add_child(name_l)
 		box.add_child(_text("[color=#%s]>  %s[/color]" % [UIStyle.hex(&"accent"), line]))
 	else:
-		name_l.text = "NARRATOR" if who == "" or who == "Narrator" else who.to_upper()
+		name_l.text = Narrative.ui("dialogue.narrator") if who == "" or who == "Narrator" else who.to_upper()
 		box.add_child(name_l)
-		box.add_child(_text(("[i]%s[/i]" % line) if name_l.text == "NARRATOR" else line))
+		box.add_child(_text(("[i]%s[/i]" % line) if who in ["", "Narrator"] else line))
 	_entries.add_child(box)
 
 func _text(bb: String) -> RichTextLabel:
@@ -127,7 +130,11 @@ func _text(bb: String) -> RichTextLabel:
 ## "Opening Intro".
 static func _scene_title(id: String) -> String:
 	if id == "":
-		return "Remarks"
+		return Narrative.ui("log.remarks")
+	if id.begins_with("personal."):
+		return Narrative.ui("log.personal")
+	if id.begins_with("colony_event:"):
+		return Narrative.ui("log.colony_event")
 	var site := Excavations.find_site(id)
 	if site != null:
 		return site.display_name

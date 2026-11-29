@@ -13,8 +13,10 @@ enum Type { CITY, GENERATOR, MINING, SPACE_STATION, RESIDENTIAL, COMMERCIAL, SCI
 	INTERSTELLAR_PORT }
 
 @export var id:           Type
-@export var display_name: String
-@export var description:  String
+var display_name: String:
+	get: return Narrative.csv_text(Narrative.DISTRICTS_CSV, type_key() + ".name", {}, type_key())
+var description: String:
+	get: return Narrative.csv_text(Narrative.DISTRICTS_CSV, type_key() + ".description")
 @export var icon:         String
 @export var placement:    LocationFinder.Placement
 @export var base_cost:    float

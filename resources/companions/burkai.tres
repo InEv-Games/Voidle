@@ -7,10 +7,6 @@
 script = ExtResource("1_cdef")
 companion_id = "burkai"
 display_name = "Burkai"
-role = "Lunar contact"
-bio = "Waiting at the far end of Bolo's signal."
-hint = "Follow Bolo's signal to the Moon."
-pitch = ""
 order = 3
 portrait = ExtResource("2_port")
 bonus_resource = "raw"

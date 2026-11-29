@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1")
 building_id = "survey_office"
-display_name = "Survey Office"
-description = "Unlocks the surface survey and the colony's first lens."
 allowed_poi_types = Array[int]([0])
 base_cost = 180.0
 max_per_planet = 1

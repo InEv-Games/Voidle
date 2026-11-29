@@ -94,7 +94,7 @@ theme_override_constants/separation = 6
 [node name="CivHead" type="Label" parent="Center/Box/Pages/Steps/Civ"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-text = "CIVILIZATION"
+text = ""
 
 [node name="CivSlider" type="HSlider" parent="Center/Box/Pages/Steps/Civ"]
 layout_mode = 2
@@ -112,7 +112,7 @@ mouse_filter = 2
 [node name="CivName" type="Label" parent="Center/Box/Pages/Steps/Civ"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-text = "TYPE 0"
+text = ""
 
 [node name="CivInfo" type="RichTextLabel" parent="Center/Box/Pages/Steps/Civ"]
 custom_minimum_size = Vector2(420, 72)
@@ -131,7 +131,7 @@ theme_override_constants/separation = 6
 [node name="WorldHead" type="Label" parent="Center/Box/Pages/Steps/Start"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-text = "START WORLD"
+text = ""
 
 [node name="WorldRow" type="HBoxContainer" parent="Center/Box/Pages/Steps/Start"]
 layout_mode = 2
@@ -140,7 +140,7 @@ theme_override_constants/separation = 6
 [node name="MoonHead" type="Label" parent="Center/Box/Pages/Steps/Start"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-text = "MOON"
+text = ""
 
 [node name="MoonRow" type="HBoxContainer" parent="Center/Box/Pages/Steps/Start"]
 layout_mode = 2
@@ -167,13 +167,13 @@ theme_override_constants/separation = 6
 [node name="LeaderName" type="LineEdit" parent="Center/Box/Pages/Steps/Rest/IdentityRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Leader name"
+placeholder_text = ""
 max_length = 20
 
 [node name="ColonyName" type="LineEdit" parent="Center/Box/Pages/Steps/Rest/IdentityRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Colony name"
+placeholder_text = ""
 max_length = 20
 
 [node name="Logo" type="OptionButton" parent="Center/Box/Pages/Steps/Rest/IdentityRow"]
@@ -182,11 +182,11 @@ layout_mode = 2
 [node name="PlanetHead" type="Label" parent="Center/Box/Pages/Steps/Rest"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-text = "PLANET"
+text = ""
 
 [node name="NameEdit" type="LineEdit" parent="Center/Box/Pages/Steps/Rest"]
 layout_mode = 2
-placeholder_text = "World name"
+placeholder_text = ""
 alignment = 1
 max_length = 20
 
@@ -198,25 +198,25 @@ alignment = 1
 [node name="Back" parent="Center/Box/Buttons" instance=ExtResource("4_button")]
 layout_mode = 2
 size_flags_horizontal = 4
-label_text = "BACK"
+label_text = ""
 icon_name = "cancel"
 
 [node name="PlacementAssist" parent="Center/Box/Buttons" instance=ExtResource("4_button")]
 layout_mode = 2
 size_flags_horizontal = 4
-label_text = "PLACEMENT ASSIST"
+label_text = ""
 icon_name = "confirm"
 
 [node name="Begin" parent="Center/Box/Buttons" instance=ExtResource("4_button")]
 layout_mode = 2
 size_flags_horizontal = 4
-label_text = "BEGIN"
+label_text = ""
 icon_name = "rocket"
 variant = 1
 
 [node name="Next" parent="Center/Box/Buttons" instance=ExtResource("4_button")]
 layout_mode = 2
 size_flags_horizontal = 4
-label_text = "NEXT"
+label_text = ""
 icon_name = "confirm"
 variant = 1

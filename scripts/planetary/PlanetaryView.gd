@@ -642,7 +642,7 @@ func _cancel_district(poi: POIData) -> void:
 		AudioManager.play("error")
 		return
 	AudioManager.play("click")
-	_notify("%s called off. %s refunded." % [poi.shown_name(), Economy.cost_text(back)], poi)
+	_notify("site_cancelled", {"site": poi.shown_name(), "refund": Economy.cost_text(back)}, poi)
 	if _panel_open and (_active_district_poi == poi or _city_panel_poi == poi):
 		_set_panel_open(false)
 	load_planet(current_data)
@@ -659,7 +659,7 @@ func _ask_cancel_upgrade(what: String, cancel: Callable) -> void:
 		"CANCEL IT", func() -> void:
 			var got: String = cancel.call()
 			AudioManager.play("click")
-			_notify("The %s was called off. %s refunded." % [what, got])
+			_notify("upgrade_cancelled", {"upgrade": what, "refund": got})
 			_refresh_active_panel())
 
 func _cancel_level(poi: POIData, city_lv: bool) -> void:
@@ -670,7 +670,7 @@ func _cancel_level(poi: POIData, city_lv: bool) -> void:
 		AudioManager.play("error")
 		return
 	AudioManager.play("click")
-	_notify("Level-up of %s called off. %s credits refunded." % [poi.shown_name(), Economy.fmt(back)], poi)
+	_notify("site_level_cancelled", {"site": poi.shown_name(), "refund": Economy.fmt(back)}, poi)
 	_refresh_active_panel()
 
 func _cancel_building(entry: Dictionary) -> void:
@@ -681,7 +681,7 @@ func _cancel_building(entry: Dictionary) -> void:
 		AudioManager.play("error")
 		return
 	AudioManager.play("click")
-	_notify("Building called off. %s refunded." % Economy.cost_text(back))
+	_notify("building_cancelled", {"refund": Economy.cost_text(back)})
 	_refresh_active_panel()
 
 ## What removing one building of a stack gives back: { credits, material: amount }.
@@ -698,7 +698,7 @@ func _remove_one_building(entry: Dictionary) -> void:
 	Settlement.remove_buildings(GameState.get_planet(current_data.seed), entry, 1)
 	ColonyTutorial.note("remove_house")
 	AudioManager.play("click")
-	_notify("Building removed. %s refunded." % Economy.cost_text(back))
+	_notify("building_removed", {"refund": Economy.cost_text(back)})
 	_refresh_active_panel()
 
 func _confirm_settlement(kind: String, poi: POIData) -> void:
@@ -720,7 +720,7 @@ func _confirm_settlement(kind: String, poi: POIData) -> void:
 			AudioManager.play("click")
 			var back := {Economy.CREDITS: refund}
 			back.merge(pv.get("materials", {}))   # materials go back with the credits
-			_notify("%s done on %s. %s refunded." % [verb, poi.shown_name(), Economy.cost_text(back)])
+			_notify("site_work_finished", {"action": verb, "site": poi.shown_name(), "refund": Economy.cost_text(back)})
 			if kind == "demolish" and _panel_open:
 				_set_panel_open(false)
 			load_planet(data))
@@ -742,7 +742,7 @@ func _try_move_here(site: Vector2) -> void:
 		return
 	AudioManager.play("construct")
 	_end_district_placement()
-	_notify("%s moved. Fee %s credits." % [poi.shown_name(), Economy.fmt(fee)], poi)
+	_notify("site_move_finished", {"site": poi.shown_name(), "cost": Economy.fmt(fee)}, poi)
 	load_planet(current_data)
 
 ## Starts placement mode for moving a settlement (its whole subtree follows).
@@ -2273,11 +2273,7 @@ func _setup_moon_colonize_button(btn: IconButton, data: PlanetData) -> void:
 		if GameState.bolo_intro_route == "" and GameState.moon_colonize_block(data.seed) == "":
 			AudioManager.play("click")
 			_go_to_spaceport()
-			Narrative.play(Excavations.BOLO_GRAPH, "bolo_before_moon", {"id": "bolo_before_moon", "now": true,
-				"outcomes": Excavations.bolo_joins_outcomes(),
-				"on_done": func(_exit: String) -> void:
-					Excavations.met_bolo("spaceport")
-					start_lander.call()})
+			Excavations.play_bolo_spaceport(start_lander)
 			return
 		start_lander.call())
 
@@ -3160,7 +3156,6 @@ func _play_capital_lead_in() -> void:
 ## the choice between the two caretakers, the chosen one's handover; then the
 ## first City may be placed. Each step is saved (GameState.onboarding_stage), so
 ## a game closed half-way picks up at the step it was on.
-const OPENING_GRAPH := "res://resources/narrative/opening.tres"
 var _onboarding_busy := false
 ## Before the narrator's first line: the camera moves in on the world, slightly
 ## (OPENING_ZOOM times closer) and slowly (OPENING_ZOOM_SEC, eased in and out).
@@ -3190,7 +3185,9 @@ func _run_onboarding() -> void:
 			# first a slow, slight move in on the world; then the narrator speaks
 			# while it keeps turning behind ("look at it for a moment")
 			_opening_zoom_in(OPENING_ZOOM_SEC, OPENING_ZOOM).finished.connect(func() -> void:
-				var queued := Narrative.play(OPENING_GRAPH, "intro", {"id": "opening_intro", "pause": false,
+				var lines := Narrative.scene_lines("opening_arrival")
+				lines.append_array(Narrative.scene_lines("legacy_opening_choice"))
+				var queued := Narrative.play("opening_arrival", {"id": "opening_intro", "lines": lines, "pause": false,
 					"skippable": SettingsManager.tutorial_ever_done,   # seen before: SKIP (10.11)
 					"on_done": func(_exit: String) -> void: _onboarding_next("choose")})
 				if not queued:
@@ -3203,12 +3200,13 @@ func _run_onboarding() -> void:
 						GameState.unlocked_advisors.append(a)
 				GameState.appoint_advisor(id)   # bonus on; serves five years from the handover
 				var adv_def := CompanionDef.find(id)
-				Narrative.log_event("%s is appointed as your advisor." % (adv_def.display_name if adv_def != null else id))
+				Narrative.log_event(Narrative.ui("log.actor_appointed", {"agent": adv_def.display_name if adv_def != null else id}))
 				_onboarding_next("handover"))
 		"handover":
 			_onboarding_busy = true
 			var adv := GameState.active_advisor if GameState.active_advisor != "" else "mother_superior"
-			var queued := Narrative.play(OPENING_GRAPH, "handover_" + adv, {"id": "opening_handover", "pause": false,
+			var lines := Narrative.scene_lines("opening_handover", [adv])
+			var queued := Narrative.play("opening_handover", {"lines": lines, "pause": false,
 				"skippable": SettingsManager.tutorial_ever_done,
 				"on_done": func(_exit: String) -> void: _onboarding_next("done")})
 			if not queued:
@@ -9328,7 +9326,7 @@ func _supports_tip(sup: Dictionary) -> String:
 		var s: Dictionary = sup[id]
 		var parts: Array[String] = []
 		for k: Array in [["city", "Capital"], ["planet", "Planet"], ["companions", _agents_name()],
-			["trait", String(Economy.colony_trait_for(id).get("title", "Colony Trait"))]]:
+			["trait", Narrative.ui("colony_trait.%s.title" % GameState.colony_trait)]]:
 			if float(s[k[0]]) > 0.0005:
 				parts.append("%s +%s%%" % [k[1], _pct(snappedf(float(s[k[0]]), 0.01))])
 		lines.append("%s  %s   %s" % [UIIcons.bb(id, 11, Economy.color_of(id)),
@@ -9418,7 +9416,7 @@ func _on_building_constructed(planet_seed: int, key: String, _building_id: Strin
 			"survey_office", "archaeology_bureau":
 				_refresh_colony_course.call_deferred()
 			"communications_station":
-				NewsFeed.post("Surface station online. The first transmission has been received.", NewsFeed.Kind.EVENT)
+				NewsFeed.post_story("first_surface_transmission")
 			"government_building":
 				_choose_tutorial_advisor.call_deferred()
 
@@ -10188,7 +10186,7 @@ const WONDER_CARD_HEIGHT_MULT := 1.5
 ## poi/planet/pp needed for "+" stacking button
 func _build_construction_bar(def: BuildingDef, pm_key: String, entry: Dictionary = {}) -> Control:
 	# ListItem look (scenes/ui/components/ListItem.tscn); its background fill is the build progress
-	var card := ListItem.create(def.display_name.to_upper(), _building_icon(def), "", [], "Constructing...  0%")
+	var card := ListItem.create(def.localized_name().to_upper(), _building_icon(def), "", [], "Constructing...  0%")
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if def.is_wonder:
 		card.custom_minimum_size.y *= WONDER_CARD_HEIGHT_MULT
@@ -10447,7 +10445,7 @@ func _show_build_row_tip() -> void:
 		return
 	_build_tip_key = key
 	var sk := get_node("/root/SkillTree")
-	var body: Array[String] = [def.description]
+	var body: Array[String] = [def.localized_description()]
 	var bonus := _building_bonus_lines(def, n)
 	for sid: String in def.storage:
 		var scol: Color = Economy.color_of(sid) if sid != Economy.RAW else Color(0.85, 0.78, 0.70)
@@ -10930,7 +10928,7 @@ func _build_production_bar(def: BuildingDef, pm_key: String, _planet_seed: int,
 	if def.is_wonder: badges.append("WONDER")   # takes BuildingDef.WONDER_SLOTS slots
 	var b_lv: int = entry.get("level", 1)
 	if b_lv > 1: badges.append("Lv%d" % b_lv)
-	var card := ListItem.create(def.display_name.to_upper(), _building_icon(def), "  ".join(badges))
+	var card := ListItem.create(def.localized_name().to_upper(), _building_icon(def), "  ".join(badges))
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if def.is_wonder:
 		card.custom_minimum_size.y *= WONDER_CARD_HEIGHT_MULT
@@ -10943,7 +10941,7 @@ func _build_production_bar(def: BuildingDef, pm_key: String, _planet_seed: int,
 
 	# the standard tip (playtest 31.10): description and bonuses above; what it
 	# makes and uses with its cycle bottom-left; its workers bottom-right
-	var tip_str := def.description
+	var tip_str := def.localized_description()
 	var bonus := _building_bonus_lines(def, count)
 	if not bonus.is_empty():
 		tip_str += "\n\n" + "\n".join(bonus)
@@ -10962,7 +10960,7 @@ func _build_production_bar(def: BuildingDef, pm_key: String, _planet_seed: int,
 
 	card.mouse_entered.connect(func() -> void:
 		AudioManager.play("hover")
-		TooltipManager.show_tip(def.display_name, tip_str)
+		TooltipManager.show_tip(def.localized_name(), tip_str)
 		if foot_l != "" or foot_r != "":
 			TooltipManager.set_footer(foot_l, foot_r))
 	card.mouse_exited.connect(func() -> void:
@@ -10970,7 +10968,7 @@ func _build_production_bar(def: BuildingDef, pm_key: String, _planet_seed: int,
 	# switching it off / on lives in its right-click menu (playtest 31.10: a
 	# plain click paused buildings by accident)
 	var cap_toggle_key := pm_key
-	var cap_name := def.display_name
+	var cap_name := def.localized_name()
 	card.clickable = false
 	card.gui_input.connect(func(e: InputEvent) -> void:
 		var mb := e as InputEventMouseButton
@@ -11035,7 +11033,7 @@ func _build_production_bar(def: BuildingDef, pm_key: String, _planet_seed: int,
 
 	if single or def.is_wonder:
 		add_btn.visible = false
-	var tip_rem_title := "Remove one %s" % def.display_name if count > 1 else "Demolish %s" % def.display_name
+	var tip_rem_title := "Remove one %s" % def.localized_name() if count > 1 else "Demolish %s" % def.localized_name()
 	var _cap_pp := pp
 	var _cap_planet2 := planet
 	rem_btn.mouse_entered.connect(func() -> void:
@@ -11091,7 +11089,7 @@ func _build_production_bar(def: BuildingDef, pm_key: String, _planet_seed: int,
 ## it; at the home world the Moon lander's build fills it, striped.
 func _build_spaceport_card(def: BuildingDef, pm_key: String,
 		pp: PlanetProgress, _poi: POIData, _entry: Dictionary = {}) -> PanelContainer:
-	var card := ListItem.create(def.display_name.to_upper(), "rocket", "", PackedStringArray(), "Operational")
+	var card := ListItem.create(def.localized_name().to_upper(), "rocket", "", PackedStringArray(), "Operational")
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.icon_color = UIStyle.color(&"accent")
 	card.progress_color = UIStyle.color(&"neutral_stroke")
@@ -11099,7 +11097,7 @@ func _build_spaceport_card(def: BuildingDef, pm_key: String,
 	card.clickable = false
 	card.mouse_entered.connect(func() -> void:
 		AudioManager.play("hover")
-		TooltipManager.show_tip(def.display_name, def.description))
+		TooltipManager.show_tip(def.localized_name(), def.localized_description()))
 	card.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	# the Moon lander is built here: show its construction (GDD §20.4)
 	if pp.planet_seed == GameState.home_planet_seed:
@@ -13097,7 +13095,7 @@ func _on_city_leveled(planet_seed: int, _city_label: String, _level: int, unlock
 		return
 	# its sound: _on_upgrade_finished_sfx
 	if unlocked_planet_view:
-		_notify("Planet view unlocked on %s: found more Cities and level up the planet." % current_data.planet_name)
+		_notify("planet_view_unlocked", {"world": current_data.planet_name})
 	_refresh_active_panel()
 
 func _notify_tutorial_city_level_btn(btn: Button) -> void:
@@ -13115,13 +13113,13 @@ func _on_minerals_discovered(body_seed: int, _ids: Array) -> void:
 
 ## A notification for the news bar: refunds, moves, milestones. Clicking it
 ## brings the camera back to `poi` (or this world).
-func _notify(text: String, poi: POIData = null) -> void:
+func _notify(event_id: String, tokens: Dictionary, poi: POIData = null) -> void:
 	var loc := {}
 	if current_data != null:
 		loc = {"seed": current_data.seed}
 		if poi != null:
 			loc["label"] = poi.label
-	NewsFeed.post(text, NewsFeed.Kind.EVENT, "", "", loc)
+	NewsFeed.post_story(event_id, tokens, "", "", false, loc)
 
 ## A hint in the objectives card (what to do now, why something can't be
 ## done); the same title replaces its earlier one.

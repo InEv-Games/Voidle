@@ -21,9 +21,10 @@ static func open(host: Node, on_pick: Callable) -> ModalPopup:
 			"portrait": def.portrait_texture(),
 			"caption": def.role,
 			"name": def.display_name,
-			"body": "[i]%s[/i]\n\n%s\n[color=#%s]Serves at least five years once appointed.[/color]" % [
-				def.pitch, def.bonus_bb(13), UIStyle.hex(&"text_subtle")],
-			"button": "APPOINT",
+			"body": "[i]%s[/i]\n\n%s\n[color=#%s]%s[/color]" % [
+				def.pitch, def.bonus_bb(13), UIStyle.hex(&"text_subtle"), Narrative.ui("agents.minimum_term")],
+			"button": Narrative.ui("agents.appoint"),
 			"icon": "confirm",
 		})
-	return ChoiceScreen.open(host, "Facilitator  //  Year 2465", "YOUR ADVISOR", options, on_pick, LAYER, false)
+	return ChoiceScreen.open(host, Narrative.ui("agents.choice.caption", {"year": GameState.calendar_year()}),
+		Narrative.ui("agents.choice.title"), options, on_pick, LAYER, false)

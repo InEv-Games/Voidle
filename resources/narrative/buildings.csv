@@ -1,0 +1,197 @@
+text_id,text_en,text_tr
+advanced_lab.name,Research Institute,Araştırma Enstitüsü
+advanced_lab.description,A dedicated research institute.,Yalnızca araştırmaya ayrılmış bir enstitü.
+antimatter_chamber.name,Antimatter Plant,Antimadde Santrali
+antimatter_chamber.description,"Annihilation power, the top of the energy line.","Enerji dalının en güçlü santrali, antimadde yok oluşundan enerji üretir."
+apartments.name,Apartment Towers,Apartman Kuleleri
+apartments.description,Dense apartment towers.,Yoğun yerleşime uygun apartman kuleleri.
+archaeology_bureau.name,Archaeology Bureau,Arkeoloji Bürosu
+archaeology_bureau.description,Coordinates and opens access to excavation sites.,Kazı çalışmasını koordine eder ve kazı alanlarına erişim açar.
+arcology.name,Arcology,Arkoloji
+arcology.description,A self-contained city in a single structure. Consumes Consumer Goods.,Tek yapı içinde kendi kendine yeten şehir. Consumer Goods tüketir.
+bazaar.name,Bazaar,Çarşı
+bazaar.description,"Sells Consumer Goods to the people, far more credits than a plain Market.",Halka Consumer Goods satar ve Market’ten daha fazla Credits getirir.
+cavern_refinery.name,Cavern Refinery,Mağara Rafinerisi
+cavern_refinery.description,"Refines Moonstone into Goods, Fuel and Rare Elements in a lunar Production District.","Ay’daki Production District’te Moonstone’u Goods, Fuel ve Rare Elements’e dönüştürür."
+central_bank.name,Interstellar Bank,Yıldızlararası Banka
+central_bank.description,Finance on a planetary scale. Consumes Consumer Goods.,Gezegen ölçeğinde finans. Consumer Goods tüketir.
+civic_office.name,Civic Office,Sivil Ofis
+civic_office.description,"The Capital's first office: permits, taxes and a few clerks doing research on the side.","Capital’ın ilk ofisi. İzinleri, vergileri ve küçük araştırmaları yürütür."
+civil_administration.name,Civil Administration,Sivil İdare
+civil_administration.description,Opens Government and allows a press assistant to be appointed.,Government panelini açar ve basın yardımcısı atamana izin verir.
+coastal_apartments.name,Coastal Apartments,Kıyı Apartmanları
+coastal_apartments.description,Apartments along the shore. Must stand on a Sea Coast.,Sahil boyunca apartmanlar. Sea Coast üzerinde kurulur.
+command_center.name,Energy Directorate,Enerji Müdürlüğü
+command_center.description,"Capital support: +10% energy output in this City (the Capital, its districts and every building). Stacks with more copies.",Capital ve diğer district’ler dahil bu şehirde enerji üretimi %10 artar. Her ek bina bonusu artırır.
+commercial.name,Market,Market
+commercial.description,A local market.,Mahalle pazarı.
+commodities_exchange.name,Commodity Exchange,Emtia Borsası
+commodities_exchange.description,Trades Goods in bulk.,Goods’u büyük partilerde alıp satar.
+communications_station.name,Communications Station,İletişim İstasyonu
+communications_station.description,Receives news and transmissions for the colony.,Koloninin haber ve yayın almasını sağlar.
+compact_fuel_workshop.name,Compact Fuel Workshop,Küçük Yakıt Atölyesi
+compact_fuel_workshop.description,Small-scale Fuel from Ferrite.,Ferrite’tan küçük ölçekte Fuel üretir.
+crater_habitat.name,Lunar Habitat Complex,Ay Yerleşim Kompleksi
+crater_habitat.description,A pressurized habitat for workers in a lunar Residential District.,Ay’daki Residential District işçileri için basınçlı konutlar.
+cryo_vault.name,Housing Authority,Konut İdaresi
+cryo_vault.description,"Capital support: +10% housing in this City (the Capital, its districts and every building). Stacks with more copies.",Capital ve diğer district’ler dahil bu şehirde konut kapasitesi %10 artar. Her ek bina bonusu artırır.
+deep_drill.name,Deep Drill,Derin Sondaj
+deep_drill.description,Drills through bedrock for the world's mineral.,Gezegenin madenine ulaşmak için kaya tabakasını deler.
+desert_habitat.name,Desert Habitat,Çöl Yerleşkesi
+desert_habitat.description,Shaded desert housing. Must stand on a Desert.,Gölgelikli çöl konutları. Desert üzerinde kurulur.
+desert_research_station.name,Desert Research Station,Çöl Araştırma İstasyonu
+desert_research_station.description,Research in the open desert. Must stand on a Desert.,Açık çölde araştırma yapar. Desert üzerinde kurulur.
+emergency_response_center.name,Emergency Response Center,Acil Müdahale Merkezi
+emergency_response_center.description,Unlocks emergency power response during a major incident.,Majör olaylarda acil enerjiyle müdahale etmeyi açar.
+field_observatory.name,Field Lab,Saha Laboratuvarı
+field_observatory.description,A small starter lab.,Başlangıç için küçük bir laboratuvar.
+financial_district.name,Financial Office,Finans Ofisi
+financial_district.description,"Capital support: +10% Credits in this City (the Capital, its districts and every building). Stacks with more copies.",Capital ve diğer district’ler dahil bu şehirde Credits üretimi %10 artar. Her ek bina bonusu artırır.
+fission_reactor.name,Fission Reactor,Fisyon Reaktörü
+fission_reactor.description,Fuel-fired reactor.,Yakıtla çalışan fisyon reaktörü.
+forest_homes.name,Forest Homes,Orman Evleri
+forest_homes.description,Homes among the trees. Must stand on a Forest.,Ağaçların arasında konut. Forest üzerinde kurulur.
+forest_research_station.name,Rift Research Station,Yarık Araştırma İstasyonu
+forest_research_station.description,Studies heat and gases rising through the crust. Must stand on a Geothermal Rift.,Kabuktan çıkan ısıyı ve gazları inceler. Geothermal Rift üzerinde kurulur.
+fuel_depot.name,Fuel Depot,Yakıt Deposu
+fuel_depot.description,+300 Fuel storage.,Fuel depolama kapasitesine 300 ekler.
+fusion_reactor.name,Fusion Reactor,Füzyon Reaktörü
+fusion_reactor.description,"Large, steady power. Burns Fuel Rods.",Yüksek ve düzenli enerji üretimi. Fuel Rods tüketir.
+geothermal_drill.name,Plains Factory,Ova Fabrikası
+geothermal_drill.description,Processes Ferrite into Goods. Must stand on a Plain.,Ferrite’ı Goods’a dönüştürür. Plain üzerinde kurulur.
+geothermal_plant.name,River Hydro Plant,Nehir Hidroelektrik Santrali
+geothermal_plant.description,Generates Energy from flowing water. Must stand on a River.,Akarsudan Energy üretir. River üzerinde kurulur.
+glacier_exchange.name,Tundra Exchange,Tundra Borsası
+glacier_exchange.description,A trading post for cold settlements. Must stand on Tundra.,Soğuk yerleşimlerin ticaret noktası. Tundra üzerinde kurulur.
+government_building.name,Government Building,Hükûmet Binası
+government_building.description,Opens the Agents roster and lets you appoint an advisor.,Agents kadrosunu açar ve danışman atamana izin verir.
+harbor_market.name,Harbor Market,Liman Pazarı
+harbor_market.description,Sea trade on the waterfront. Must stand on a sea coast.,Sahilde deniz ticareti. Sea Coast üzerinde kurulur.
+helium3_reactor.name,Helium-3 Reactor,Helyum-3 Reaktörü
+helium3_reactor.description,A lunar reactor that uses Moonstone to generate power.,Moonstone kullanarak enerji üreten Ay reaktörü.
+ion_research_lab.name,Lunar Sample Institute,Ay Numuneleri Enstitüsü
+ion_research_lab.description,A laboratory for the study of lunar minerals and the Moon's history.,Ay’ın minerallerini ve tarihini inceleyen laboratuvar.
+lab.name,Research Lab,Araştırma Laboratuvarı
+lab.description,Research and development.,Araştırma ve geliştirme.
+lakeside_market.name,Lakeside Market,Göl Pazarı
+lakeside_market.description,Trade by the lake. Must stand on a Lakeside.,Göl kenarında ticaret. Lakeside üzerinde kurulur.
+local_trade_center.name,Local Trade Center,Yerel Ticaret Merkezi
+local_trade_center.description,Neighbourhood trade.,Mahalle ticareti.
+logistics_center.name,Logistics Center,Lojistik Merkezi
+logistics_center.description,Capital support: +10% raw and processed output in this City. Stacks with more copies.,Bu şehirde ham madde ve işlenmiş ürün çıktısı %10 artar. Her ek bina bonusu artırır.
+low_gravity_exchange.name,Low-Gravity Exchange,Düşük Yerçekimi Borsası
+low_gravity_exchange.description,"Moon-only. Cargo leaves the Moon cheaply, so its market pays more than any on your home world.","Yalnızca Ay’da kurulur. Ucuz kargo fırlatma, pazarın gelirini artırır."
+low_rise_housing.name,Low-rise Housing,Alçak Katlı Konut
+low_rise_housing.description,Cheap low-rise homes.,Düşük maliyetli alçak katlı konutlar.
+lunar_deep_bore.name,Deep-Core Refinery,Derin Çekirdek Rafinerisi
+lunar_deep_bore.description,Refines Ferrite into Rare Elements. Must stand on a Mountain.,Ferrite’ı Rare Elements’e dönüştürür. Mountain üzerinde kurulur.
+lunar_research_outpost.name,Lunar Research Outpost,Ay Araştırma Karakolu
+lunar_research_outpost.description,A small lab that studies the Moon on the spot.,Ay’ı yerinde inceleyen küçük laboratuvar.
+lunar_sample_lab.name,Lunar Sample Lab,Ay Numuneleri Laboratuvarı
+lunar_sample_lab.description,Studies lunar samples on site. Moon only.,Ay numunelerini yerinde inceler. Yalnızca Ay’da kurulur.
+lunar_solar_array.name,Lunar Solar Array,Ay Güneş Paneli Dizisi
+lunar_solar_array.description,"No air, no clouds: panels on the Moon catch the full sun.",Ay panelleri güneş ışığını doğrudan alır.
+lunar_spaceport.name,Lunar Spaceport,Ay Uzay Limanı
+lunar_spaceport.description,Launch complex in low lunar gravity. The final rocket is prepared here. Moon Capital only.,Ay’ın düşük yerçekimindeki fırlatma tesisi. Son roket burada hazırlanır. Yalnızca Ay’ın Capital District’inde kurulur.
+lunar_supply_market.name,Lunar Supply Market,Ay İkmal Pazarı
+lunar_supply_market.description,Supplies the lunar settlements. Moon only.,Ay yerleşimlerine ikmal yapar. Yalnızca Ay’da kurulur.
+lunar_trade_post.name,Lunar Trade Post,Ay Ticaret Noktası
+lunar_trade_post.description,Swaps supplies between settlers and incoming freighters.,Yerleşimcilerle gelen yük gemileri arasında malzeme takası yapar.
+luxury_complex.name,Luxury Spires,Lüks Kuleler
+luxury_complex.description,Premium spires.,Üst düzey konut kuleleri.
+mantle_cracker.name,Mantle Cracker,Manto Kırıcı
+mantle_cracker.description,Cracks the mantle for huge mineral yields. Burns Fuel.,Yüksek miktarda maden için mantoyu parçalar. Fuel tüketir.
+mine.name,Mine,Maden Ocağı
+mine.description,Extracts the world's mineral.,Gezegenin madenini çıkarır.
+modular_moon_habitat.name,Modular Moon Habitat,Modüler Ay Yerleşkesi
+modular_moon_habitat.description,Pressurised modules built from regolith. Moon only.,Regolitten yapılmış basınçlı modüller. Yalnızca Ay’da kurulur.
+molecular_forge.name,Rare Metal Forge,Nadir Metal Ocağı
+molecular_forge.description,Extracts Rare Metals from Ferrite.,Ferrite’tan Rare Metals çıkarır.
+mountain_observatory.name,Volcanic Observatory,Volkanik Gözlemevi
+mountain_observatory.description,Monitors tremors and volcanic activity. Must stand on a Volcanic Field.,Sarsıntıları ve volkanik etkinliği izler. Volcanic Field üzerinde kurulur.
+mountain_terraces.name,Mountain Terraces,Dağ Terasları
+mountain_terraces.description,Homes cut into the slopes. Must stand on a Mountain.,Yamaçlara oyulmuş konutlar. Mountain üzerinde kurulur.
+orbital_cargo_bay.name,Orbital Cargo Bay,Yörünge Kargo Ambarı
+orbital_cargo_bay.description,The first module of a new station: sealed holds for Goods and Fuel waiting for launch.,Yeni istasyonun ilk modülü. Fırlatılmayı bekleyen Goods ve Fuel için kapalı ambarlar.
+orbital_logistics.name,Orbital Logistics,Yörünge Lojistiği
+orbital_logistics.description,+20% raw extraction and processed output on the planet below. Adds orbital warehouses.,Gezegende ham ve işlenmiş kaynak üretimini %20 artırır. Yörünge depoları açar.
+orbital_mirrors.name,Orbital Mirrors,Yörünge Aynaları
+orbital_mirrors.description,+15% energy across the planet below.,Gezegenin enerji üretimini %15 artırır.
+orbital_offworld_market.name,Offworld Market,Dünya Dışı Pazar
+orbital_offworld_market.description,Orbital trade. Produces credits.,Yörünge ticareti. Credits üretir.
+orbital_shipyard.name,Orbital Shipyard,Yörünge Tersanesi
+orbital_shipyard.description,"Builds and sells hulls. Produces credits, consumes Fuel Rods.",Gemi gövdeleri yapıp satar. Credits üretir ve Fuel Rods tüketir.
+ore_sorting_workshop.name,Ore Sorting Workshop,Cevher Ayırma Atölyesi
+ore_sorting_workshop.description,Sorts Ferrite into Goods by hand.,Ferrite’ı elle ayırıp Goods üretir.
+particle_accelerator.name,Particle Accelerator,Parçacık Hızlandırıcısı
+particle_accelerator.description,"Big science, fed with Rare Metals.",Rare Metals ile çalışan büyük araştırma tesisi.
+plasma_smelter.name,Fuel Refinery,Yakıt Rafinerisi
+plasma_smelter.description,Fuel in bulk from Ferrite.,Ferrite’tan büyük ölçekte Fuel üretir.
+pressurised_habitat.name,Pressurised Habitat,Basınçlı Yerleşke
+pressurised_habitat.description,"Buried, pressurised living quarters for the first lunar settlers.",İlk Ay yerleşimcileri için yer altına gömülü basınçlı konut.
+quantum_computer.name,Quantum Lab,Kuantum Laboratuvarı
+quantum_computer.description,Quantum research. Consumes Rare Metals.,Kuantum araştırması yapar. Rare Metals tüketir.
+rare_element_refinery.name,Rare Metal Refinery,Nadir Metal Rafinerisi
+rare_element_refinery.description,Rare Metals in bulk from Ferrite.,Ferrite’tan büyük ölçekte Rare Metals üretir.
+refinery.name,Goods Factory,Goods Fabrikası
+refinery.description,Turns Ferrite into Goods.,Ferrite’ı Goods’a dönüştürür.
+regolith_extractor.name,Regolith Extractor,Regolit Çıkarıcı
+regolith_extractor.description,Scrapes and sifts the lunar soil for the Moon's mineral.,Ay madenini bulmak için Ay toprağını kazıyıp eler.
+regolith_goods_plant.name,Regolith Goods Plant,Regolit Goods Tesisi
+regolith_goods_plant.description,Processes lunar regolith into Goods. Moonstone stretches further (×1.75).,"Ay regolitini Goods’a dönüştürür. Moonstone 1,75 kat verim sağlar."
+regolith_silo.name,Regolith Silo,Regolit Silosu
+regolith_silo.description,Sealed bins that keep lunar materials out of the dust.,Ay malzemelerini tozdan koruyan kapalı depolar.
+research_academy.name,Research Directorate,Araştırma Müdürlüğü
+research_academy.description,"Capital support: +10% Science in this City (the Capital, its districts and every building). Stacks with more copies.",Capital ve diğer district’ler dahil bu şehirde Science üretimi %10 artar. Her ek bina bonusu artırır.
+residential.name,Habitat Block,Konut Bloğu
+residential.description,Standard housing blocks.,Standart konut blokları.
+rich_vein_excavator.name,Advanced Excavator,Gelişmiş Kazıcı
+rich_vein_excavator.description,Heavy surface excavation: more raw output per slot than a Mine.,Ağır yüzey kazısı. Yuva başına Mine’dan daha çok ham madde çıkarır.
+ridge_turbine.name,Ridge Turbine,Sırt Türbini
+ridge_turbine.description,Tall turbines on windy ground: four Wind Turbines' worth in two slots. Must stand on a windy region; best on mountains.,İki yuvada dört Wind Turbine kadar üretim. Rüzgârlı arazi ister. En iyi dağlarda çalışır.
+river_extractor.name,River Extractor,Nehir Çıkarıcısı
+river_extractor.description,Sifts river sediment. Must stand on a River.,Nehir tortusunu eler. River üzerinde kurulur.
+seaside_villas.name,Seaside Villas,Sahil Villaları
+seaside_villas.description,Sought-after homes by the sea. Must stand on a sea coast.,Deniz kenarındaki konutlar. Sea Coast üzerinde kurulur.
+shallow_geothermal_well.name,Shallow Geothermal Well,Sığ Jeotermal Kuyu
+shallow_geothermal_well.description,A small first well on hot ground. Must stand on a volcanic field or a geothermal rift.,Sıcak zeminde küçük bir kuyu. Volcanic Field veya Geothermal Rift üzerinde kurulur.
+solar_matrix.name,Solar Matrix,Güneş Matriksi
+solar_matrix.description,Tracking solar fields.,Güneşi izleyen panel tarlaları.
+solar_panel.name,Solar Array,Güneş Paneli Dizisi
+solar_panel.description,Basic solar power.,Temel güneş enerjisi.
+spaceport.name,Spaceport,Uzay Limanı
+spaceport.description,"Launch facility: founds the Orbit and reaches other worlds, the Moon included. One per world. Its trade gives the whole City +5% to everything.","Yörüngeyi kuran ve Ay dahil başka dünyalara ulaşan fırlatma tesisi. Dünya başına bir tane. Ticareti, şehirdeki bütün üretimleri %5 artırır."
+storage_facility.name,Storage Facility,Depolama Tesisi
+storage_facility.description,Nine Warehouses' worth of storage.,Dokuz Warehouse kadar depolama.
+surface_quarry.name,Surface Quarry,Yüzey Ocağı
+surface_quarry.description,Shallow pits. Extracts the world's mineral.,Sığ ocaklar. Gezegenin madenini çıkarır.
+survey_office.name,Survey Office,Etüt Bürosu
+survey_office.description,Unlocks the surface survey and the colony's first lens.,Yüzey etüdünü ve koloninin ilk lensini açar.
+tidal_generator.name,Tidal Generator,Gelgit Jeneratörü
+tidal_generator.description,Turns the tides into energy. Must stand on a Sea Coast of a liquid sea.,Gelgiti enerjiye çevirir. Sıvı denizin Sea Coast arazisinde kurulur.
+trade_administration.name,Trade Administration,Ticaret İdaresi
+trade_administration.description,Enables standing orders and overflow sales in Trade.,Trade’de otomatik emirleri ve taşan stok satışını açar.
+trading_post.name,Trade Hub,Ticaret Merkezi
+trading_post.description,Links your Cities' markets.,Şehirlerin pazarlarını birbirine bağlar.
+volcanic_market.name,Rift Market,Yarık Pazarı
+volcanic_market.description,A market at the geothermal fields. Must stand on a Geothermal Rift.,Jeotermal sahalarda pazar. Geothermal Rift üzerinde kurulur.
+volcanic_mine.name,Volcanic Mine,Volkanik Maden
+volcanic_mine.description,Uses volcanic heat to process Ferrite into Fuel. Must stand on a Volcanic Field.,Volkanik ısıyla Ferrite’tan Fuel üretir. Volcanic Field üzerinde kurulur.
+warehouse.name,Warehouse,Depo
+warehouse.description,Adds storage for every raw mineral and processed product.,Bütün ham maden ve işlenmiş ürünlere depolama alanı ekler.
+wind_turbine.name,Wind Turbine,Rüzgâr Türbini
+wind_turbine.description,Wind power. Must stand on a Mountain on a world with an atmosphere.,Rüzgârla enerji üretir. Atmosferi olan dünyada Mountain üzerinde kurulur.
+wonder_construction_bureau.name,Wonder Construction Bureau,Wonder İnşaat Bürosu
+wonder_construction_bureau.description,Allows each City on this world to build one Wonder.,Bu dünyadaki her şehre bir Wonder kurma hakkı verir.
+wonder_excavator.name,Deep Excavation Complex,Derin Kazı Kompleksi
+wonder_excavator.description,"Increases this City's production of raw minerals, Goods, Fuel and Rare Elements by 10%.","Bu şehirde ham maden, Goods, Fuel ve Rare Elements üretimini %10 artırır."
+wonder_exchange.name,Grand Exchange,Büyük Borsa
+wonder_exchange.description,Increases Credits production in this City by 10%.,Bu şehirde Credits üretimini %10 artırır.
+wonder_habitat.name,Grand Habitat,Büyük Yerleşke
+wonder_habitat.description,Increases housing capacity in this City by 10%.,Bu şehirde konut kapasitesini %10 artırır.
+wonder_power_station.name,Continental Power Station,Kıtasal Enerji Santrali
+wonder_power_station.description,Increases Energy output in this City by 10%.,Bu şehirde Energy üretimini %10 artırır.
+wonder_research_complex.name,Planetary Research Complex,Gezegen Araştırma Kompleksi
+wonder_research_complex.description,Increases Science production in this City by 10%.,Bu şehirde Science üretimini %10 artırır.
+zero_g_nexus.name,Zero-G Lab,Sıfır Yerçekimi Laboratuvarı
+zero_g_nexus.description,Orbital research. Produces science.,Yörüngede araştırma. Science üretir.

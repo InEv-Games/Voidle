@@ -1,6 +1,7 @@
 extends Node
 
 const SETTINGS_PATH = "user://settings.cfg"
+var language := "en"
 
 ## Emitted when a visual setting changes so open views can re-apply it.
 signal night_shadow_changed(value: float)
@@ -108,6 +109,7 @@ func load_settings() -> void:
 	var config := ConfigFile.new()
 	var err := config.load(SETTINGS_PATH)
 	if err == OK:
+		language = "tr" if config.get_value("ui", "language", "en") == "tr" else "en"
 		master_volume      = config.get_value("audio",    "master_volume", 1.0)
 		music_volume       = config.get_value("audio",    "music_volume",  1.0)
 		ui_volume          = config.get_value("audio",    "ui_volume",     1.0)
@@ -125,6 +127,7 @@ func load_settings() -> void:
 		theme_vividness    = config.get_value("ui",       "theme_vividness", 1.0)
 		_take_preset(theme_id)   # saved builder values only count for "custom"
 	else:
+		language = "en"
 		master_volume = 1.0
 		music_volume  = 1.0
 		ui_volume     = 1.0
@@ -144,12 +147,14 @@ func save_settings() -> void:
 	config.set_value("meta",     "unlocked_starts", unlocked_starts)
 	config.set_value("ui",       "stack_lowest",  stack_lowest_layer)
 	config.set_value("ui",       "theme",         theme_id)
+	config.set_value("ui",       "language",      language)
 	config.set_value("ui",       "theme_hue",       theme_hue)
 	config.set_value("ui",       "theme_harmony",   theme_harmony)
 	config.set_value("ui",       "theme_vividness", theme_vividness)
 	config.save(SETTINGS_PATH)
 
 func apply_settings() -> void:
+	TranslationServer.set_locale(language)
 	_set_bus_volume("Master", master_volume)
 	_set_bus_volume("Music",  music_volume)
 	_set_bus_volume("UI",     ui_volume)
@@ -159,6 +164,11 @@ func apply_settings() -> void:
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	_apply_theme()
+
+func set_language(locale: String) -> void:
+	language = "tr" if locale == "tr" else "en"
+	TranslationServer.set_locale(language)
+	save_settings()
 
 ## Recolours the project theme in place (open UI follows it). Skipped when
 ## nothing changed, since a theme swap restyles every Control.

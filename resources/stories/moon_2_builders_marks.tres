@@ -37,7 +37,6 @@ target_id = 4
 
 [sub_resource type="Resource" id="Resource_dalo3"]
 script = ExtResource("6_q16xb")
-text = "Tool marks run along the crater wall, cut straight and spaced like a blueprint. Exposing the rest will take time."
 exits = Array[ExtResource("2_g1h8r")]([SubResource("Resource_xsj22")])
 id = 3
 graph_position = Vector2(460, 80)
@@ -58,7 +57,6 @@ resources = {
 [sub_resource type="Resource" id="Resource_6q3dn"]
 script = ExtResource("2_g1h8r")
 target_id = 6
-label = "Copy the pattern for your engineers."
 actions = Array[ExtResource("3_hcb7e")]([SubResource("Resource_wq6os")])
 
 [sub_resource type="Resource" id="Resource_gv7jg"]
@@ -70,12 +68,10 @@ resources = {
 [sub_resource type="Resource" id="Resource_fi25p"]
 script = ExtResource("2_g1h8r")
 target_id = 7
-label = "Cut out a sample of the wall."
 actions = Array[ExtResource("3_hcb7e")]([SubResource("Resource_gv7jg")])
 
 [sub_resource type="Resource" id="Resource_xdjlp"]
 script = ExtResource("6_q16xb")
-text = "The crew clears a section of wall. The same cut repeats at equal intervals all the way around the rim."
 exits = Array[ExtResource("2_g1h8r")]([SubResource("Resource_6q3dn"), SubResource("Resource_fi25p")])
 id = 5
 graph_position = Vector2(460, 340)
@@ -86,7 +82,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_b7efe"]
 script = ExtResource("6_q16xb")
-text = "Your engineers argue over the drawings for days. Nobody leaves the room."
 exits = Array[ExtResource("2_g1h8r")]([SubResource("Resource_woxff")])
 id = 6
 graph_position = Vector2(840, 340)
@@ -97,7 +92,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_goif0"]
 script = ExtResource("6_q16xb")
-text = "The saw takes a whole shift. Behind the cut, someone has left a fresh boot print."
 exits = Array[ExtResource("2_g1h8r")]([SubResource("Resource_tahdj")])
 id = 7
 graph_position = Vector2(840, 580)

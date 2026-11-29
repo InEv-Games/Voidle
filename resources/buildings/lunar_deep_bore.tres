@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "lunar_deep_bore"
-display_name = "Deep-Core Refinery"
-description = "Refines Ferrite into Rare Elements. Must stand on a Mountain."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 360.0

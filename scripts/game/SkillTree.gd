@@ -159,15 +159,20 @@ enum NodeShape { HEXAGON, DIAMOND, CIRCLE, SQUARE }
 # Definitions of all nodes in the skill tree graph
 class SkillNode:
 	var id: String
-	var name: String
-	var description: String
+	var name: String:
+		get: return localized_name()
+	var description: String:
+		get: return localized_description()
 	## Base Science of the first level (GDD "taban Science").
 	var cost: float
 	var pos: Vector2
 	## ANY one of these opens the node.
 	var parents: Array[String]
 	var tier: int
-	var effect_desc: String
+	var effect_desc: String:
+		get:
+			var key := feature if not feature.is_empty() else id
+			return Narrative.csv_text(Narrative.RESEARCH_CSV, key + ".effect")
 	var max_level: int # 1 = single purchase, 3 = levelled bonus
 	var shape: NodeShape
 	## Main branch for the cross-branch price (energy, production, processing,
@@ -201,15 +206,23 @@ class SkillNode:
 	## Small passive bonus per level: { stat: amount } (see _bonus()).
 	var bonus: Dictionary = {}
 
-	func _init(p_id: String, p_name: String, p_desc: String, p_cost: float, p_pos: Vector2, p_parents: Array[String], p_tier: int, p_eff: String, p_max_lv: int = 1, p_shape: NodeShape = NodeShape.HEXAGON) -> void:
+	func localized_name() -> String:
+		if not feature.is_empty():
+			var terrain := Narrative.csv_text(Narrative.RESEARCH_CSV, feature + ".name", {}, FeatureMap.feature_name(feature))
+			return Narrative.ui("research.geography.name", {"terrain": terrain})
+		return Narrative.csv_text(Narrative.RESEARCH_CSV, id + ".name", {}, id)
+
+	func localized_description() -> String:
+		if not feature.is_empty():
+			return Narrative.ui("research.geography.description")
+		return Narrative.csv_text(Narrative.RESEARCH_CSV, id + ".description")
+
+	func _init(p_id: String, p_cost: float, p_pos: Vector2, p_parents: Array[String], p_tier: int, p_max_lv: int = 1, p_shape: NodeShape = NodeShape.HEXAGON) -> void:
 		id = p_id
-		name = p_name
-		description = p_desc
 		cost = p_cost
 		pos = p_pos
 		parents = p_parents
 		tier = p_tier
-		effect_desc = p_eff
 		max_level = p_max_lv
 		shape = p_shape
 
@@ -225,8 +238,8 @@ var version: int = 0
 func _init() -> void:
 	for s: String in DEFAULT_SKILLS:
 		skill_levels[s] = 1
-	_add_node("root", "Civilization Type 0", "The heart of your civilization. In later civilizations this centre stands for the tree before it.",
-		0.0, Vector2.ZERO, [], 1, "Starting technologies", 1, NodeShape.CIRCLE)
+	_add_node("root",
+		0.0, Vector2.ZERO, [], 1, 1, NodeShape.CIRCLE)
 
 	# Define the effects and prices first. TipZeroLayout supplies the visible
 	# positions, families and neighbours once all the research has been defined.
@@ -236,295 +249,293 @@ func _init() -> void:
 	# decisions of 29.10 (§9–§16): Tier 0 models need no research; Capital
 	# supports need none either.
 	_line = "exploration"
-	_n("civilization_studies", "Civilization Studies", "Chart the path from a planetary foothold to a civilization that can travel beyond its home.",
-		50.0, _at("root", -90, 0.85), ["root"], "common", "Introduces the colony calendar and Civilization Type",
+	_n("civilization_studies",
+		50.0, _at("root", -90, 0.85), ["root"], "common",
 		{"common": true})
-	_n("rocketry", "Rocketry", "Heavy-lift launch technology. Build a Spaceport in a Science District.",
-		900.0, _at("root", -90, 1.7), ["civilization_studies"], "common", "Unlocks Spaceport",
+	_n("rocketry",
+		900.0, _at("root", -90, 1.7), ["civilization_studies"], "common",
 		{"grants": ["spaceport"], "requires": ["fuel_processing"], "common": true})
-	_n("orbital_assembly", "Orbital Assembly", "Assemble an Orbit from Spaceport launches: its Orbit City and five kinds of support district, each +10% to the whole planet. The road to the Moon goes through orbit.",
-		1500.0, _at("rocketry", -90, 3.4), ["rocketry"], "common", "Unlocks the Orbit: Orbit City and its support districts",
+	_n("orbital_assembly",
+		1500.0, _at("rocketry", -90, 3.4), ["rocketry"], "common",
 		{"events": ["built:spaceport"], "common": true, "shape": NodeShape.CIRCLE})
-	_n("lunar_program", "Lunar Program", "A lander that carries settlers to the Moon. It needs your Orbit first. Pick the Moon in the Local System view.",
-		1200.0, _at("orbital_assembly", -90, 4.6), ["orbital_assembly"], "common", "Unlocks the Moon lander",
+	_n("lunar_program",
+		1200.0, _at("orbital_assembly", -90, 4.6), ["orbital_assembly"], "common",
 		{"events": ["orbit_station"], "common": true, "shape": NodeShape.CIRCLE})
 	# 12.11 (K48): the Moon's one task on the road is Moonstone; its own Tier 3
 	# buildings make it worth settling
-	_n("lunar_materials", "Lunar Materials", "Study the Moon's deposits to develop lunar industry and prepare the final rocket.",
-		1200.0, _at("lunar_program", -90, 2.3), ["lunar_program"], "common", "Required for the five lunar building researches and the final rocket",
+	_n("lunar_materials",
+		1200.0, _at("lunar_program", -90, 2.3), ["lunar_program"], "common",
 		{"common": true})
-	_n("moon_energy", "Helium-3 Reactor", "Use Moonstone to fuel a reactor in a lunar Energy District.",
-		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "energy", "Unlocks Helium-3 Reactor (Moon only)",
+	_n("moon_energy",
+		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "energy",
 		{"grants": ["helium3_reactor"]})
-	_n("moon_production", "Cavern Refinery", "Turn Moonstone into Goods, Fuel and Rare Elements in a lunar Production District.",
-		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "production", "Unlocks Cavern Refinery (Moon only)",
+	_n("moon_production",
+		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "production",
 		{"grants": ["cavern_refinery"]})
-	_n("moon_trade", "Low-Gravity Exchange", "Ship cargo from the Moon to earn Credits.",
-		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "trade", "Unlocks Low-Gravity Exchange (Moon only)",
+	_n("moon_trade",
+		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "trade",
 		{"grants": ["low_gravity_exchange"]})
-	_n("moon_population", "Lunar Habitat Complex", "Add housing for 120,000 people in a lunar Residential District.",
-		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "population", "Unlocks Lunar Habitat Complex (Moon only)",
+	_n("moon_population",
+		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "population",
 		{"grants": ["crater_habitat"]})
-	_n("moon_science", "Lunar Sample Institute", "Study lunar samples in a Science District on the Moon.",
-		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "science", "Unlocks Lunar Sample Institute (Moon only)",
+	_n("moon_science",
+		BUILDING_RESEARCH_COSTS[3], Vector2.ZERO, [], "science",
 		{"grants": ["ion_research_lab"]})
-	_n("advanced_planet_rocket", "Advanced Planetary Rocket", "The rocket that takes you from your home world to a new planet. It needs the mineral mined on the Moon.",
-		2000.0, _at("lunar_materials", -90, 1.3), ["lunar_materials"], "common", "Unlocks the final rocket",
+	_n("advanced_planet_rocket",
+		2000.0, _at("lunar_materials", -90, 1.3), ["lunar_materials"], "common",
 		{"requires": ["rare_processing"], "events": ["moon_moonstone_100"], "common": true, "shape": NodeShape.CIRCLE})
 
 	# ── Industry (left): Goods → Fuel → Rare on the line, extraction above ──
 	_line = "industry"
 	# 12.11: the one start node not given at once, so the tutorial's research
 	# step took it for free; it costs Science like any research
-	_n("start_production", "Mining Operations", "Production Districts. Surface Quarry, Ore Sorting Workshop and Warehouse need no research.",
-		BUILDING_RESEARCH_COSTS[0], _at("root", 180, 1.6), ["root"], "production", "Unlocks Production Districts",
+	_n("start_production",
+		BUILDING_RESEARCH_COSTS[0], _at("root", 180, 1.6), ["root"], "production",
 		{"common": true})
-	_n("processing_basics", "Basic Processing", "Factories that turn Ferrite into Goods.",
-		100.0, _at("start_production", 180, 1.2), ["start_production"], "processing", "Unlocks Goods Factory",
+	_n("processing_basics",
+		100.0, _at("start_production", 180, 1.2), ["start_production"], "processing",
 		{"grants": ["refinery"], "common": true})
-	_n("fuel_processing", "Fuel Processing", "Small-scale Fuel production, the first step towards rockets.",
-		450.0, _at("processing_basics", 180, 1.2), ["processing_basics"], "processing", "Unlocks Compact Fuel Workshop, Fuel access",
+	_n("fuel_processing",
+		450.0, _at("processing_basics", 180, 1.2), ["processing_basics"], "processing",
 		{"grants": ["compact_fuel_workshop"], "common": true})
-	_n("dense_fuel", "Dense Fuel", "Refineries that turn out Fuel in bulk.",
-		350.0, _at("fuel_processing", 180, 1.15), ["fuel_processing"], "processing", "Unlocks Fuel Refinery",
+	_n("dense_fuel",
+		350.0, _at("fuel_processing", 180, 1.15), ["fuel_processing"], "processing",
 		{"grants": ["plasma_smelter"]})
-	_n("fuel_process_efficiency", "Fuel Processes", "Tighter refining tolerances.",
-		150.0, _at("dense_fuel", 180, 1.0), ["dense_fuel"], "processing", "+10% Fuel output per level",
+	_n("fuel_process_efficiency",
+		150.0, _at("dense_fuel", 180, 1.0), ["dense_fuel"], "processing",
 		{"max": 3, "shape": NodeShape.DIAMOND})
-	_n("fuel_storage", "Bulk Storage", "Storage Facilities: nine Warehouses' worth of room.",
-		900.0, Vector2(-4.55, -0.75), ["fuel_processing"], "processing", "Storage Facility")
-	_n("rare_processing", "Rare Processing", "Extract rare metals from bulk ore.",
-		900.0, _at("fuel_processing", 140, 1.2), ["fuel_processing"], "processing", "Unlocks Rare Metal Forge, Rare access",
+	_n("fuel_storage",
+		900.0, Vector2(-4.55, -0.75), ["fuel_processing"], "processing")
+	_n("rare_processing",
+		900.0, _at("fuel_processing", 140, 1.2), ["fuel_processing"], "processing",
 		{"grants": ["molecular_forge"], "common": true})
-	_n("rare_refining", "Rare Refining", "Rare Metals in bulk.",
-		1800.0, _at("rare_processing", 140, 1.15), ["rare_processing"], "processing", "Unlocks Rare Metal Refinery",
+	_n("rare_refining",
+		1800.0, _at("rare_processing", 140, 1.15), ["rare_processing"], "processing",
 		{"grants": ["rare_element_refinery"]})
-	_n("surface_excavation", "Mining", "Proper mines for the world's mineral.",
-		75.0, _at("start_production", -128, 1.25), ["start_production"], "production", "Unlocks Mine",
+	_n("surface_excavation",
+		75.0, _at("start_production", -128, 1.25), ["start_production"], "production",
 		{"grants": ["mine"]})
-	_n("river_extraction", "River Extraction", "Sift river sediment for minerals. The district must stand on a River.",
-		75.0, _at("start_production", 140, 1.3), ["start_production"], "production", "Unlocks River Extractor",
+	_n("river_extraction",
+		75.0, _at("start_production", 140, 1.3), ["start_production"], "production",
 		{"grants": ["river_extractor"]})
-	_n("deep_drilling", "Deep Drilling", "Drills that reach through bedrock and storage for the ore they bring up.",
-		350.0, _at("surface_excavation", -160, 1.15), ["surface_excavation"], "production", "Unlocks Deep Drill and Storage Facility",
+	_n("deep_drilling",
+		350.0, _at("surface_excavation", -160, 1.15), ["surface_excavation"], "production",
 		{"grants": ["deep_drill", "storage_facility"]})
-	_n("wonder_construction", "Wonder Construction", "Build a Bureau so each City can commission a Wonder in one of its districts.",
-		350.0, _at("deep_drilling", -125, 1.2), ["deep_drilling"], "production", "Unlocks Wonder Construction Bureau",
+	_n("wonder_construction",
+		350.0, _at("deep_drilling", -125, 1.2), ["deep_drilling"], "production",
 		{"grants": ["wonder_construction_bureau"]})
-	_n("geothermal_drilling", "Plains Manufacturing", "Process Ferrite into Goods at a factory on a Plain.",
-		350.0, Vector2(-3.3, -0.62), ["surface_excavation", "river_extraction"], "production", "Unlocks Plains Factory",
+	_n("geothermal_drilling",
+		350.0, Vector2(-3.3, -0.62), ["surface_excavation", "river_extraction"], "production",
 		{"grants": ["geothermal_drill"]})
-	_n("volcanic_mining", "Volcanic Mining", "Use volcanic heat to process Ferrite into Fuel. The district must stand on a Volcanic Field.",
-		350.0, Vector2(-2.75, -1.75), ["surface_excavation", "river_extraction"], "production", "Unlocks Volcanic Mine",
+	_n("volcanic_mining",
+		350.0, Vector2(-2.75, -1.75), ["surface_excavation", "river_extraction"], "production",
 		{"grants": ["volcanic_mine"]})
-	_n("mantle_cracking", "Mantle Cracking", "Crack the mantle for enormous mineral yields.",
-		900.0, _at("deep_drilling", -175, 1.15), ["deep_drilling"], "production", "Unlocks Mantle Cracker",
+	_n("mantle_cracking",
+		900.0, _at("deep_drilling", -175, 1.15), ["deep_drilling"], "production",
 		{"grants": ["mantle_cracker"]})
-	_n("extraction_efficiency", "Extraction Efficiency", "Better drills and sorting at every mine.",
-		150.0, _at("deep_drilling", -110, 0.95), ["deep_drilling"], "production", "+10% Raw output per level",
+	_n("extraction_efficiency",
+		150.0, _at("deep_drilling", -110, 0.95), ["deep_drilling"], "production",
 		{"max": 3, "shape": NodeShape.DIAMOND})
 
 	# ── Energy (right) ───────────────────────────────────────────────────────
 	_line = "energy"
-	_n("start_energy", "Energy Operations", "Energy Districts. The Solar Array needs no research.",
-		0.0, _at("root", 0, 1.6), ["root"], "energy", "Unlocks Energy Districts",
+	_n("start_energy",
+		0.0, _at("root", 0, 1.6), ["root"], "energy",
 		{"common": true})
-	_n("solar_matrix", "Solar Matrix", "Tracking solar fields.",
-		150.0, _at("start_energy", 0, 1.2), ["start_energy"], "energy", "Unlocks Solar Matrix",
+	_n("solar_matrix",
+		150.0, _at("start_energy", 0, 1.2), ["start_energy"], "energy",
 		{"grants": ["solar_matrix"]})
-	_n("fusion_power", "Fission Power", "Fuel-fired fission reactors.",
-		450.0, _at("solar_matrix", 0, 1.2), ["solar_matrix"], "energy", "Unlocks Fission Reactor",
+	_n("fusion_power",
+		450.0, _at("solar_matrix", 0, 1.2), ["solar_matrix"], "energy",
 		{"grants": ["fission_reactor"], "access": ["fuel"]})
-	_n("antimatter_power", "Antimatter Power", "Annihilation plants, the top of the energy line.",
-		900.0, _at("fusion_power", 0, 1.2), ["fusion_power"], "energy", "Unlocks Antimatter Plant",
+	_n("antimatter_power",
+		900.0, _at("fusion_power", 0, 1.2), ["fusion_power"], "energy",
 		{"grants": ["antimatter_chamber"], "access": ["rare"], "shape": NodeShape.CIRCLE})
-	_n("wind_power", "Wind Power", "A Wind Turbine needs a Mountain on a world with an atmosphere.",
-		150.0, _at("start_energy", -50, 1.2), ["start_energy"], "energy", "Unlocks Wind Turbine",
+	_n("wind_power",
+		150.0, _at("start_energy", -50, 1.2), ["start_energy"], "energy",
 		{"grants": ["wind_turbine"]})
-	_n("tidal_power", "Tidal Power", "Generators on the coast of a liquid sea. The district must stand on a Sea Coast.",
-		150.0, _at("start_energy", 40, 1.25), ["start_energy"], "energy", "Unlocks Tidal Generator",
+	_n("tidal_power",
+		150.0, _at("start_energy", 40, 1.25), ["start_energy"], "energy",
 		{"grants": ["tidal_generator"]})
-	_n("geothermal_power", "River Hydropower", "Generate Energy from flowing water. The district must stand on a River.",
-		450.0, _at("tidal_power", 0, 1.2), ["tidal_power", "solar_matrix", "wind_power"], "energy", "Unlocks River Hydro Plant",
+	_n("geothermal_power",
+		450.0, _at("tidal_power", 0, 1.2), ["tidal_power", "solar_matrix", "wind_power"], "energy",
 		{"grants": ["geothermal_plant"]})
-	_n("solar_efficiency", "Photovoltaics", "Better solar cells.",
-		150.0, _at("solar_matrix", -60, 1.05), ["solar_matrix"], "energy", "+10% Solar output per level",
+	_n("solar_efficiency",
+		150.0, _at("solar_matrix", -60, 1.05), ["solar_matrix"], "energy",
 		{"max": 3, "shape": NodeShape.DIAMOND})
-	_n("grid_efficiency", "Superconducting Grid", "Fewer losses in the power lines.",
-		300.0, _at("solar_efficiency", -30, 1.0), ["solar_efficiency"], "energy", "−5% energy use per level",
+	_n("grid_efficiency",
+		300.0, _at("solar_efficiency", -30, 1.0), ["solar_efficiency"], "energy",
 		{"max": 3, "shape": NodeShape.DIAMOND})
-	_n("emergency_response", "Emergency Response", "Use the grid to protect the colony during a major incident.",
-		350.0, _at("solar_matrix", 25, 1.4), ["solar_matrix"], "energy", "Unlocks Emergency Response Center",
+	_n("emergency_response",
+		350.0, _at("solar_matrix", 25, 1.4), ["solar_matrix"], "energy",
 		{"grants": ["emergency_response_center"]})
 
 	# ── Population (down-right) ──────────────────────────────────────────────
 	_line = "population"
-	_n("start_residential", "Habitation Operations", "Residential Districts. Low-rise Housing needs no research.",
-		0.0, _at("root", 45, 1.6), ["root"], "population", "Unlocks Residential Districts",
+	_n("start_residential",
+		0.0, _at("root", 45, 1.6), ["root"], "population",
 		{"common": true})
-	_n("neighborhood_building", "Habitat Blocks", "Standard housing blocks.",
-		75.0, _at("start_residential", 45, 1.2), ["start_residential"], "population", "Unlocks Habitat Block",
+	_n("neighborhood_building",
+		75.0, _at("start_residential", 45, 1.2), ["start_residential"], "population",
 		{"grants": ["residential"]})
-	_n("civil_administration", "Civil Administration", "Establish a government office and appoint a press assistant.",
-		350.0, _at("neighborhood_building", 70, 1.35), ["neighborhood_building"], "population", "Unlocks Civil Administration",
+	_n("civil_administration",
+		350.0, _at("neighborhood_building", 70, 1.35), ["neighborhood_building"], "population",
 		{"grants": ["civil_administration"]})
-	_n("high_rise", "High-Rise Housing", "Dense apartment towers.",
-		350.0, _at("neighborhood_building", 45, 1.2), ["neighborhood_building", "coastal_living", "forest_living"], "population", "Unlocks Apartment Towers",
+	_n("high_rise",
+		350.0, _at("neighborhood_building", 45, 1.2), ["neighborhood_building", "coastal_living", "forest_living"], "population",
 		{"grants": ["apartments"]})
-	_n("luxury_living", "Luxury Living", "Premium spires.",
-		900.0, _at("high_rise", 45, 1.2), ["high_rise"], "population", "Unlocks Luxury Spires",
+	_n("luxury_living",
+		900.0, _at("high_rise", 45, 1.2), ["high_rise"], "population",
 		{"grants": ["luxury_complex"], "access": ["rare"]})
-	_n("housing_efficiency", "Housing Efficiency", "Smarter cities house more people.",
-		150.0, _at("luxury_living", 45, 1.0), ["luxury_living"], "population", "+10% housing from buildings per level",
+	_n("housing_efficiency",
+		150.0, _at("luxury_living", 45, 1.0), ["luxury_living"], "population",
 		{"max": 3, "shape": NodeShape.DIAMOND})
-	_n("coastal_living", "Mountain Terraces", "Homes cut into the slopes. The district must stand on a Mountain.",
-		75.0, _at("start_residential", 20, 1.9), ["start_residential"], "population", "Unlocks Mountain Terraces",
+	_n("coastal_living",
+		75.0, _at("start_residential", 20, 1.9), ["start_residential"], "population",
 		{"grants": ["mountain_terraces"]})
-	_n("forest_living", "Forest Homes", "Homes among the trees. The district must stand on a Forest.",
-		75.0, _at("start_residential", 62, 1.55), ["start_residential"], "population", "Unlocks Forest Homes",
+	_n("forest_living",
+		75.0, _at("start_residential", 62, 1.55), ["start_residential"], "population",
 		{"grants": ["forest_homes"]})
-	_n("desert_living", "Desert Habitats", "Shaded desert housing. The district must stand on a Desert.",
-		350.0, _at("high_rise", -25, 2.3), ["neighborhood_building", "coastal_living", "forest_living"], "population", "Unlocks Desert Habitat",
+	_n("desert_living",
+		350.0, _at("high_rise", -25, 2.3), ["neighborhood_building", "coastal_living", "forest_living"], "population",
 		{"grants": ["desert_habitat"]})
-	_n("civic_enterprise", "Civic Enterprise", "People without a job start small businesses.",
-		150.0, _at("neighborhood_building", 80, 1.15), ["neighborhood_building"], "population", "Idle population earns Credits",
+	_n("civic_enterprise",
+		150.0, _at("neighborhood_building", 80, 1.15), ["neighborhood_building"], "population",
 		{})
-	_n("free_research", "Free Research", "People without a job tinker, study and publish.",
-		150.0, _at("civic_enterprise", 60, 1.1), ["civic_enterprise"], "population", "Idle population earns Science",
+	_n("free_research",
+		150.0, _at("civic_enterprise", 60, 1.1), ["civic_enterprise"], "population",
 		{})
-	_n("population_reserve", "Production Reserve", "A spare workforce covers shifts and peaks.",
-		300.0, _at("free_research", 60, 1.05), ["free_research"], "population", "Raw and processed output +2% per full 10% idle population (max +20%)",
+	_n("population_reserve",
+		300.0, _at("free_research", 60, 1.05), ["free_research"], "population",
 		{})
 
 	# ── Trade (down) ─────────────────────────────────────────────────────────
 	_line = "trade"
-	_n("start_commercial", "Commerce Operations", "Commercial Districts. The Market needs no research.",
-		0.0, _at("root", 90, 1.6), ["root"], "trade", "Unlocks Commercial Districts",
+	_n("start_commercial",
+		0.0, _at("root", 90, 1.6), ["root"], "trade",
 		{"common": true})
-	_n("trade_access", "Trade Access", "Buy and sell. Prices rise as you buy and fall as you sell, then drift back.",
-		150.0, _at("start_commercial", 90, 1.2), ["start_commercial"], "trade", "Manual trade",
+	_n("trade_access",
+		150.0, _at("start_commercial", 90, 1.2), ["start_commercial"], "trade",
 		{"common": true})
-	_n("local_business", "Local Business", "Neighbourhood trade centres.",
-		150.0, _at("start_commercial", 55, 1.35), ["start_commercial"], "trade", "Unlocks Local Trade Center",
+	_n("local_business",
+		150.0, _at("start_commercial", 55, 1.35), ["start_commercial"], "trade",
 		{"grants": ["local_trade_center"]})
-	_n("lakeside_trade", "Lakeside Trade", "Markets by the lake. The district must stand on a Lakeside.",
-		150.0, _at("start_commercial", 120, 1.35), ["start_commercial"], "trade", "Unlocks Lakeside Market",
+	_n("lakeside_trade",
+		150.0, _at("start_commercial", 120, 1.35), ["start_commercial"], "trade",
 		{"grants": ["lakeside_market"]})
-	_n("glacier_trade", "Tundra Trade", "A trading post for cold settlements. The district must stand on Tundra.",
-		150.0, _at("start_commercial", 105, 2.3), ["start_commercial"], "trade", "Unlocks Tundra Exchange",
+	_n("glacier_trade",
+		150.0, _at("start_commercial", 105, 2.3), ["start_commercial"], "trade",
 		{"grants": ["glacier_exchange"]})
-	_n("trade_networks", "Trade Networks", "Trade Hubs link your Cities' markets.",
-		350.0, _at("local_business", 75, 1.45), ["local_business", "lakeside_trade", "glacier_trade"], "trade", "Unlocks Trade Hub",
+	_n("trade_networks",
+		350.0, _at("local_business", 75, 1.45), ["local_business", "lakeside_trade", "glacier_trade"], "trade",
 		{"grants": ["trading_post"]})
-	_n("commodity_markets", "Commodity Markets", "Exchanges that trade Goods in bulk.",
-		900.0, _at("trade_networks", 90, 1.2), ["trade_networks"], "trade", "Unlocks Commodity Exchange",
+	_n("commodity_markets",
+		900.0, _at("trade_networks", 90, 1.2), ["trade_networks"], "trade",
 		{"grants": ["commodities_exchange"], "access": ["rare"], "shape": NodeShape.CIRCLE})
-	_n("trade_automation", "Trade Automation", "Build a Trade Administration to run standing orders and sell storage overflow.",
-		300.0, _at("trade_access", 90, 1.0), ["trade_access"], "trade", "Unlocks Trade Administration",
+	_n("trade_automation",
+		300.0, _at("trade_access", 90, 1.0), ["trade_access"], "trade",
 		{"grants": ["trade_administration"]})
-	_n("force_buy", "Force Buy", "Short of a few materials? Buy exactly what a build is missing, paid in Credits, in one go.",
-		300.0, _at("trade_automation", 90, 1.0), ["trade_automation"], "trade", "Force-buy a build's missing materials (click the build-list row, or F)",
+	_n("force_buy",
+		300.0, _at("trade_automation", 90, 1.0), ["trade_automation"], "trade",
 		{})
-	_n("harbor_trade", "Rift Trade", "A market at the geothermal fields. The district must stand on a Geothermal Rift.",
-		350.0, _at("trade_networks", 40, 1.35), ["local_business", "lakeside_trade", "glacier_trade"], "trade", "Unlocks Rift Market",
+	_n("harbor_trade",
+		350.0, _at("trade_networks", 40, 1.35), ["local_business", "lakeside_trade", "glacier_trade"], "trade",
 		{"grants": ["volcanic_market"]})
-	_n("trade_efficiency", "Trade Efficiency", "Lower tariffs, more business.",
-		150.0, _at("trade_networks", -130, 0.9), ["trade_networks"], "trade", "+10% produced Credits per level",
+	_n("trade_efficiency",
+		150.0, _at("trade_networks", -130, 0.9), ["trade_networks"], "trade",
 		{"max": 3, "shape": NodeShape.DIAMOND})
 
 	# ── Science (down-left) ──────────────────────────────────────────────────
 	_line = "science"
-	_n("start_science", "Research Operations", "Science Districts. The Field Lab needs no research.",
-		0.0, _at("root", 135, 1.6), ["root"], "science", "Unlocks Science Districts",
+	_n("start_science",
+		0.0, _at("root", 135, 1.6), ["root"], "science",
 		{"common": true})
-	_n("field_research", "Research Labs", "Proper research labs.",
-		100.0, _at("start_science", 135, 1.2), ["start_science"], "science", "Unlocks Research Lab",
+	_n("field_research",
+		100.0, _at("start_science", 135, 1.2), ["start_science"], "science",
 		{"grants": ["lab"]})
-	_n("science_efficiency", "Science Efficiency", "Fund the universities.",
-		150.0, _at("field_research", 105, 1.05), ["field_research"], "science", "+10% Science per level",
+	_n("science_efficiency",
+		150.0, _at("field_research", 105, 1.05), ["field_research"], "science",
 		{"max": 3, "shape": NodeShape.DIAMOND})
-	_n("advanced_research", "Advanced Research", "Dedicated research institutes.",
-		350.0, _at("field_research", 135, 1.2), ["field_research", "mountain_optics", "forest_research"], "science", "Unlocks Research Institute",
+	_n("advanced_research",
+		350.0, _at("field_research", 135, 1.2), ["field_research", "mountain_optics", "forest_research"], "science",
 		{"grants": ["advanced_lab"]})
-	_n("particle_physics", "Particle Physics", "Accelerators fed with Rare Metals.",
-		900.0, _at("advanced_research", 135, 1.2), ["advanced_research"], "science", "Unlocks Particle Accelerator",
+	_n("particle_physics",
+		900.0, _at("advanced_research", 135, 1.2), ["advanced_research"], "science",
 		{"grants": ["particle_accelerator"], "access": ["rare"], "shape": NodeShape.CIRCLE})
-	_n("mountain_optics", "Volcanology", "Monitor tremors and volcanic activity. The district must stand on a Volcanic Field.",
-		100.0, _at("start_science", 165, 1.6), ["start_science"], "science", "Unlocks Volcanic Observatory",
+	_n("mountain_optics",
+		100.0, _at("start_science", 165, 1.6), ["start_science"], "science",
 		{"grants": ["mountain_observatory"]})
-	_n("forest_research", "Geothermal Research", "Study heat and gases rising through the crust. The district must stand on a Geothermal Rift.",
-		100.0, _at("start_science", 100, 1.35), ["start_science"], "science", "Unlocks Rift Research Station",
+	_n("forest_research",
+		100.0, _at("start_science", 100, 1.35), ["start_science"], "science",
 		{"grants": ["forest_research_station"]})
-	_n("desert_research", "Desert Research", "Research stations in the open desert. The district must stand on a Desert.",
-		350.0, _at("advanced_research", 180, 1.2), ["field_research", "mountain_optics", "forest_research"], "science", "Unlocks Desert Research Station",
+	_n("desert_research",
+		350.0, _at("advanced_research", 180, 1.2), ["field_research", "mountain_optics", "forest_research"], "science",
 		{"grants": ["desert_research_station"]})
 
 	# ── Administration (up-left) ─────────────────────────────────────────────
 	# The five Capital supports need no research (§9.1): they are open from the start.
 	_line = "admin"
-	_n("public_administration", "Public Administration", "The Capital's offices: settlement planning and recycling.",
-		350.0, _at("root", -135, 1.6), ["root"], "public", "Opens the Administration branch (no building of its own)",
+	_n("public_administration",
+		350.0, _at("root", -135, 1.6), ["root"], "public",
 		{})
-	_n("settlement_layout", "Settlement Layout", "Plan, rearrange and move settlements.",
-		250.0, _at("public_administration", -135, 1.2), ["public_administration"], "public", "Move districts and buildings",
+	_n("settlement_layout",
+		250.0, _at("public_administration", -135, 1.2), ["public_administration"], "public",
 		{})
-	_n("construction_management", "Construction Management", "A planning office for big builds.",
-		350.0, _at("settlement_layout", -135, 1.15), ["settlement_layout"], "public", "Construction Office (coming later)",
+	_n("construction_management",
+		350.0, _at("settlement_layout", -135, 1.15), ["settlement_layout"], "public",
 		{})
-	_n("recycling", "Recycling", "Recover more of the Credits and materials spent on demolished structures. Level 1 refunds 65%. Level 2 refunds 75%.",
-		250.0, _at("public_administration", -100, 1.15), ["public_administration"], "public", "65% refund at level 1 and 75% at level 2",
+	_n("recycling",
+		250.0, _at("public_administration", -100, 1.15), ["public_administration"], "public",
 		{"max": 2, "shape": NodeShape.DIAMOND})
 
 	# ── Planning (up-right): proximity, distance and terrain ──────────────────
 	_line = "planning"
-	_n("cluster_planning", "Cluster Planning", "Districts that stand together work together.",
-		200.0, _at("root", -45, 1.6), ["root"], "proximity", "Same-kind neighbour bonus ×1.1 per level",
+	_n("cluster_planning",
+		200.0, _at("root", -45, 1.6), ["root"], "proximity",
 		{"max": 3, "shape": NodeShape.DIAMOND})
-	_n("independent_centers", "Independent Centres", "Remote districts learn to stand on their own.",
-		200.0, _at("cluster_planning", -45, 1.05), ["cluster_planning"], "distance", "+0.1x to a distance bonus per level",
+	_n("independent_centers",
+		200.0, _at("cluster_planning", -45, 1.05), ["cluster_planning"], "distance",
 		{"max": 3, "shape": NodeShape.DIAMOND})
-	_n("cross_networks", "Mixed Networks", "Science and trade, housing and science, energy and industry help each other.",
-		450.0, _at("independent_centers", 0, 1.15), ["independent_centers"], "proximity",
-		"Linked districts in the Near band grant half the same-kind bonus", {})
+	_n("cross_networks",
+		450.0, _at("independent_centers", 0, 1.15), ["independent_centers"], "proximity", {})
 
 	# ── Small passives, terrain specialisations and bridges ──────────────────
 	# Small diamonds hang off the node they relate to (PoE-style minors).
-	_minor("bulk_haulage", "Bulk Haulage", "Bigger carts, fewer trips.", 100.0, "mantle_cracking", 180, 1.0,
-		"production", {"mine_output": 0.05}, "+5% Raw output")
-	_minor("heat_recovery", "Heat Recovery", "Reuse the refinery's waste heat in the fuel lines.", 150.0, "dense_fuel", -90, 0.9,
-		"processing", {"fuel": 0.05}, "+5% Fuel output")
-	_minor("load_balancing", "Load Balancing", "Spread the load, waste less.", 100.0, "wind_power", 160, 0.9,
-		"energy", {"energy_consume": -0.03}, "−3% energy use")
-	_minor("peer_review", "Peer Review", "Better papers, fewer dead ends.", 150.0, "advanced_research", 70, 1.1,
-		"science", {"science": 0.05}, "+5% Science")
-	_minor("market_stalls", "Market Stalls", "Small traders fill every corner.", 100.0, "local_business", 40, 1.0,
-		"trade", {"credits": 0.05}, "+5% produced Credits")
-	_minor("zoning", "Zoning", "Room for everyone, by plan.", 150.0, "high_rise", 70, 0.9,
-		"population", {"housing": 0.05}, "+5% housing from buildings")
-	_minor("district_charter", "District Charter", "Every City can support one additional district.", 500.0, "construction_management", -130, 1.0,
-		"public", {"max_districts": 1.0}, "+1 district slot per City")
-	_minor("urban_planning", "Urban Planning", "Plan the neighbourhoods together.", 150.0, "cross_networks", -130, 1.0,
-		"proximity", {"proximity": 0.05}, "Proximity and centre bonuses +5%")
+	_minor("bulk_haulage", 100.0, "mantle_cracking", 180, 1.0,
+		"production", {"mine_output": 0.05})
+	_minor("heat_recovery", 150.0, "dense_fuel", -90, 0.9,
+		"processing", {"fuel": 0.05})
+	_minor("load_balancing", 100.0, "wind_power", 160, 0.9,
+		"energy", {"energy_consume": -0.03})
+	_minor("peer_review", 150.0, "advanced_research", 70, 1.1,
+		"science", {"science": 0.05})
+	_minor("market_stalls", 100.0, "local_business", 40, 1.0,
+		"trade", {"credits": 0.05})
+	_minor("zoning", 150.0, "high_rise", 70, 0.9,
+		"population", {"housing": 0.05})
+	_minor("district_charter", 500.0, "construction_management", -130, 1.0,
+		"public", {"max_districts": 1.0})
+	_minor("urban_planning", 150.0, "cross_networks", -130, 1.0,
+		"proximity", {"proximity": 0.05})
 
 	# Each terrain feature with a production bonus gets three research levels.
 	for fid: String in FeatureMap.CATALOGUE:
 		var host: Array = GEO_HOSTS.get(fid, ["root", 0.0, 1.0])
 		var gid := "geography_specialization:" + fid
 		_line = (nodes[host[0]] as SkillNode).line
-		_n(gid, "%s Specialisation" % FeatureMap.feature_name(fid), "Learn to use this terrain. It doesn't create the terrain.",
+		_n(gid,
 			200.0, _at(host[0], host[1], host[2]), [host[0]], "geography",
-			"Bonuses from %s ×1.1 per level" % FeatureMap.feature_name(fid),
 			{"max": 3, "shape": NodeShape.DIAMOND})
 		(nodes[gid] as SkillNode).feature = fid
 
 	# Bridges: one per pair of neighbouring lines, all on one outer ring
 	# (BRIDGE_RING) on the bisector between the two lines; either side opens
 	# them, and the links are drawn as arcs along the ring.
-	_bridge("materials_science", "Materials Science", "What the labs learn, the mines use, and the other way round.", 250.0,
-		"rare_processing", "mountain_optics", 157.5, "science", "+3% Raw output, +3% Science",
+	_bridge("materials_science", 250.0,
+		"rare_processing", "mountain_optics", 157.5, "science",
 		{"bonus": {"mine_output": 0.03, "science": 0.03}})
-	_bridge("smart_homes", "Smart Districts", "Districts that plan their power together.", 250.0,
-		"fusion_power", "cross_networks", -22.5, "proximity", "Same-kind neighbour bonus ×1.03, −2% energy use",
+	_bridge("smart_homes", 250.0,
+		"fusion_power", "cross_networks", -22.5, "proximity",
 		{"bonus": {"proximity": 0.03, "energy_consume": -0.02}})
 
 	_line = "exploration"
@@ -533,11 +544,11 @@ func _init() -> void:
 	# Civilization 0's tree shows the next tree's door at its top; double-click
 	# opens it. Every later tree has the previous tree as its centre node
 	# (KARARLAR §8): double-click goes down into it, and buying it is the buyout.
-	_n("civilization_1_root", "Civilization Type 1", "The next civilization. Reached by the final rocket. Double-click to look at its research.",
-		0.0, _at("advanced_planet_rocket", -90, 1.5), ["advanced_planet_rocket"], "common", "Civilization Type 1 research",
+	_n("civilization_1_root",
+		0.0, _at("advanced_planet_rocket", -90, 1.5), ["advanced_planet_rocket"], "common",
 		{"act2": true, "min_civ": 1, "legacy": false, "shape": NodeShape.CIRCLE})
-	_n(LEGACY_NODE_1, "Civilization Type 0", "Everything researched in Civilization Type 0. Double-click to open that tree. Buying it researches every missing node and level there at once.",
-		0.0, Vector2.ZERO, [], "common", "Buyout: all missing Civilization Type 0 research",
+	_n(LEGACY_NODE_1,
+		0.0, Vector2.ZERO, [], "common",
 		{"min_civ": 1, "civ": 1, "legacy": false, "common": true, "shape": NodeShape.CIRCLE})
 	var fams := [["energy", "Energy", Vector2(2, 0)], ["production", "Production", Vector2(-2, 0)],
 		["science", "Science", Vector2(-1.4, 1.8)], ["residential", "Residential", Vector2(1.4, 1.8)],
@@ -546,13 +557,12 @@ func _init() -> void:
 		"residential": "population", "commercial": "trade"}
 	for f: Array in fams:
 		_line = fam_line[f[0]]
-		_n("research_t1_subtype_" + String(f[0]), "%s City Roles" % String(f[1]),
-			"Civilization Type 1: special districts of %s Cities." % String(f[1]),
-			500.0, f[2], [LEGACY_NODE_1], String(f[0]), "Unlocks %s special district types" % String(f[1]),
+		_n("research_t1_subtype_" + String(f[0]),
+			500.0, f[2], [LEGACY_NODE_1], String(f[0]),
 			{"max": 3, "min_civ": 1, "civ": 1, "shape": NodeShape.HEXAGON})
 	_line = "exploration"
-	_n("orbital_storage", "Orbital Storage", "Civilization Type 1: fuel tanks in orbit.",
-		600.0, Vector2(0, -3.2), ["research_t1_subtype_commercial"], "orbital", "Orbital Fuel Tank",
+	_n("orbital_storage",
+		600.0, Vector2(0, -3.2), ["research_t1_subtype_commercial"], "orbital",
 		{"act2": true, "min_civ": 1, "civ": 1, "legacy": false})
 	_apply_tip_zero_layout()
 
@@ -626,20 +636,20 @@ const GEO_HOSTS := {
 }
 
 ## A small passive (one level) hanging off `host` on its line.
-func _minor(id: String, node_name: String, desc: String, cost: float, host: String, deg: float, step: float,
-		branch: String, bonus: Dictionary, eff: String) -> void:
+func _minor(id: String, cost: float, host: String, deg: float, step: float,
+		branch: String, bonus: Dictionary) -> void:
 	_line = (nodes[host] as SkillNode).line
-	_n(id, node_name, desc, cost, _at(host, deg, step), [host], branch, eff, {"shape": NodeShape.DIAMOND, "bonus": bonus})
+	_n(id, cost, _at(host, deg, step), [host], branch, {"shape": NodeShape.DIAMOND, "bonus": bonus})
 
 ## Radius (grid units) of the outer ring the bridges sit on.
 const BRIDGE_RING := 5.4
 
 ## A node between two neighbouring lines, opened from either: on the bridge
 ## ring at screen angle `deg` (the bisector of the two lines).
-func _bridge(id: String, node_name: String, desc: String, cost: float, a: String, b: String, deg: float,
-		branch: String, eff: String, opts: Dictionary) -> void:
+func _bridge(id: String, cost: float, a: String, b: String, deg: float,
+		branch: String, opts: Dictionary) -> void:
 	_line = "bridge"
-	_n(id, node_name, desc, cost, Vector2.from_angle(deg_to_rad(deg)) * BRIDGE_RING, [a, b], branch, eff, opts)
+	_n(id, cost, Vector2.from_angle(deg_to_rad(deg)) * BRIDGE_RING, [a, b], branch, opts)
 
 ## Grid position `step` units from node `from`, at screen angle `deg`
 ## (0 = right, -90 = up). Lines fork by giving siblings different angles.
@@ -649,10 +659,10 @@ func _at(from: String, deg: float, step: float) -> Vector2:
 
 ## Shorthand: opts = {max, shape, grants, requires, access, events, common,
 ## min_civ, civ, legacy, act2}. `pos` is in grid units.
-func _n(id: String, node_name: String, desc: String, cost: float, pos: Vector2, parents: Array[String],
-		branch: String, eff: String, opts: Dictionary = {}) -> void:
+func _n(id: String, cost: float, pos: Vector2, parents: Array[String],
+		branch: String, opts: Dictionary = {}) -> void:
 	var default_shape := NodeShape.HEXAGON
-	_add_node(id, node_name, desc, cost, pos * GRID, parents, 1, eff, int(opts.get("max", 1)), opts.get("shape", default_shape))
+	_add_node(id, cost, pos * GRID, parents, 1, int(opts.get("max", 1)), opts.get("shape", default_shape))
 	var node: SkillNode = nodes[id]
 	node.branch = branch
 	node.line = _line
@@ -674,8 +684,8 @@ func _n(id: String, node_name: String, desc: String, cost: float, pos: Vector2, 
 			_grant_of[b] = []
 		(_grant_of[b] as Array).append(id)
 
-func _add_node(id: String, node_name: String, desc: String, cost: float, pos: Vector2, parents: Array[String], tier: int, eff: String, max_lv: int = 1, shape: NodeShape = NodeShape.HEXAGON) -> void:
-	nodes[id] = SkillNode.new(id, node_name, desc, cost, pos, parents, tier, eff, max_lv, shape)
+func _add_node(id: String, cost: float, pos: Vector2, parents: Array[String], tier: int, max_lv: int = 1, shape: NodeShape = NodeShape.HEXAGON) -> void:
+	nodes[id] = SkillNode.new(id, cost, pos, parents, tier, max_lv, shape)
 
 func _ready() -> void:
 	# Research prices follow the building's production tier, including site-specific

@@ -6,8 +6,6 @@
 script = ExtResource("1_def")
 pop_cost = 100
 building_id = "regolith_extractor"
-display_name = "Regolith Extractor"
-description = "Scrapes and sifts the lunar soil for the Moon's mineral."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([6])
 base_cost = 250.0

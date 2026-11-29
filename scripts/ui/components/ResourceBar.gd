@@ -10,15 +10,6 @@ extends Panel
 
 const SCENE_PATH := "res://scenes/ui/components/ResourceBar.tscn"
 const FLOAT_FONT := preload("res://theme/fonts/Tomorrow/Tomorrow-Regular.ttf")
-## Plain descriptions (fallback); _show_cell_tip builds every tip live.
-const TIPS := {
-	"credits": "Earned by Commercial districts. Spent on districts and buildings.",
-	"science": "Produced by Science districts. Spent in the Upgrade Tree.",
-	"goods": "Consumer Goods: made from raw resources in Industrial districts.\nUsed by luxury housing and trade.",
-	"fuel": "Fuel Rods: made from raw resources in Industrial districts.\nUsed by advanced power plants.",
-	"rare_elements": "Rare Metals: made from raw resources in Industrial districts.\nUsed by advanced science.",
-}
-
 ## id -> value Label
 var _res_lbls: Dictionary = {}
 ## id -> the cell
@@ -121,8 +112,8 @@ func _add_kardashev_chip() -> void:
 	_kardashev.mouse_filter = Control.MOUSE_FILTER_STOP
 	_kardashev.mouse_entered.connect(func() -> void:
 		TooltipManager.live(func() -> void:
-			var e: Array = Glossary.entry("kardashev")
-			TooltipManager.show_tip("Type %.3f" % kardashev(), String(e[1]) if e.size() > 1 else "")
+			TooltipManager.show_tip(Narrative.ui("civilization.type", {"type": "%.3f" % kardashev()}),
+				Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.civilization.kardashev"))
 			TooltipManager.set_title_icon("planet")))
 	_kardashev.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	$Row.add_child(_kardashev)
@@ -308,12 +299,12 @@ func _bind_chip(cell: ResourceChip) -> void:
 	if id != Economy.ENERGY and id != Economy.POPULATION:
 		# energy: net only; population: available / max — the rest is in the tooltip
 		_rate_lbls[id] = cell.rate_label
-	var title := Economy.display_name(id).to_upper() if id != Economy.RAW else "RAW RESOURCES"
 	cell.mouse_entered.connect(func() -> void:
 		CursorManager.set_state(CursorManager.State.POINTER)
+		var title := Economy.display_name(id).to_upper() if id != Economy.RAW else Narrative.ui("resources.raw").to_upper()
 		if id == Economy.RAW:
 			if _raw_dd == null:
-				TooltipManager.show_tip(title, _description_with_trait(id, "Click to show every raw resource."))
+				TooltipManager.show_tip(title, _description_with_trait(id, Narrative.tooltip("resources.raw")))
 				TooltipManager.set_title_icon(id)
 			return
 		TooltipManager.live(func() -> void: _show_cell_tip(id, title)))   # amounts and rates stay current
@@ -346,22 +337,6 @@ const GOOD_HEX := "8fe39a"
 const BAD_HEX := "e36a6a"
 const DIM_HEX := "8a93b0"
 
-## A cell's description, with its terms opening nested tips (Glossary).
-static func _desc(id: String) -> String:
-	match id:
-		Economy.CREDITS:
-			return "Earned by %s. Spent on districts and buildings." % Glossary.t("commercial", "Commercial districts")
-		Economy.SCIENCE:
-			return "Made by %s. Spent in the %s." % [Glossary.t("science_d", "Science districts"), Glossary.t("upgrade_tree", "Upgrade Tree")]
-		Economy.GOODS:
-			return "Consumer Goods: made from raw minerals in %s. Used by luxury housing and %s." % [
-				Glossary.t("industrial", "Production districts"), Glossary.t("trade", "Trade")]
-		Economy.FUEL:
-			return "Fuel Rods: made from raw minerals in %s. Used by advanced power plants." % Glossary.t("industrial", "Production districts")
-		Economy.RARE:
-			return "Rare Metals: made from raw minerals in %s. Used by advanced science and planet traits." % Glossary.t("industrial", "Production districts")
-	return String(TIPS.get(id, ""))
-
 ## An inline icon for the corner (UIIcons name, tint as hex).
 static func _ic(icon: String, hex: String) -> String:
 	return UIIcons.bb(icon, 11, Color.html(hex))
@@ -375,7 +350,7 @@ static func _c(txt: String, hex: String) -> String:
 ## behind a separator; a deficit and what it does in red at the bottom; the
 ## least important line, "Click to open Trade", small at the very end.
 func _show_cell_tip(id: String, title: String) -> void:
-	var desc := _desc(id)
+	var desc := Narrative.tooltip("resources." + id)
 	var corner := ""
 	var detail := ""
 	var foot := ""
@@ -384,41 +359,36 @@ func _show_cell_tip(id: String, title: String) -> void:
 			var pm: Node = get_node_or_null("/root/ProductionManager")
 			var net: float = pm.get_global_energy() if pm != null else 0.0
 			var sp: Vector2 = pm.get_global_energy_split() if pm != null else Vector2.ZERO
-			desc = "Made by generators, used by buildings. All your worlds share one %s." % Glossary.t("grid", "grid")
 			# icons, not words (playtest 31.10): generators make, buildings use
 			corner = "%s %s   %s %s" % [_ic("bolt", GOOD_HEX), _c("+" + Economy.fmt(sp.x), GOOD_HEX),
 				_ic("factory", BAD_HEX), _c("−" + Economy.fmt(sp.y), BAD_HEX)]
 			detail = _energy_groups_text()
 			# the civilization's type by the power it uses (also its own chip, 12.11)
-			detail += "\n\n%s  [b]Type %s[/b]" % [Glossary.t("kardashev", "Kardashev scale"), "%.3f" % kardashev()]
+			detail += "\n\n" + Narrative.tooltip("resources.type", {"value": "%.3f" % kardashev()})
 			if net < 0.0:
-				detail += "\n\n" + _c("Energy %s: buildings that use energy make %d%% of their output." % [
-					Glossary.t("deficit", "deficit"), int(round(pm.get_energy_ratio() * 100.0))], BAD_HEX)
+				detail += "\n\n" + _c(Narrative.tooltip("resources.energy_short", {"percent": roundi(pm.get_energy_ratio() * 100.0)}), BAD_HEX)
 			detail += _storage_penalty_text()
 		Economy.POPULATION:
 			# one pool for every world: the home world answers for all of them
 			var pd: PlanetData = GameState.get_planet_data(GameState.home_planet_seed)
 			var pp: PlanetProgress = GameState.get_planet(pd.seed) if pd != null else null
-			desc = "People live in %s and go to work as %s. One pool for every world." % [
-				Glossary.t("housing", "housing"), Glossary.t("workers", "workers")]
 			if pd != null and pp != null and pp.is_colonized:
 				var used := Economy.used_population(pd, pp)
 				var mx := Economy.max_population(pd, pp)
 				corner = "%s %s   %s %s" % [_ic("worker", "d9e0ff"), Economy.fmt(used),
 					_ic("population", Economy.color_of(Economy.POPULATION).to_html(false)), Economy.fmt(mx)]
-				detail = _population_groups_text() + "\n" + TooltipCard.total_line("Free", _c(
+				detail = _population_groups_text() + "\n" + TooltipCard.total_line(Narrative.ui("resources.free"), _c(
 					("+" if mx >= used else "−") + Economy.fmt(absi(mx - used)), GOOD_HEX if mx >= used else BAD_HEX)) + _idle_pop_text()
 				var spd := Economy.pop_speed(pd, pp)
 				if spd < 0.999:
-					detail += "\n\n" + _c("Overcrowded: a %s: every cycle on every world makes %d%% of its output." % [
-						Glossary.t("deficit", "deficit"), int(round(spd * 100.0))], BAD_HEX)
+					detail += "\n\n" + _c(Narrative.tooltip("resources.housing_short", {"percent": roundi(spd * 100.0)}), BAD_HEX)
 		_:
 			# a storage cap is worth the corner; a lone stock number is not
 			var cap_id := id if id != Economy.RAW else "ferrite"
 			if Economy.is_capped(id) or id == Economy.RAW:
 				corner = "%s %s %s" % [Economy.fmt(_stock_amount(id)), _ic("warehouse", DIM_HEX), Economy.fmt(Economy.cap(cap_id))]
 			detail = breakdown_text(id)
-			foot = "Click to open Trade"
+			foot = Narrative.tooltip("resources.open_trade")
 	TooltipManager.show_tip(title, _description_with_trait(id, desc))
 	TooltipManager.set_title_icon(id)
 	TooltipManager.set_corner(corner)
@@ -427,25 +397,25 @@ func _show_cell_tip(id: String, title: String) -> void:
 		TooltipManager.set_footer("[font_size=10]%s[/font_size]" % _c(foot, DIM_HEX), "")
 
 static func _description_with_trait(id: String, description: String) -> String:
-	var trait_def := Economy.colony_trait_for(id)
-	if trait_def.is_empty():
+	if Economy.colony_trait_for(id).is_empty():
 		return description
-	return "%s\n\n[b]%s[/b]\n%s" % [description, trait_def["title"], trait_def["effect"]]
+	var key := "colony_trait." + GameState.colony_trait
+	return "%s\n\n[b]%s[/b]\n%s" % [description, Narrative.ui(key + ".title"), Narrative.tooltip(key)]
 
 static func _storage_penalty_text() -> String:
 	var id := Economy.over_capacity_resource()
 	if id.is_empty():
 		return ""
 	var percent := roundi(Economy.STORAGE_OVER_CAPACITY_PENALTY * 100.0)
-	return "\n\n" + _c("The %s stock exceeds storage capacity. Production is down %d%%." % [
-		Economy.display_name(id), percent], BAD_HEX)
+	return "\n\n" + _c(Narrative.tooltip("resources.storage_penalty", {
+		"resource": Economy.display_name(id), "percent": percent}), BAD_HEX)
 
 ## "+24  Market" lines of a resource per colony month, largest first, then the net (all worlds).
 static func breakdown_text(id: String) -> String:
 	var parts: Dictionary = ProductionManager.resource_breakdowns().get(id, {})
 	var keys: Array = parts.keys()
 	keys.sort_custom(func(a, b) -> bool: return absf(float(parts[a])) > absf(float(parts[b])))
-	var lines: Array[String] = [_c("Per month, all worlds", DIM_HEX)]
+	var lines: Array[String] = [_c(Narrative.tooltip("resources.all_worlds"), DIM_HEX)]
 	var net := 0.0
 	for k in keys:
 		var v := float(parts[k]) * GameState.MONTH_SEC
@@ -456,11 +426,12 @@ static func breakdown_text(id: String) -> String:
 			var nm := Glossary.t("src:%s|%s" % [id, k], String(k)) if units.size() > 1 else String(k)
 			lines.append("%s  %s" % [_c(("+" if v >= 0.0 else "−") + Economy.fmt(absf(v)), GOOD_HEX if v >= 0.0 else BAD_HEX), nm])
 	if keys.size() > 10:
-		lines.append(_c("… and %d more" % (keys.size() - 10), DIM_HEX))
+		lines.append(_c(Narrative.tooltip("resources.more", {"count": keys.size() - 10}), DIM_HEX))
 	if keys.is_empty():
-		lines.append(_c("Nothing makes or uses it yet.", DIM_HEX))
+		lines.append(_c(Narrative.tooltip("resources.no_activity"), DIM_HEX))
 	else:
-		lines.append(TooltipCard.total_line("Net", _c(("+" if net >= 0.0 else "−") + Economy.fmt(absf(net)) + " /mo", GOOD_HEX if net >= 0.0 else BAD_HEX)))
+		lines.append(TooltipCard.total_line(Narrative.ui("resources.net"), _c(("+" if net >= 0.0 else "−") +
+			Narrative.ui("resources.monthly", {"amount": Economy.fmt(absf(net))}), GOOD_HEX if net >= 0.0 else BAD_HEX)))
 	return "\n".join(lines) + _storage_penalty_text()
 
 ## Group lines "+32 Solar Arrays" (largest first), each opening its units in a
@@ -496,15 +467,15 @@ func _energy_groups_text() -> String:
 	var fmt := func(v: float) -> String: return BuildingDef._num(snappedf(v, 0.1))
 	var groups: Dictionary = ProductionManager.energy_sources()
 	if groups.is_empty():
-		return _c("Nothing makes or uses energy yet.", DIM_HEX)
+		return _c(Narrative.tooltip("resources.no_activity"), DIM_HEX)
 	var lines := _group_lines("energy", groups, fmt)
 	var net := 0.0
 	for g: String in groups:
 		for u: String in groups[g]:
 			net += float(groups[g][u])
 	var worlds := _energy_breakdown_text()
-	Glossary.put("grp:energy:worlds", "Worlds", worlds)
-	lines.append(TooltipCard.total_line(Glossary.t("grp:energy:worlds", "Net"),
+	Glossary.put("grp:energy:worlds", Narrative.ui("resources.worlds"), worlds)
+	lines.append(TooltipCard.total_line(Glossary.t("grp:energy:worlds", Narrative.ui("resources.net")),
 		_c(("+" if net >= 0.0 else "−") + String(fmt.call(absf(net))), GOOD_HEX if net >= 0.0 else BAD_HEX)))
 	return "\n".join(lines)
 

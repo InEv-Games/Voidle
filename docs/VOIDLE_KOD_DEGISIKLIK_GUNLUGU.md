@@ -381,6 +381,49 @@ Başlangıç commit'i `8282c3f`. Godot ve oyun testleri çalıştırılmadı.
 - Oyun sırasında minör olaylar mevcut diyalog panelinde zamanı durdurur. Minör ve majör kararlar açıklamadan sonra ayrıca Continue istemeden seçenekleri açar. Notifications paneli açıkken olay sahnesi sırasını bekler.
 - `Inbox.gd` kart yenilendiğinde veya kapandığında sırada kalan boyutlandırma ve odak işini iptal eder. Böylece `_fit_card` serbest bırakılmış bir kontrolle çağrılmaz.
 
+## 28 Kasım 2026
+
+### Narrative açılış taslağı
+
+- Açılış, danışman seçimine kadarki öğretici ve Lazarus arşivi `resources/narrative/story_scenes.csv` içine İngilizce ve Türkçe yazıldı. Mevcut sahne kimlikleri ve İngilizce replikler korundu. Yeni satırlarda sahne sırası, tetikleyici ve çeviri bağlamı bulunur.
+- İletişim İstasyonu'ndan gelen ilk haberin başlığı ve ayrıntısı ortak `resources/narrative/news.csv` dosyasına yazıldı. Yeni sahne ve haber satırları bu aşamada yazım taslağıdır. Oyun bağlantıları içerik onayından sonraki uygulama dilimine aittir.
+
+### Öğreticinin kalan kısmı ve Bolo
+
+- Ortak sahne CSV'sine danışman seçiminden ücretli Bolo devrine kadarki öğretici, ilk kazının iki sonucu ve Bolo'nun kazı ile uzay limanı tanışma yolları eklendi. Konut artışında gemiden gelen yeni gruplar, gerçek nüfus ve enerji durumu, Wind Turbine ve Solar Matrix dalları ayrı satırlarda.
+- Aynı olaylara bağlı News, Notifications ve seçim tooltip'i metinleri kendi ortak CSV'lerine yazıldı. Kazı ödülleri, Ferrite taşması ve devir bedeli metinlere güncel oyun değerleriyle aktarılacak. Bu geçiş yazım ve çeviri taslağıdır.
+
+### İlk Narrative diliminin oyun bağlantıları
+
+- `Narrative.gd` ortak sahne, haber, bildirim ve tooltip CSV'lerini okur. Oyundaki bu geçiş `text_en` sütununu kullanır. `text_tr` çeviri sütunudur. Kaynak miktarları ve atama ücreti gösterim anında oyun verilerinden gelir.
+- `ColonyTutorial.gd` yeni açılışı ilk kamera adımından önce bir kez oynatır ve öğreticideki 46 adımı sahne CSV'sinden okur. Yardımlı yerleşim, nüfus ve enerji durumu, seçilen danışman, Wind Turbine ve Solar Matrix dalları mevcut oyun koşullarına bağlıdır. Gemi arşivi, ilk haber, Ferrite taşması ve kazı bildirimleri de mevcut ekranlarına bağlandı.
+- `StoryDialog.gd` The Toppled Stones'un mevcut VSM düğümlerinde CSV metni, seçim etiketi ve gerçek ek ödülü gösterir. Ödül ve kayıt bayraklarını VSM'in mevcut eylemleri işler. İlk kazı sonucu kaydedilir ve kapanmamış Bolo tanışması devamda yeniden açılabilir.
+- Bolo'nun kazı ve uzay limanı görüşmeleri ortak sahne CSV'sinden ilerler. Oyuncu seçimleri `YOU` etiketiyle kayda düşer. Öğreticide Bolo'nun atanması mevcut onay panelini açar ve ücret mevcut Government atama işlemiyle ödenir.
+
+Godot çalıştırılmadı.
+
+### Bolo'dan sonra yüzey kazıları ve Ay sinyali
+
+- The Trader's Cache, The Compass Bearer, The Ledger Vault ve The Pale Line için ortak sahne CSV'sine iki dilde metin ve seçimler eklendi. Bronz satışı alıcı seçeneğini açıyor, sandığın durumu Bolo'nun sonraki repliğini değiştiriyor ve The Pale Line ilk kazının kararına göre farklı bir kaynak kullanıyor. Ledger Vault'un taş işaretleri iki dalda da erişilebilir.
+- Bolo'nun yüzeye çıkma teklifi, kabul ve erteleme replikleri, Ay sinyalinin Türkçe metni ve The Pale Line'a bağlı ek replik aynı CSV'ye yazıldı. Haber, bildirim ve seçim sonuçları mevcut ortak CSV'lere eklendi. Bu bölüm yazım taslağıdır.
+
+### Demo anlatısı, koloni olayları ve çeviri
+
+- `StoryDialog.gd` yüzey ve Ay kazılarındaki mevcut VSM düğümlerini `story_scenes.csv` satırlarına bağlar. VSM seçim koşulları ve ödülleri yürütmeye devam eder. Bolo'nun teklifi kabul edilene kadar Agents'ta kalır. The Pale Line ölçümü, Ay sinyali sahnesine koşullu bir replik ekler. Burkai, sefer brifingi, gezegen varışı ve demo kapanışı İngilizce ve Türkçe okunabilir.
+- `colony_events.csv` 100 minör ve 20 majör olay içerir. Dört danışmanın giriş ve dönüş varyantları `colony_event_advisors.csv` dosyasındadır. Oynanan olaylar kayıt içinde tekrar seçilmez. Majörlerde seçimin etkisi 24 ila 48 ay sonra takip sahnesinde görülür. Çevrimdışı minör olayın ödülü ve danışmanı kaydedilir. Majör olay kararı dönüşte açılır.
+- `trade_events.csv` on geçici piyasa olayı içerir. İlk bekleme 12 ila 24 koloni ayı, sonraki ara etkinin bitiminden sonra 12 ila 30 aydır. Piyasa etkisi fiyat hesabına katılır ve Trade tooltip'inde sebebiyle birlikte gösterilir. Haber metinleri tek `news.csv` dosyasındadır. Basın yardımcısı, uygun kamu haberlerine adıyla eklenir.
+- Agents ekranı, danışmanın her 50 birikmiş hizmet yılı için kişisel bir konuşma açar. Toplam 40 sahne vardır. Konuşmalar ve hizmet süreleri kayıtla tutulur. Eski kayıtlarda izlenmemiş hizmet süreleri yeniden hesaplanmaz.
+- Ayarlar İngilizce ve Türkçe dil seçimi sunar. Haberler, ana bildirimler, başlangıç ve bitiş metinleri, kazı seçimleri, bina ve araştırma açıklamaları ortak CSV'lerden okunur. Oyun içi tekrar eden uyarılar, koşul sona erip geri geldiğinde yeniden görünür. Eski arayüzlerde kod içinde kalan bazı yardımcı metinler İngilizce kalabilir. Godot çalıştırılmadı. Son öğretici turu bu değişikliğe dahil edilmedi.
+
+### Narrative metinlerinin tek kaynağa taşınması
+
+Başlangıç commit'i `f4f8e2a`.
+
+- `Narrative.play()` açılış, gemi arşivi, danışman ve sefer repliklerini ortak sahne tablosundan okur. Eski anlatı kaynakları ve bunları üreten araç kaldırıldı. Eski kayıtların sahne kimlikleri korundu.
+- Yüzeydeki beş kazı ve Ay'daki dört kazının replikleri, seçim etiketleri ve özetleri `story_scenes.csv` üzerinden gösterilir. Kazı grafiklerinde seçim koşulları, ödüller, bağlantılar ve kayıt bayrakları korunur.
+- `BuildingDef`, `DistrictDef`, `SkillTree` ve `CompanionDef` artık oyuncuya gösterilen metinleri CSV'den alır. Öğretici, Trade, kaynak tooltip'leri ve eski kayıtların kullandığı bildirimler de ilgili tablolara bağlandı. Ödül ve ücret bilgileri oyun verilerinden okunur.
+- CSV biçimi ve metin anahtarları kaynak dosyalarından kontrol edildi. Godot çalıştırılmadı. Son öğretici turu bekliyor.
+
 ## Başka bir AI ile kod incelemesi
 
 Repo kökünde ilk komut dalı ve çalışma ağacını, ayrı `git diff` komutları ise değişiklik gruplarının başlangıç commit’ine göre güncel farklarını gösterir. Bu dosyalarda yeni işler başladıysa inceleme çıktısı onları da kapsar.

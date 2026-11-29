@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "cavern_refinery"
-display_name = "Cavern Refinery"
-description = "Refines Moonstone into Goods, Fuel and Rare Elements in a lunar Production District."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([6])
 surface_only = true

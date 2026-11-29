@@ -8,7 +8,6 @@ script = ExtResource("1_3wnhh")
 site_id = "vesyn_toppled_stones"
 ruin_id = "vesyn_buried_hall"
 display_name = "The Toppled Stones"
-teaser = "Surveyors report a buried chamber under the Old Ruins."
 cost = {
 "credits": 300.0
 }

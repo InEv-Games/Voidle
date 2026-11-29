@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "volcanic_mine"
-display_name = "Volcanic Mine"
-description = "Uses volcanic heat to process Ferrite into Fuel. Must stand on a Volcanic Field."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 200.0

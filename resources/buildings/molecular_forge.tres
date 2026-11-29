@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "molecular_forge"
-display_name = "Rare Metal Forge"
-description = "Extracts Rare Metals from Ferrite."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 1800.0

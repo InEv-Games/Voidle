@@ -1,0 +1,63 @@
+event_id,text_id,part,speaker,text_en,text_tr,trigger,context
+course:population,notice.course.population.title,title,,Housing shortage slows production,Konut açığı üretimi yavaşlatıyor,course_population_shortage,İlk nüfus uyarısı ve üretim etkisi tek başlıktadır.
+course:population,notice.course.population.body,body,,Open Residential and add housing so more people can work.,Daha fazla kişinin çalışabilmesi için Residential'ı aç ve konut ekle.,course_population_shortage,Tıklama Residential District'i açar.
+course:housing_slot,notice.course.housing_slot.title,title,,Empty building slots in Residential,Residential'da boş bina yuvaları,course_housing_slot_open,Konut açığı olmasa da doğru eyleme götürür.
+course:housing_slot,notice.course.housing_slot.body,body,,Open the district to build more homes.,Yeni konut kurmak için district'i aç.,course_housing_slot_open,Tıklama Residential District'i açar.
+course:energy,notice.course.energy.title,title,,Energy demand exceeds supply,Enerji talebi üretimi aştı,course_grid_deficit,Güncel enerji açığı varsa çıkar.
+course:energy,notice.course.energy.body,body,,Open the Energy District and add Solar Arrays.,Energy District'i aç ve Solar Array ekle.,course_grid_deficit,Tıklama Energy District'i açar.
+course:energy_slot,notice.course.energy_slot.title,title,,Empty building slots in Energy,Energy District'te boş bina yuvaları,course_energy_slot_open,Enerji açığı olmasa da inşa yuvalarını gösterir.
+course:energy_slot,notice.course.energy_slot.body,body,,Open the Energy District to fill its slots with Solar Arrays.,Boş yuvalara Solar Array kurmak için Energy District'i aç.,course_energy_slot_open,Tıklama Energy District'i açar.
+course:city_slot,notice.course.city_slot.title,title,,The City has room for another district,City'de bir district için daha yer var,course_city_slot_open,Başlangıç City'sinde son district yuvası.
+course:city_slot,notice.course.city_slot.body,body,,Open the City to place a Commercial District.,Bir Commercial District kurmak için City'yi aç.,course_city_slot_open,Tıklama City panelini açar.
+vesyn_toppled_stones,notice.toppled_stones.start.title,title,,The Toppled Stones,The Toppled Stones,course:dig,Kazı başlamadan önce siteye götüren bildirim.
+vesyn_toppled_stones,notice.toppled_stones.start.body,body,,Open the marked site to send the excavation crew down the stairs.,Kazı ekibini merdivenlerden aşağı göndermek için işaretli sahayı aç.,course:dig,Tıklama kazı kartını açar.
+vesyn_toppled_stones,notice.toppled_stones.ready.title,title,,The Toppled Stones report is ready,The Toppled Stones raporu hazır,course:dig_result,Sonuç hazır olduğunda çıkacak bildirim.
+vesyn_toppled_stones,notice.toppled_stones.ready.body,body,,Open the site to read the report and decide what to do with the bronze instruments.,Raporu okumak ve bronz aletler hakkında karar vermek için sahayı aç.,course:dig_result,Tıklama kazı sonuç kartını açar.
+bolo_surface_invitation,notice.bolo_surface_invitation.title,title,,Bolo has news from below,Bolo'nun yeraltından haberi var,bolo_invitation_ready,Beş yüzey kazısı bitti ve Bolo'yla tanışıldı. Tıklama Agents'ı açar.
+bolo_surface_invitation,notice.bolo_surface_invitation.body,body,,Open Agents to hear what Bolo's people decided after reading the surveys.,Bolo'nun halkının etüt raporlarını okuduktan sonra aldığı kararı duymak için Agents'ı aç.,bolo_invitation_ready,Davetin kendisi açık kalır. Oyuncu kararı isterse erteler.
+bolo_lunar_signal,notice.bolo_lunar_signal.title,title,,Trace Bolo's signal,Bolo'nun sinyalini izle,bolo_lunar_signal_open,Bolo'nun iki tanışma yolundan biri tamamlandığında.
+bolo_lunar_signal,notice.bolo_lunar_signal.body,body,,Listen to Bolo's comparison of the two recordings. Her receiver has placed the source on the Moon.,Bolo'nun iki kaydı nasıl karşılaştırdığını dinle. Alıcısı kaynağın Ay'da olduğunu gösteriyor.,bolo_lunar_signal_open,Yüzeydeki beş kazıyı bitirme şartı yoktur.
+meet_burkai,notice.meet_burkai.title,title,,Someone waits at the crater,Kraterde biri bekliyor,meet_burkai,
+meet_burkai,notice.meet_burkai.body,body,,Return to The Rim Echo to speak to the figure at the rim.,Kraterin kenarındaki kişiyle konuşmak için The Rim Echo’ya dön.,meet_burkai,
+expedition_briefing,notice.expedition_briefing.title,title,,Read the expedition briefing,Sefer brifingini oku,expedition_briefing,
+expedition_briefing,notice.expedition_briefing.body,body,,Flight Control explains what the rocket to the next world will carry.,Uçuş Kontrolü yeni dünyaya giden roketin görevini açıklıyor.,expedition_briefing,
+energy_short,notice.energy_short.title,title,,Energy is short,Enerji açığı var,energy_short,
+energy_short,notice.energy_short.body,body,,"Buildings use more than the grid makes, so output drops. Build an Energy District or a power building.",Binalar şebekenin ürettiğinden fazla enerji kullanıyor. Üretim düştü. Bir Energy District veya enerji binası kur.,energy_short,
+housing_full,notice.housing_full.title,title,,Housing is full,Konutlar dolu,housing_full,
+housing_full,notice.housing_full.body,body,,Every home is taken. New buildings will lack workers. Build homes in a Residential District.,Bütün konutlar dolu. Yeni binalara işçi kalmayacak. Bir Residential District’e konut ekle.,housing_full,
+storage_full,notice.storage_full.title,title,,Storage is full,Depo dolu,storage_full,
+storage_full,notice.storage_full.body,body,,"Use the resource, sell it in Trade or build a Warehouse so the next batch fits.","Sonraki partiye yer açmak için kaynağı kullan, Trade’de sat veya Warehouse kur.",storage_full,
+dig_available,notice.dig_available.title,title,,Excavation at {site},{site} kazısı,dig_available,
+dig_available,notice.dig_available.body,body,,Open the site on {world} to start work.,Kazıya başlamak için {world} üzerindeki alanı aç.,dig_available,
+dig_ready,notice.dig_ready.title,title,,{site} is ready,{site} hazır,dig_ready,
+dig_ready,notice.dig_ready.body,body,,The crews have returned. Open their report.,Ekipler döndü. Raporlarını aç.,dig_ready,
+moon_scan,notice.moon_scan.title,title,,Scan the Moon,Ay’ı tara,moon_scan,
+moon_scan,notice.moon_scan.body,body,,"Scan the surface while the lander is in orbit, then pick a landing site.","İniş aracı yörüngedeyken yüzeyi tara, ardından iniş yerini seç.",moon_scan,
+moon_land,notice.moon_land.title,title,,Pick the Moon landing site,Ay’a iniş yerini seç,moon_land,
+moon_land,notice.moon_land.body,body,,The lander waits in orbit for a site for the first City.,İniş aracı ilk şehrin yeri seçilene kadar yörüngede bekliyor.,moon_land,
+lunar_lander,notice.lunar_lander.title,title,,Prepare the lunar lander,Ay iniş aracını hazırla,lunar_lander,
+lunar_lander,notice.lunar_lander.body,body,,Open the Moon and prepare the lander at the Spaceport.,Ay’ı aç ve Spaceport’tan iniş aracını hazırla.,lunar_lander,
+rocket_launch,notice.rocket_launch.title,title,,Launch the rocket,Roketi fırlat,rocket_launch,
+rocket_launch,notice.rocket_launch.body,body,,The Spaceport can build the rocket to the next world.,"Spaceport, bir sonraki dünyaya gidecek roketi yapabilir.",rocket_launch,
+rocket_target,notice.rocket_target.title,title,,Pick the rocket destination,Roketin hedefini seç,rocket_target,
+rocket_target,notice.rocket_target.body,body,,Open the Local System view and choose a planet marked with a ring.,Yerel Sistem görünümünü aç ve halkayla işaretlenmiş bir gezegen seç.,rocket_target,
+final_rocket,notice.final_rocket.title,title,,Final rocket,Son roket,final_rocket,
+final_rocket,notice.final_rocket.body,body,,Mined on the Moon {mined} / 100. Next step {next}.,Ay’da çıkarılan {mined} / 100. Sonraki adım {next}.,final_rocket,
+storage_over_capacity,notice.storage_over_capacity.title,title,,Stock exceeds storage capacity,Stok depo kapasitesini aştı,storage_over_capacity,
+storage_over_capacity,notice.storage_over_capacity.body,body,,"{resource} exceeds its storage limit. Production is down {percent}%. Use or sell the surplus, or add storage.","{resource} stoğu depo sınırını aştı. Üretim %{percent} düştü. Fazlayı kullan, sat veya depo kapasitesini artır.",storage_over_capacity,
+guide_city,notice.legacy.guide_city.title,title,,Found your first City,İlk şehrini kur,guide_city,
+guide_district,notice.legacy.guide_district.title,title,,Place a Residential District,Residential District kur,guide_district,
+guide_building,notice.legacy.guide_building.title,title,,Build the first homes,İlk konutları yap,guide_building,
+guide_commerce,notice.legacy.guide_commerce.title,title,,Open a Market,Market aç,guide_commerce,
+guide_energy,notice.legacy.guide_energy.title,title,,Power the City,Şehre elektrik ver,guide_energy,
+guide_science,notice.legacy.guide_science.title,title,,Start the research,Araştırmaya başla,guide_science,
+guide_research,notice.legacy.guide_research.title,title,,Research Mining Operations,Mining Operations’ı araştır,guide_research,
+guide_production,notice.legacy.guide_production.title,title,,Start mining,Maden çıkarmaya başla,guide_production,
+guide_trade,notice.legacy.guide_trade.title,title,,Open Trade,Trade’i aç,guide_trade,
+guide_done,notice.legacy.guide_done.title,title,,Continue developing your City,Şehrini geliştirmeye devam et,guide_done,
+ship_record,notice.ship_record.title,title,,Read the ship record,Gemi kaydını oku,ship_record,
+ship_record,notice.ship_record.body,body,,I-330's log of how the ship came to land here.,I-330’un buraya nasıl indiğini anlatan gemi kaydı.,ship_record,
+first_ruin,notice.first_ruin.title,title,,The Toppled Stones,The Toppled Stones,first_ruin,
+first_ruin,notice.first_ruin.body,body,,Surveyors found a ruin near the City. Open it to start an excavation.,Etüt ekibi şehrin yakınında bir kalıntı buldu. Kazıya başlamak için alanı aç.,first_ruin,
+agent_joins,notice.agent_joins.title,title,,{agent} joins your Agents,{agent} ajanlarına katıldı,agent_joins,
+agent_joins,notice.agent_joins.body,body,,Open Agents to see their profile.,Profilini görmek için Agents panelini aç.,agent_joins,

@@ -45,7 +45,8 @@ func _ready() -> void:
 ## Posts (or refreshes) a row. `act`: {"loc": {…}} the camera there; {"story":
 ## "record" | "ruin"}; {"site": id}; {"companions": true}; {"tree": true};
 ## {"rocket": true} (start it); {} only to read.
-func post(id: String, kind: String, icon: String, title: String, text := "", act := {}) -> void:
+func post(id: String, kind: String, icon: String, title: String, text := "", act := {},
+		event_id := "", tokens: Dictionary = {}) -> void:
 	if title == "":
 		return
 	if id == "":
@@ -53,12 +54,36 @@ func post(id: String, kind: String, icon: String, title: String, text := "", act
 		id = "e%d_%d" % [int(GameState.play_seconds), _serial]
 	remove(id, false)
 	entries.push_front({"id": id, "kind": kind, "icon": icon, "title": title, "text": text, "act": act,
-		"at": GameState.play_seconds})
+		"at": GameState.play_seconds, "event_id": event_id, "tokens": tokens})
 	GameState.story_flags.erase("inbox_x:" + id)
 	GameState.story_flags.erase("inbox_seen:" + id)
 	while entries.size() > MAX:
 		entries.pop_back()
 	_changed()
+
+func post_story(id: String, event_id: String, icon: String, act: Dictionary, tokens: Dictionary = {}) -> void:
+	post(id, "story", icon, _notice(event_id, "title", tokens), _notice(event_id, "body", tokens), act, event_id, tokens)
+
+func _localized_row(row: Dictionary) -> Dictionary:
+	var event_id := String(row.get("event_id", ""))
+	var tokens: Dictionary = row.get("tokens", {})
+	if event_id.is_empty():
+		var id := String(row["id"])
+		match id:
+			"story:record": event_id = "ship_record"
+			"story:ruin": event_id = "first_ruin"
+			"story:bolo": event_id = "bolo_surface_invitation"
+		if id.begins_with("story:agent:"):
+			var agent := CompanionDef.find(id.trim_prefix("story:agent:"))
+			if agent != null:
+				event_id = "agent_joins"
+				tokens = {"agent": agent.display_name}
+	if event_id.is_empty():
+		return row
+	var copy := row.duplicate()
+	copy["title"] = _notice(event_id, "title", tokens)
+	copy["text"] = _notice(event_id, "body", tokens)
+	return copy
 
 func remove(id: String, emit := true) -> void:
 	for i in range(entries.size() - 1, -1, -1):
@@ -82,20 +107,24 @@ func items() -> Array:
 			if site != null:
 				match Excavations.stage(site):
 					Excavations.Stage.IDLE:
-						tutorial_items.append(_row("course:dig", "dig", "explore", "The Toppled Stones",
-							"Open the site to start the excavation.", {"site": site.site_id}))
+						tutorial_items.append(_course_dig_row("course:dig", "start", site.site_id))
 					Excavations.Stage.READY:
-						tutorial_items.append(_row("course:dig_ready", "dig", "explore", "The Toppled Stones is ready",
-							"Return to the site to see what the crew found.", {"site": site.site_id}))
+						tutorial_items.append(_course_dig_row("course:dig_ready", "ready", site.site_id))
 		return tutorial_items
 	var out: Array = []
 	for e: Dictionary in _live + entries:
 		if not GameState.story_flags.has("inbox_x:" + String(e["id"])):
-			out.append(e)
+			out.append(_localized_row(e))
 	var order := ["dig", "expedition", "task", "story", "warn"]
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return order.find(a["kind"]) < order.find(b["kind"]))
 	return out
+
+static func _course_dig_row(id: String, phase: String, site_id: String) -> Dictionary:
+	var key := "notice.toppled_stones." + phase
+	return _row(id, "dig", "explore",
+		Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, key + ".title", {}, "The Toppled Stones"),
+		Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, key + ".body"), {"site": site_id})
 
 func unread() -> int:
 	var n := 0
@@ -147,8 +176,9 @@ func activate(e: Dictionary) -> void:
 		HUDManager.press_shortcut("tree")
 	elif act.has("rocket"):
 		if host != null:
-			ConfirmPanel.ask(host, "Launch the rocket?", "It is built at the Spaceport, then you pick where it flies.\n\nCost  %s"
-				% Economy.cost_text(GameState.ROCKET_COST), "LAUNCH", func() -> void:
+			ConfirmPanel.ask(host, Narrative.ui("inbox.launch_title"),
+				Narrative.ui("inbox.launch_body", {"cost": Economy.cost_text(GameState.ROCKET_COST)}),
+				Narrative.ui("button.launch"), func() -> void:
 					if not GameState.start_rocket():
 						AudioManager.play("error"))
 	changed.emit()
@@ -168,6 +198,7 @@ func _changed() -> void:
 ## A new unread row plays the notification sound (revision 12.11: they went
 ## unnoticed). The rows a game loads with don't: the first look only notes them.
 const PING_EVENT := "ui/notification"
+const WARNING_IDS := ["warn:energy", "warn:housing", "warn:storage", "warn:over_capacity"]
 var _pinged := {}   # ids already heard (or there at load)
 var _primed := false
 func _ping_if_new() -> void:
@@ -213,9 +244,14 @@ func _process(delta: float) -> void:
 	_add_task(live)
 	_add_story(live)
 	_add_warnings(live)
+	for warning_id: String in WARNING_IDS:
+		if not live.any(func(row: Dictionary) -> bool: return row["id"] == warning_id):
+			GameState.story_flags.erase("inbox_x:" + warning_id)
+			GameState.story_flags.erase("inbox_seen:" + warning_id)
+			_pinged.erase(warning_id)
 	var sig := ""
 	for e: Dictionary in live:
-		sig += String(e["id"]) + "|" + String(e["title"]) + ";"
+		sig += String(e["id"]) + "|" + String(e["title"]) + "|" + String(e["text"]) + ";"
 	_live = live
 	if sig != _sig:
 		_sig = sig
@@ -257,11 +293,11 @@ func _add_digs(out: Array) -> void:
 				# the first ruin is offered once, by its story row (12.11: both showed)
 				if s.site_id == Guide.FIRST_RUIN and not Narrative.has_played("first_ruin_signal"):
 					continue
-				out.append(_row("dig:%s:idle" % s.site_id, "dig", "explore", "Excavation: %s" % s.display_name,
-					"On %s. Open it to start the dig." % pd.planet_name, {"site": s.site_id}))
+				out.append(_row("dig:%s:idle" % s.site_id, "dig", "explore", _notice("dig_available", "title", {"site": s.display_name}),
+					_notice("dig_available", "body", {"world": pd.planet_name}), {"site": s.site_id}))
 			Excavations.Stage.READY:
-				out.append(_row("dig:%s:ready" % s.site_id, "dig", "explore", "%s is ready" % s.display_name,
-					"Your crews are waiting: see what they found.", {"site": s.site_id}))
+				out.append(_row("dig:%s:ready" % s.site_id, "dig", "explore", _notice("dig_ready", "title", {"site": s.display_name}),
+					_notice("dig_ready", "body"), {"site": s.site_id}))
 
 func _add_expeditions(out: Array) -> void:
 	var moon := GameState.home_moon()
@@ -276,23 +312,23 @@ func _add_expeditions(out: Array) -> void:
 		if mp != null and no_city:
 			if mp.lander_state == 1:
 				if not GameState.is_scanned(moon.seed):
-					out.append(_row("exp:moon_scan", "expedition", "rocket", "Scan the Moon",
-						"The lander is in lunar orbit: scan the surface (free), then pick where it lands.",
+					out.append(_row("exp:moon_scan", "expedition", "rocket", _notice("moon_scan", "title"),
+						_notice("moon_scan", "body"),
 						{"loc": {"seed": moon.seed, "lander": true}}))
 				else:
-					out.append(_row("exp:moon_land", "expedition", "rocket", "Pick the Moon's landing site",
-						"The lander waits in orbit for a site for the first City.", {"loc": {"seed": moon.seed, "lander": true}}))
+					out.append(_row("exp:moon_land", "expedition", "rocket", _notice("moon_land", "title"),
+						_notice("moon_land", "body"), {"loc": {"seed": moon.seed, "lander": true}}))
 			elif not mp.is_colonized and GameState.moon_colonize_block(moon.seed) == "":
-				out.append(_row("exp:lander", "expedition", "rocket", "Prepare the lunar lander",
-					"Everything is ready at the Spaceport: open the Moon and prepare the lander.", {"loc": {"seed": moon.seed}}))
+				out.append(_row("exp:lander", "expedition", "rocket", _notice("lunar_lander", "title"),
+					_notice("lunar_lander", "body"), {"loc": {"seed": moon.seed}}))
 	var rst := GameState.expedition_state("rocket")
 	if rst == "" and GameState.rocket_block() == "":
-		out.append(_row("exp:rocket", "expedition", "rocket", "Launch the rocket",
-			"The Spaceport can build the rocket to the next world.", {"rocket": true}))
+		out.append(_row("exp:rocket", "expedition", "rocket", _notice("rocket_launch", "title"),
+			_notice("rocket_launch", "body"), {"rocket": true}))
 	elif (rst == "preparing" or rst == "ready") \
 			and GameState.rocket_target_block(int(GameState.expedition("rocket").get("target_seed", -1))) != "":
-		out.append(_row("exp:rocket_target", "expedition", "rocket", "Pick the rocket's target",
-			"In the star system view, click a ringed planet to send the rocket there.", {"loc": {"solar": true}}))
+		out.append(_row("exp:rocket_target", "expedition", "rocket", _notice("rocket_target", "title"),
+			_notice("rocket_target", "body"), {"loc": {"solar": true}}))
 
 ## The final rocket's current prerequisite, when it still needs one.
 func _add_task(out: Array) -> void:
@@ -305,8 +341,8 @@ func _add_task(out: Array) -> void:
 				act = {"tree": true}
 			elif GameState.home_moon() != null and block.find("Moon") >= 0:
 				act = {"loc": {"seed": GameState.home_moon().seed}}
-			out.append(_row("task:final_rocket", "task", "rocket", "Final rocket",
-				"Mined on the Moon: %s / 100.  Next: %s." % [Economy.fmt(minf(GameState.moon_local_moonstone, 100.0)), block], act))
+			out.append(_row("task:final_rocket", "task", "rocket", _notice("final_rocket", "title"),
+				_notice("final_rocket", "body", {"mined": Economy.fmt(minf(GameState.moon_local_moonstone, 100.0)), "next": block}), act))
 
 ## The written scenes the player opens when they like (B13): Bolo's talk
 ## about the Moon's signal, the expedition briefing.
@@ -314,41 +350,63 @@ func _add_story(out: Array) -> void:
 	if GameState.showcase_mode:
 		return
 	if Excavations.lunar_signal_open():
-		out.append(_row("story:lunar_signal", "story", "explore", "Trace Bolo's signal",
-			"Bolo has compared her recording with the chamber's record.", {"story": "lunar_signal"}))
+		out.append(_row("story:lunar_signal", "story", "explore",
+			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.bolo_lunar_signal.title"),
+			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.bolo_lunar_signal.body"), {"story": "lunar_signal"}))
 	# the Rim Echo done in an older save, or its scene left half-way
 	if Excavations.is_done(Excavations.RIM_ECHO) and not Narrative.has_played("meet_burkai") and not Narrative.is_busy():
-		out.append(_row("story:burkai", "story", "explore", "Someone waits at the crater",
-			"The Rim Echo's pulse has company. Go and meet them.", {"story": "burkai"}))
+		out.append(_row("story:burkai", "story", "explore",
+			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.meet_burkai.title"),
+			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.meet_burkai.body"), {"story": "burkai"}))
 	if Excavations.briefing_open():
-		out.append(_row("story:briefing", "story", "rocket", "Read the expedition briefing",
-			"Flight Control on what the rocket to the next world is for.", {"story": "briefing"}))
+		out.append(_row("story:briefing", "story", "rocket",
+			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.expedition_briefing.title"),
+			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.expedition_briefing.body"), {"story": "briefing"}))
 
 func _add_warnings(out: Array) -> void:
+	var pd := GameState.get_planet_data(GameState.home_planet_seed)
 	var esp: Vector2 = ProductionManager.get_global_energy_split()
 	if esp.y > esp.x + 0.001:
-		out.append(_row("warn:energy", "warn", "warning", "Energy is short",
-			"Buildings use more than the grid makes, so output drops. Build an Energy District or a power building."))
-	var pd := GameState.get_planet_data(GameState.home_planet_seed)
+		out.append(_row("warn:energy", "warn", "warning", _notice("energy_short", "title"),
+			_notice("energy_short", "body"), _warning_target(pd, POIData.POIType.ENERGY)))
 	var pp := GameState.get_planet(GameState.home_planet_seed)
 	if pd != null and pp != null and pp.is_colonized:
 		var mx := Economy.max_population(pd, pp)
 		if mx > 0 and Economy.used_population(pd, pp) >= mx:
-			out.append(_row("warn:housing", "warn", "warning", "Housing is full",
-				"Every home is taken: new buildings will lack workers. Build homes in a Residential District."))
+			out.append(_row("warn:housing", "warn", "warning", _notice("housing_full", "title"),
+				_notice("housing_full", "body"), _warning_target(pd, POIData.POIType.RESIDENTIAL)))
+	var over := Economy.over_capacity_resource()
+	if not over.is_empty():
+		out.append(_row("warn:over_capacity", "warn", "warning", _notice("storage_over_capacity", "title"),
+			_notice("storage_over_capacity", "body", {"resource": Economy.display_name(over),
+				"percent": roundi(Economy.STORAGE_OVER_CAPACITY_PENALTY * 100.0)}), _warning_target(pd, POIData.POIType.MINING)))
+		return
 	var full := false
 	for id: String in Economy.PROCESSED:
 		full = full or Economy.is_full(id)
 	for r: Dictionary in Economy.RAW_TABLE:
 		full = full or (Economy.is_mineral_discovered(r["id"]) and Economy.is_full(r["id"]))
 	if full:
-		out.append(_row("warn:storage", "warn", "warning", "Storage is full",
-			"What is made beyond the cap is lost. Build a Warehouse, use it or sell it in Trade."))
+		out.append(_row("warn:storage", "warn", "warning", _notice("storage_full", "title"),
+			_notice("storage_full", "body"), _warning_target(pd, POIData.POIType.MINING)))
+
+func _warning_target(pd: PlanetData, district_type: POIData.POIType) -> Dictionary:
+	if pd == null:
+		return {}
+	var city := ""
+	for poi: POIData in pd.custom_pois:
+		if poi.constructing or poi.is_orbital():
+			continue
+		if poi.poi_type == district_type:
+			return {"loc": {"seed": pd.seed, "label": poi.label}}
+		if city.is_empty() and poi.is_city():
+			city = poi.label
+	return {"loc": {"seed": pd.seed, "label": city}}
+
+func _notice(event_id: String, part: String, tokens: Dictionary = {}) -> String:
+	return Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.%s.%s" % [event_id, part], tokens)
 
 # ── The panel ────────────────────────────────────────────────────────────────
-const SECTION := {"dig": "EXCAVATIONS", "expedition": "EXPEDITIONS", "task": "TASKS", "story": "STORY",
-	"warn": "WARNINGS"}
-
 func is_open() -> bool:
 	return _layer != null and is_instance_valid(_layer)
 
@@ -422,7 +480,7 @@ func _refresh_panel(focus_first := false) -> void:
 	var first: Control = null
 	if list_items.is_empty():
 		var none := Label.new()
-		none.text = "Nothing to do right now."
+		none.text = Narrative.ui("inbox.empty")
 		none.theme_type_variation = &"SubLabel"
 		list.add_child(none)
 	var section := ""
@@ -431,14 +489,14 @@ func _refresh_panel(focus_first := false) -> void:
 		if String(e["kind"]) != section:
 			section = String(e["kind"])
 			var sh := Label.new()
-			sh.text = String(SECTION.get(section, section.to_upper()))
+			sh.text = Narrative.csv_text(Narrative.UI_CSV, "inbox." + section, {}, section.to_upper())
 			sh.theme_type_variation = &"SubLabel"
 			list.add_child(sh)
 		var seen := GameState.story_flags.has("inbox_seen:" + String(e["id"]))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 4)
 		var li := ListItem.create(String(e["title"]).to_upper(), String(e["icon"]),
-			"NEW" if not seen else "", [], String(e["text"]))
+			Narrative.ui("inbox.new") if not seen else "", [], String(e["text"]))
 		li.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		li.pressed.connect(func() -> void:
 			AudioManager.play("click")
@@ -449,7 +507,8 @@ func _refresh_panel(focus_first := false) -> void:
 		row.add_child(li)
 		var x := IconButton.create("", "close", IconButton.Variant.DEFAULT)
 		x.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		x.mouse_entered.connect(func() -> void: TooltipManager.show_tip("Dismiss", "Hide it until it changes.  [X]"))
+		x.mouse_entered.connect(func() -> void:
+			TooltipManager.show_tip(Narrative.ui("inbox.dismiss"), Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.inbox.dismiss")))
 		x.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 		x.pressed.connect(func() -> void:
 			AudioManager.play("click")

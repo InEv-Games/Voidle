@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "orbital_logistics"
-display_name = "Orbital Logistics"
-description = "+20% raw extraction and processed output on the planet below. Adds orbital warehouses."
 allowed_poi_types = Array[int]([6])
 allowed_planet_types = Array[int]([])
 base_cost = 2500.0

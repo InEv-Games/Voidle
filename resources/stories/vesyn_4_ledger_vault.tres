@@ -42,7 +42,6 @@ talker = "Bolo"
 
 [sub_resource type="Resource" id="Resource_kavdo"]
 script = ExtResource("7_ssqyv")
-text = "The bearing passes another ruin. The door has a ledger mark over the lintel. Bring a crew if you want to see what they kept behind it."
 exits = Array[ExtResource("2_f3r3h")]([SubResource("Resource_g7xnb")])
 id = 3
 graph_position = Vector2(460, 80)
@@ -64,7 +63,6 @@ resources = {
 [sub_resource type="Resource" id="Resource_cfqup"]
 script = ExtResource("2_f3r3h")
 target_id = 6
-label = "Open the vault by the book."
 actions = Array[ExtResource("3_ox24b")]([SubResource("Resource_dnw4a")])
 
 [sub_resource type="Resource" id="Resource_6irvo"]
@@ -76,7 +74,6 @@ resources = {
 [sub_resource type="Resource" id="Resource_gvcf6"]
 script = ExtResource("2_f3r3h")
 target_id = 7
-label = "Force it. Time is money."
 actions = Array[ExtResource("3_ox24b")]([SubResource("Resource_6irvo")])
 
 [sub_resource type="Resource" id="Resource_5x1t6"]
@@ -85,7 +82,6 @@ talker = "Bolo"
 
 [sub_resource type="Resource" id="Resource_4h3tk"]
 script = ExtResource("7_ssqyv")
-text = "An accounts office. There is a route number beside each entry. Some of them run straight into the sky."
 exits = Array[ExtResource("2_f3r3h")]([SubResource("Resource_cfqup"), SubResource("Resource_gvcf6")])
 id = 5
 graph_position = Vector2(460, 340)
@@ -97,7 +93,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_63mkx"]
 script = ExtResource("7_ssqyv")
-text = "The lock gives way after two careful days. Inside: sealed stores, still good."
 exits = Array[ExtResource("2_f3r3h")]([SubResource("Resource_8q1b0")])
 id = 6
 graph_position = Vector2(840, 340)
@@ -108,7 +103,6 @@ target_id = 8
 
 [sub_resource type="Resource" id="Resource_egnlk"]
 script = ExtResource("7_ssqyv")
-text = "The door comes off in an hour. Half the ledgers burn; the valuables don't."
 exits = Array[ExtResource("2_f3r3h")]([SubResource("Resource_mtpfa")])
 id = 7
 graph_position = Vector2(840, 580)

@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1")
 building_id = "government_building"
-display_name = "Government Building"
-description = "Opens the Agents roster and lets you appoint an advisor."
 allowed_poi_types = Array[int]([0])
 base_cost = 240.0
 max_per_planet = 1

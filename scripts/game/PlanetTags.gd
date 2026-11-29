@@ -257,8 +257,8 @@ static func choose(planet_seed: int, id: String) -> bool:
 	GameState.tag_offers_changed.emit()
 	GameState.planet_progress_changed.emit(planet_seed)
 	var pd := GameState.get_planet_data(planet_seed)
-	NewsFeed.post("%s is now known for its %s." % [pd.planet_name if pd else "A world", def.display_name], NewsFeed.Kind.EVENT,
-		"%s\n\n%s" % [def.description, effect_bb(id)], def.display_name,
+	NewsFeed.post_story("planet_trait_chosen", {"world": pd.planet_name if pd else Narrative.ui("world.new"), "trait": def.display_name},
+		"%s\n\n%s" % [def.description, effect_bb(id)], def.display_name, false,
 		{"seed": planet_seed})
 	return true
 

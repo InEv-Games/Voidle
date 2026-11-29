@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "helium3_reactor"
-display_name = "Helium-3 Reactor"
-description = "A lunar reactor that uses Moonstone to generate power."
 allowed_poi_types = Array[int]([2])
 allowed_planet_types = Array[int]([6])
 surface_only = true

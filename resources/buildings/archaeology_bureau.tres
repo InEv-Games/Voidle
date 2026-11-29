@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1")
 building_id = "archaeology_bureau"
-display_name = "Archaeology Bureau"
-description = "Coordinates and opens access to excavation sites."
 allowed_poi_types = Array[int]([0])
 base_cost = 300.0
 max_per_planet = 1

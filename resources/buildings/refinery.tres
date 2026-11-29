@@ -5,8 +5,6 @@
 [resource]
 script = ExtResource("1_def")
 building_id = "refinery"
-display_name = "Goods Factory"
-description = "Turns Ferrite into Goods."
 allowed_poi_types = Array[int]([1])
 allowed_planet_types = Array[int]([])
 base_cost = 300.0
