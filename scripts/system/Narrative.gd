@@ -90,7 +90,7 @@ func play(scene_id: String, opts: Dictionary = {}) -> bool:
 		"now": bool(opts.get("now", false)), "lines": lines,
 		"skippable": bool(opts.get("skippable", false)),
 		"incident_damage": opts.get("incident_damage", ""), "plain_choices": opts.get("choices", Callable()),
-		"on_answer": opts.get("on_answer", Callable())}
+		"on_answer": opts.get("on_answer", Callable()), "continue_tip": opts.get("continue_tip", Callable())}
 	if item["now"]:
 		if not _current.is_empty() and not bool(_current["main"]):
 			_end_scene("", true)   # a short line gives way (it stays in the log)
@@ -211,6 +211,10 @@ func _show_plain_line() -> void:
 	var lines: Array = _current["lines"]
 	var l: Array = lines[_line_i]
 	_on_line(String(l[0]), String(l[1]))
+	var tip: Callable = _current.get("continue_tip", Callable())
+	if not _on_comms:
+		var text := String(tip.call()) if _line_i == lines.size() - 1 and tip.is_valid() else ""
+		_panel.set_continue_tip(text)
 	if _line_i == lines.size() - 1 and not _on_comms:
 		_show_plain_choices()
 

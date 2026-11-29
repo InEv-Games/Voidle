@@ -273,7 +273,7 @@ func _build_tree_graph() -> void:
 		if id == "root":
 			fam = Color(0.95, 0.82, 0.40)
 		if tip_zero and not unlocked:
-			border_color = Color(fam.lerp(UIStyle.color(&"text_muted"), 0.45), 0.9)
+			border_color = Color(fam.lerp(UIStyle.color(&"text_muted"), 0.45), 0.85 if id == course_target else 0.44)
 			border_width = 2.0
 		if is_max_level:
 			bg_color = Color(UIStyle.color(&"item_bg").lerp(fam, 0.38), 0.97)
@@ -391,7 +391,7 @@ func _build_tree_graph() -> void:
 
 		# De-saturate color slightly if locked/unpurchasable
 		if not unlocked and (tip_zero or not purchasable):
-			icon_col = icon_col.lerp(Color(0.25, 0.27, 0.32), 0.4)
+			icon_col = icon_col.lerp(Color(0.25, 0.27, 0.32), 0.65 if id != course_target else 0.20)
 		elif purchasable:
 			icon_col = icon_col.lightened(0.1)
 
@@ -920,11 +920,11 @@ func _draw_tip_zero_connections(offset: Vector2) -> void:
 		var fam: Color = LINE_COLORS.get(line, UIStyle.color(&"neutral_stroke"))
 		var active := SkillTree.is_unlocked(String(link["a"])) and SkillTree.is_unlocked(String(link["b"]))
 		var main := style in ["rim", "outline", "crossing"] or line == "exploration"
-		var width := 3.5 if main else 2.0
-		var col := Color(fam, 0.86 if main else 0.52)
+		var width := 2.4 if main else 1.4
+		var col := Color(fam, 0.26 if main else 0.17)
 		if active:
 			col = fam.lightened(0.32)
-			width += 1.5
+			width += 2.2
 		_connections_draw.draw_polyline(link["points"], col, maxf(width, 1.0 / _zoom), true)
 	if _font != null:
 		var font_size := clampi(roundi(12.0 / _zoom), 13, 48)

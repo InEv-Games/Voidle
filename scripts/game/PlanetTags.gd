@@ -144,16 +144,16 @@ static func is_positive(id: String) -> bool:
 
 ## [label, tooltip] of a world's size and atmosphere — always shown, no effect.
 static func size_tag(pd: PlanetData) -> Array:
-	var s := "Small" if pd.planet_size < 0.8 else ("Large" if pd.planet_size > 1.3 else "Medium")
-	return ["%s world" % s, "%s world (size %.2f). Shows how big the globe is; it has no effect on output." % [s, pd.planet_size]]
+	var size := "small" if pd.planet_size < 0.8 else ("large" if pd.planet_size > 1.3 else "medium")
+	return [Narrative.ui("planet.size." + size),
+		Narrative.ui("planet.size.description", {"size": "%.2f" % pd.planet_size})]
 
 static func atmosphere_tag(pd: PlanetData) -> Array:
-	var a := "None"
-	if pd.has_atmosphere:
-		a = "Thin" if pd.atmosphere_density < 0.4 else ("Dense" if pd.atmosphere_density > 0.7 else "Standard")
-	var tip := "No atmosphere: Wind Turbines can't stand here." if a == "None" \
-		else "%s atmosphere (density %.2f). Wind Turbines need one." % [a, pd.atmosphere_density]
-	return ["Atmosphere: %s" % a, tip]
+	if not pd.has_atmosphere:
+		return [Narrative.ui("planet.atmosphere.none"), Narrative.ui("planet.atmosphere.none_description")]
+	var density := "thin" if pd.atmosphere_density < 0.4 else ("dense" if pd.atmosphere_density > 0.7 else "standard")
+	return [Narrative.ui("planet.atmosphere." + density),
+		Narrative.ui("planet.atmosphere.description", {"density": "%.2f" % pd.atmosphere_density})]
 
 # ── Picks ────────────────────────────────────────────────────────────────────
 
@@ -239,6 +239,8 @@ static func rarity_odds(i: int) -> Dictionary:
 
 ## The player takes `id` from the world's first waiting offer.
 static func choose(planet_seed: int, id: String) -> bool:
+	if ColonyTutorial.is_simulation() and (ColonyTutorial.step() != "cradle" or id != CRADLE):
+		return false
 	var k := str(planet_seed)
 	var offers: Array = offers_of(planet_seed).duplicate()
 	var def := TraitDef.find(id)

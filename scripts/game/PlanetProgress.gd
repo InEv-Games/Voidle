@@ -119,7 +119,7 @@ func buildings_in_district(district_label: String) -> Array[Dictionary]:
 	return result
 
 ## Building slots: 3 + 2 per level; the Capital District (a City) holds only a
-## few hand-picked buildings — 1 + 1 per level. Orbit support districts follow
+## few hand-picked buildings, with two additional slots per level. Orbit support districts follow
 ## the normal 3 + 2 per level (§6.1); the Orbit City holds none (an older
 ## save's extra Space Station keeps its single module slot).
 func district_slots(poi: POIData) -> int:
@@ -131,7 +131,7 @@ func district_slots(poi: POIData) -> int:
 		return 0 if d.prefab.is_empty() and d.planet_support.is_empty() else 3 + (lv - 1) * 2
 	var bonus := PlanetTags.planet_count(planet_seed, "district_slots")   # planet traits
 	if poi.is_city():
-		return lv + 1 + bonus
+		return lv * 2 + bonus
 	return 3 + (lv - 1) * 2 + bonus
 
 ## Slots one more level adds to this district.
@@ -139,7 +139,7 @@ static func slots_per_level(poi: POIData) -> int:
 	if poi.is_orbital():
 		var d := DistrictDef.find_by_key(poi.type_tag)
 		return 2 if d != null and not d.is_orbit_city and not d.planet_support.is_empty() else 0
-	return 1 if poi.is_city() else 2
+	return 2
 
 ## Cities a planet may hold: one per planet level (a soft cap the player lifts
 ## by levelling the planet, instead of a hard distance rule).

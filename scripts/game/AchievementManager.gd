@@ -46,6 +46,8 @@ func is_unlocked(id: String) -> bool:
 	return id in _unlocked
 
 func notify_trigger(trigger: AchievementDef.Trigger, context: Variant = null) -> void:
+	if ColonyTutorial.is_simulation():
+		return
 	for def: AchievementDef in _defs:
 		if def.trigger != trigger:
 			continue

@@ -71,8 +71,8 @@ static func _building_entry(bid: String) -> Array:
 	for id: String in b.outputs:
 		flow.append(_res(id, float(b.outputs[id])))
 		stock = stock or (id != Economy.ENERGY and id != Economy.POPULATION)
-	if b.energy_per_tick < 0.0:
-		flow.append(_res(Economy.ENERGY, b.energy_per_tick, "−"))
+	if b.energy_flow() < 0.0:
+		flow.append(_res(Economy.ENERGY, b.energy_flow(), "−"))
 	for id: String in b.inputs:
 		flow.append(_res(id, float(b.inputs[id]), "−"))
 	if not flow.is_empty():

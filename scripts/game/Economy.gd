@@ -177,7 +177,8 @@ static func cap(id: String) -> float:
 	if _cap_cache.has(id):
 		return _cap_cache[id]
 	var key := RAW if is_raw(id) else id
-	var total: float = base_cap(key)
+	var total: float = 20.0 if id == "ferrite" and ColonyTutorial.is_simulation() \
+		and not ColonyTutorial.reached("civilization") else base_cap(key)
 	for pp: PlanetProgress in GameState._planet_progress.values():
 		if not pp.is_colonized:
 			continue
@@ -296,6 +297,8 @@ static func building_materials(def: BuildingDef) -> Dictionary:
 ## unit's repeat price, material: Σ each unit's repeat amount, … }. Materials grow
 ## by the same repeat factor as credits (rounded up to whole units).
 static func building_full_cost(pp: PlanetProgress, def: BuildingDef, district_label: String, count: int = 1) -> Dictionary:
+	if ColonyTutorial.is_simulation() and def.building_id == "refinery":
+		return {CREDITS: 273.0 * count, "ferrite": 55.0 * count}
 	var c: BalanceConfig = Balance.cfg
 	var owned := 0
 	if pp != null:
@@ -430,12 +433,16 @@ static func district_pop_cost(poi: POIData, level: int, pd: PlanetData = null) -
 	if not poi.is_city():
 		cost = district_found_pop(district_index(pd, poi)) if pd != null else district_found_pop(0)
 	for l in range(1, level):
-		cost += level_up_pop(l)
+		cost += level_up_pop_for(poi, l)
 	return cost
 
 ## Population a specific district's next level costs (0 for Residential).
 static func level_up_pop_for(poi: POIData, level: int) -> int:
-	return 0 if poi.poi_type == POIData.POIType.RESIDENTIAL else level_up_pop(level)
+	if poi.poi_type == POIData.POIType.RESIDENTIAL:
+		return 0
+	if ColonyTutorial.is_simulation() and poi.is_city() and level == 1:
+		return ColonyTutorial.CAPITAL_UPGRADE_WORKERS
+	return level_up_pop(level)
 
 ## Work speed of a planet: 1 while population fits its housing; past that,
 ## production slows (like an energy deficit) down to 1 − Balance.cfg.pop_max_slowdown.

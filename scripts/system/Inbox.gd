@@ -498,6 +498,25 @@ func _refresh_panel(focus_first := false) -> void:
 		var li := ListItem.create(String(e["title"]).to_upper(), String(e["icon"]),
 			Narrative.ui("inbox.new") if not seen else "", [], String(e["text"]))
 		li.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if ColonyTutorial.is_simulation():
+			var action: Dictionary = e.get("act", {})
+			var enabled := action.has("course") and ColonyTutorial.allows_notification(String(action["course"]))
+			row.add_child(li)
+			list.add_child(row)
+			if enabled:
+				var pulse := create_tween().bind_node(li).set_loops()
+				pulse.tween_property(li, "modulate", Color(1.5, 1.35, 1.10), 0.5)
+				pulse.tween_property(li, "modulate", Color.WHITE, 0.5)
+			else:
+				li.modulate.a = 0.40
+				li.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			li.pressed.connect(func() -> void:
+				if enabled:
+					AudioManager.play("click")
+					activate(ent))
+			if enabled and first == null:
+				first = li
+			continue
 		li.pressed.connect(func() -> void:
 			AudioManager.play("click")
 			activate(ent))

@@ -92,6 +92,12 @@ const NOISE_SIZE := 0.01   # calm: real trades must stand out (playtest 31.10)
 const NOISE_PULL := 0.03   # per second, back toward 0 (slow, smooth swings)
 static var _noise: Dictionary = {}
 
+static func reset_session() -> void:
+	_noise.clear()
+	_hist_t = 0.0
+	_news_band.clear()
+	_news_last.clear()
+
 static func _tick_noise(delta: float) -> void:
 	for id: String in _market_ids():
 		var n := float(_noise.get(id, 0.0))

@@ -43,6 +43,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_calc_global_energy()
+	if not ColonyTutorial.clock_runs():
+		return
+	if ColonyTutorial.is_simulation():
+		_tick_all(delta)
+		return
 	if _randomize_missing:
 		_randomize_tries += 1
 		_randomize_missing = not _randomize_cycles() and _randomize_tries < 600   # retry until planets load
@@ -64,6 +69,11 @@ func get_save_data() -> Dictionary:
 
 func load_save_data(d: Dictionary) -> void:
 	_progress.clear(); _base_progress.clear(); _construct.clear(); _user_paused.clear()
+	_paused.clear()
+	_storage_full.clear()
+	_pop_speed.clear()
+	_idle_timer = 0.0
+	_idle_cache = [-100000, 0.0, 0.0]
 	_clear_world_caches()
 	if d.is_empty():
 		_randomize_missing = true
@@ -254,6 +264,7 @@ func _tick_all(delta: float) -> void:
 						poi.constructing = false
 						poi.construct_progress = 1.0
 						district_changed = true
+						GameState.complete_colony_starter(pp, poi)
 						if poi.is_orbital():
 							Economy.invalidate_caps()
 						# a finished Mining district surveys the body's minerals
@@ -309,6 +320,8 @@ func _tick_all(delta: float) -> void:
 				if cp >= 1.0:
 					_construct.erase(ck)
 					entry["constructing"] = false
+					if ColonyTutorial.is_simulation() and bid in ["wind_turbine", "solar_matrix", "residential"]:
+						_paused[key] = not _pay_inputs(def, amount, entry)
 					if not def.storage.is_empty():
 						Economy.invalidate_caps()
 					if def.is_wonder:
@@ -324,6 +337,8 @@ func _tick_all(delta: float) -> void:
 					building_progress_changed.emit(planet_seed, key, cp)
 				continue
 
+			if ColonyTutorial.is_simulation() and not ColonyTutorial.runs_cycle(def):
+				continue
 			if def.tick_duration <= 0.0:
 				continue   # passive building — no production cycle
 			# housing / energy only, nothing to pay: standing amounts, no cycle
@@ -363,7 +378,7 @@ func _tick_all(delta: float) -> void:
 			# ── No power at all: wait ─────────────────────────────────────────
 			# (a partial deficit doesn't slow the cycle — it lowers what the
 			# cycle makes; see output_efficiency)
-			if def.energy_per_tick < 0.0 and energy_ratio <= 0.0:
+			if def.energy_flow() < 0.0 and energy_ratio <= 0.0:
 				_emit_progress(planet_seed, key)   # inputs already paid; waits for power
 				continue
 
@@ -483,7 +498,7 @@ func planet_pop_speed(planet_seed: int) -> float:
 ## down to Balance.cfg's floors. Inputs are always paid in full.
 func output_efficiency(pp: PlanetProgress, def: BuildingDef) -> float:
 	var e: float = planet_pop_speed(pp.planet_seed)
-	if def.energy_per_tick < 0.0:
+	if def.energy_flow() < 0.0:
 		e *= _global_energy_ratio
 	return e
 
@@ -545,7 +560,10 @@ static func district_income_raw(pd: PlanetData, poi: POIData) -> Dictionary:
 		return out
 	var loc := 1.0 if poi.is_orbital() else Location.mult(pd, poi)
 	for id: String in ddef.base_outputs:
-		out[id] = float(ddef.base_outputs[id]) * Economy.site_mult(FeatureMap.terrain_mult(pd, poi, id), loc)
+		var base := float(ddef.base_outputs[id])
+		if ColonyTutorial.is_simulation() and ddef.id == DistrictDef.Type.RESIDENTIAL and id == Economy.POPULATION:
+			base = 750.0
+		out[id] = base * Economy.site_mult(FeatureMap.terrain_mult(pd, poi, id), loc)
 	return out
 
 ## A district's base income per its cycle (per second for energy, capacity for
@@ -699,7 +717,7 @@ func resource_rates(only_seed: int = -1) -> Dictionary:
 			var speed: float = st.get_global_speed_mult()
 			if def.outputs.has(Economy.RAW):
 				speed *= st.get_mine_speed_mult()
-			if def.energy_per_tick < 0.0 and _global_energy_ratio <= 0.0:
+			if def.energy_flow() < 0.0 and _global_energy_ratio <= 0.0:
 				continue   # no power at all: waiting
 			if speed <= 0.0:
 				continue
@@ -797,7 +815,7 @@ func resource_breakdowns() -> Dictionary:
 			var def := BuildingDef.find(entry.get("building_id", ""))
 			if def == null or def.tick_duration <= 0.0:
 				continue
-			if def.energy_per_tick < 0.0 and _global_energy_ratio <= 0.0:
+			if def.energy_flow() < 0.0 and _global_energy_ratio <= 0.0:
 				continue
 			var speed: float = st.get_global_speed_mult()
 			if def.outputs.has(Economy.RAW):
@@ -1082,8 +1100,8 @@ func entry_energy(pp: PlanetProgress, entry: Dictionary) -> float:
 	if def == null:
 		return 0.0
 	var e := output_per_cycle(pp, entry, def, Economy.ENERGY)
-	if def.energy_per_tick < 0.0:
-		e += def.energy_per_tick * float(entry.get("amount", 1)) \
+	if def.energy_flow() < 0.0:
+		e += def.energy_flow() * float(entry.get("amount", 1)) \
 			* float(get_node("/root/SkillTree").get_energy_consume_mult())
 	return e
 
@@ -1098,8 +1116,8 @@ func _planet_energy(pp: PlanetProgress) -> Vector2:
 			continue
 		if def.outputs.has(Economy.ENERGY):
 			prod += output_per_cycle(pp, entry, def, Economy.ENERGY)
-		if def.energy_per_tick < 0.0:
-			demand += -def.energy_per_tick * float(entry.get("amount", 1)) * float(st.get_energy_consume_mult())
+		if def.energy_flow() < 0.0:
+			demand += -def.energy_flow() * float(entry.get("amount", 1)) * float(st.get_energy_consume_mult())
 	prod += districts_energy(pp)
 	demand += orbit_districts_energy_use(pp) * float(st.get_energy_consume_mult())
 	return Vector2(prod, demand * GameState.emergency_energy_multiplier())
@@ -1175,8 +1193,8 @@ func energy_sources() -> Dictionary:
 			var unit := (dpoi.shown_name() if dpoi != null else pd.planet_name) + (" ×%d" % n if n > 1 else "")
 			if def.outputs.has(Economy.ENERGY):
 				add.call(def.display_name, unit, output_per_cycle(pp, entry, def, Economy.ENERGY) / incident_scale)
-			if def.energy_per_tick < 0.0:
-				add.call(def.display_name, unit, def.energy_per_tick * float(n) * consume)
+			if def.energy_flow() < 0.0:
+				add.call(def.display_name, unit, def.energy_flow() * float(n) * consume)
 		for poi: POIData in pd.custom_pois:
 			var ddef := district_def(poi)
 			if ddef == null:

@@ -46,6 +46,7 @@ var _typing: Tween = null
 var _has_choices := false
 var _btn_lit: Control = null   # SKIP / LOG / CONTINUE lit by ← / → (10.11)
 var _lit := -1   # the answer the keys lit up, -1: none
+var _continue_tip := ""
 
 ## Layout: scenes/ui/narrative/DialoguePanel.tscn.
 static func create() -> DialoguePanel:
@@ -71,6 +72,22 @@ func _ready() -> void:
 		TooltipManager.show_tip(Narrative.ui("log.title"), Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.dialogue.log")))
 	_log_btn.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	_next.pressed.connect(_on_next)
+	_next.mouse_entered.connect(_show_continue_tip)
+	_next.focus_entered.connect(_show_continue_tip)
+	_next.mouse_exited.connect(func() -> void: TooltipManager.hide_anchored_tip(_next))
+	_next.focus_exited.connect(func() -> void: TooltipManager.hide_anchored_tip(_next))
+
+func set_continue_tip(text: String) -> void:
+	TooltipManager.hide_anchored_tip(_next)
+	_continue_tip = text
+	if _next.has_focus() or _next.get_global_rect().has_point(get_global_mouse_position()):
+		_show_continue_tip()
+
+func _show_continue_tip() -> void:
+	if _continue_tip.is_empty():
+		return
+	TooltipManager.set_focus_anchor(_next)
+	TooltipManager.show_tip(Narrative.ui("button.continue"), _continue_tip)
 
 ## SKIP shows for scenes the player may skip (the opening after a first run).
 func set_skippable(on: bool) -> void:
@@ -101,6 +118,7 @@ func show_panel() -> void:
 	StoryDialog.pop_in(_card)
 
 func hide_panel() -> void:
+	set_continue_tip("")
 	_kill_typing()
 	if _has_choices:
 		_clear_choices()

@@ -3,6 +3,33 @@ extends RefCounted
 
 const PLAN := "course:sites"
 const ORDER := ["energy", "residential", "commercial", "science", "production"]
+const FIXED_WORLD_GEN := 2
+# Corara, world seed 17859. Coordinates are longitude and latitude in degrees.
+const FIXED_SITES_DEG := {
+	"city": Vector2(254.53125, -0.46875),
+	"residential": Vector2(257.34375, 9.84375),
+	"energy": Vector2(261.09375, -8.90625),
+	"commercial": Vector2(245.15625, 7.96875),
+	"science": Vector2(267.65625, -0.46875),
+	"production": Vector2(247.03125, -10.78125),
+}
+
+## The course uses surveyed markers when the generated world accepts them.
+static func fixed_plan(pd: PlanetData) -> Dictionary:
+	if pd.seed != SessionPrep.tutorial_seed() or pd.planet_type != PlanetData.Type.TERRAN \
+			or GameState.world_gen != FIXED_WORLD_GEN:
+		return {}
+	var plan := {}
+	for kind: String in FIXED_SITES_DEG:
+		var coord: Vector2 = FIXED_SITES_DEG[kind]
+		var site := Vector2(deg_to_rad(coord.x), deg_to_rad(coord.y))
+		var def := DistrictDef.find(ColonyTutorial.DISTRICTS[kind])
+		if not TerrainSampler.check_site(pd, def, site.x, site.y)["ok"]:
+			return {}
+		if kind == "energy" and not _wind_cell(pd, site):
+			return {}
+		plan[kind] = site
+	return plan
 
 static func choose(pd: PlanetData, cities: Array) -> Dictionary:
 	var best := {}

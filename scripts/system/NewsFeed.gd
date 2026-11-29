@@ -106,6 +106,7 @@ func post_planet_level(planet_seed: int, level: int) -> void:
 # ── Sources ──────────────────────────────────────────────────────────────────
 
 func _connect_sources() -> void:
+	GameState.save_deleted.connect(_clear_session_news)
 	GameState.district_placed.connect(func(seed_val: int, type_id: int) -> void:
 		var def := DistrictDef.find(type_id as DistrictDef.Type)
 		var pd := GameState.get_planet_data(seed_val)
@@ -150,6 +151,24 @@ func _connect_sources() -> void:
 		post_story("lunar_orbit", {}, "", "", true, {"seed": moon_seed, "lander": true}))
 	GameState.civilization_reached.connect(func(civ: int) -> void:
 		post_story("civilization_reached", {"type": civ}, "", "", true))
+
+func _clear_session_news() -> void:
+	_queue.clear()
+	_build_batch.clear()
+	_build_where.clear()
+	_recent.clear()
+	_batch_left = 0.0
+	for label: Label in _labels:
+		if is_instance_valid(label):
+			label.queue_free()
+	_labels.clear()
+	_hover_label = null
+	_hover_time = 0.0
+	_tip_shown = false
+	_kb_label = null
+	browsing = false
+	messages.clear()
+	messages_changed.emit()
 
 func _flush_build_batch() -> void:
 	for k: String in _build_batch:

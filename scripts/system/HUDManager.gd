@@ -914,26 +914,6 @@ func show_settings_popup() -> void:
 	language.item_selected.connect(func(index: int) -> void:
 		SettingsManager.set_language("tr" if index == 1 else "en"))
 	p.add_content(language)
-	p.add_content(HSeparator.new())
-	section.call(Narrative.ui("settings.tutorial"))
-	var note := Label.new()
-	note.theme_type_variation = &"SubLabel"
-	note.text = Narrative.ui("settings.tutorial.note")
-	p.add_content(note)
-	# The old checklist still supports resetting its steps in existing saves.
-	if GameState.story_flags.get(ColonyTutorial.FLAG, false):
-		return
-	var reset := IconButton.create("RESET TUTORIAL", "notes", IconButton.Variant.DEFAULT)
-	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	reset.disabled = not SettingsManager.tutorial_ever_done
-	reset.mouse_entered.connect(func() -> void:
-		TooltipManager.show_tip("Reset Tutorial", "Play the guided tutorial again, from this game's next step. Rewards already paid aren't paid twice."))
-	reset.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
-	reset.pressed.connect(func() -> void:
-		AudioManager.play("ui_click")
-		Guide.reset_tutorial()
-		reset.disabled = true)
-	p.add_content(reset)
 
 ## Credits / science changes show through the resource bar's gain animation.
 func _on_credits_changed(_new_val: float) -> void:

@@ -3,20 +3,36 @@ extends RefCounted
 
 # New colonies use this course. The old Guide still reads older saves.
 const FLAG := "colony_tutorial"
+const SIMULATION := "course:simulation"
+const STARTER_PENDING := "colony:starter_pending"
+const STARTER_ADVISOR := "colony:starter_advisor"
 const START_RULES := "colony_start_rules"
 const PLACEMENT_ASSIST := "course:placement_assist"
 const BUILD_TARIFF_FLAG := "course:shared_building_tariff"
+const STEP_ID := "course:step_id"
+const LEGACY_ENERGY_INDEX := 20
 const FIRST_DIG := "vesyn_toppled_stones"
 const FERRITE_SALE := 50.0
+const SIM_FERRITE_SALE := 36.0
 const CITY_HOUSING := 200
 const CITY_LV2_HOUSING := 10000
+const CAPITAL_UPGRADE_WORKERS := 3250
 const STEPS := [
 	"turn", "zoom", "city", "survey", "residential", "housing", "comms", "energy", "solar",
 	"capital_2", "government", "advisor", "inbox", "housing_fill", "solar_fill", "commercial",
-	"market", "residential_2", "housing_five", "city_2", "energy_2", "solar_four",
-	"science", "lab", "mining", "production", "quarry", "overflow", "warehouse", "civilization",
+	"market", "residential_2", "housing_five", "city_2", "science", "lab", "energy_2", "solar_four",
+	"mining", "production", "quarry", "overflow", "warehouse", "civilization",
 	"processing", "factory", "first_goods", "wind", "turbine", "habitat_research", "remove_house",
 	"habitat", "capital_3", "trade", "sell", "buy", "bureau", "dig", "dig_result", "bolo",
+]
+const SIM_STEPS := [
+	"turn", "zoom", "scan", "cradle", "city", "survey", "residential", "housing",
+	"comms", "energy", "solar", "capital_need", "capital_2", "government", "advisor",
+	"housing_fill", "solar_fill", "commercial", "market", "residential_2",
+	"housing_five", "city_need", "city_2", "science", "lab", "energy_2", "solar_four",
+	"mining", "production", "quarry", "overflow", "warehouse", "civilization",
+	"processing", "factory", "first_goods", "wind", "turbine", "habitat_research",
+	"remove_house", "habitat", "bureau_need", "trade", "sell", "buy", "graduation",
 ]
 const DISTRICTS := {
 	"city": DistrictDef.Type.CITY, "residential": DistrictDef.Type.RESIDENTIAL,
@@ -46,6 +62,47 @@ static func active() -> bool:
 	return bool(GameState.story_flags.get(FLAG, false)) and GameState.tutorial_step != "done" \
 		and not GameState.showcase_mode
 
+static func is_simulation() -> bool:
+	return GameState.story_flags.has(SIMULATION) and not GameState.showcase_mode
+
+static func _steps() -> Array:
+	return SIM_STEPS if is_simulation() else STEPS
+
+static func ferrite_sale() -> float:
+	return SIM_FERRITE_SALE if is_simulation() else FERRITE_SALE
+
+static func runs_cycle(def: BuildingDef) -> bool:
+	return def.inputs.is_empty() or (step() == "first_goods" and def.building_id == "refinery")
+
+static func course_build_site(pd: PlanetData, poi: POIData) -> bool:
+	if not is_simulation() or not acknowledged():
+		return false
+	if step() == "bureau_need":
+		return poi != null and poi.is_city()
+	var spec := _building_for_step(pd, step())
+	return not spec.is_empty() and poi == host(pd, spec[1])
+
+static func clock_runs() -> bool:
+	if not is_simulation():
+		return true
+	if NewsFeed.on_main_menu() or not acknowledged():
+		return false
+	if step() == "first_goods":
+		return Trade.stock("goods") < 1.0
+	var pd := GameState.get_home_planet()
+	if pd == null:
+		return false
+	var pp := GameState.get_planet(pd.seed)
+	if not pp.district_upgrading.is_empty() or not pp.city_upgrading.is_empty():
+		return true
+	for poi: POIData in pd.custom_pois:
+		if poi.constructing:
+			return true
+	for entry: Dictionary in pp.buildings:
+		if entry.get("constructing", false):
+			return true
+	return false
+
 static func placement_assisted() -> bool:
 	return active() and bool(GameState.story_flags.get(PLACEMENT_ASSIST, true))
 
@@ -66,7 +123,8 @@ static func allows_legacy_wind_site(pd: PlanetData, poi: POIData) -> bool:
 		and poi == host(pd, "energy") and float(poi.site_features.get("terrain_tundra", 0.0)) >= 1.0
 
 static func seed_label(seed: int) -> String:
-	if seed == GameState.home_planet_seed and GameState.story_flags.get(FLAG, false):
+	if seed == SessionPrep.tutorial_seed() and seed == GameState.home_planet_seed \
+			and GameState.story_flags.get(FLAG, false):
 		return SessionPrep.TUTORIAL_SEED_CODE
 	return str(seed)
 
@@ -75,14 +133,34 @@ static func city_housing(pd: PlanetData, poi: POIData, pp: PlanetProgress) -> in
 		return CITY_LV2_HOUSING if Leveling.city_level(pp, poi) >= 2 else CITY_HOUSING
 	return Balance.cfg.city_base_pop
 
+## Progress was saved as a list index before the Science and Energy steps moved.
+static func migrate_progress(flags: Dictionary) -> void:
+	if not flags.has("course:index"):
+		return
+	var old_index := clampi(int(flags["course:index"]), 0, STEPS.size() - 1)
+	flags.erase("course:index")
+	if flags.has(STEP_ID):
+		return
+	var saved_step := String(STEPS[old_index])
+	match old_index - LEGACY_ENERGY_INDEX:
+		0, 1:
+			saved_step = "science"
+			flags["course:confirmed"] = false
+		2: saved_step = "science"
+		3: saved_step = "lab"
+	flags[STEP_ID] = saved_step
+
 static func index() -> int:
-	return clampi(int(GameState.story_flags.get("course:index", 0)), 0, STEPS.size() - 1)
+	return maxi(0, _steps().find(GameState.story_flags.get(STEP_ID, "turn")))
 
 static func step() -> String:
-	return STEPS[index()]
+	return _steps()[index()]
 
 static func reached(id: String) -> bool:
-	return not active() or index() >= STEPS.find(id)
+	if not active():
+		return true
+	var target := _steps().find(id)
+	return target >= 0 and index() >= target
 
 static func acknowledged() -> bool:
 	return bool(GameState.story_flags.get("course:confirmed", false))
@@ -136,10 +214,10 @@ static func allows_ui(which: String) -> bool:
 			return facility_ready("communications_station")
 		return true
 	match which:
-		"tree": return reached("mining")
+		"tree": return reached("energy_2")
 		"trade": return reached("sell")
 		"companions": return reached("advisor")
-		"inbox": return reached("inbox")
+		"inbox": return reached("housing_fill") if is_simulation() else reached("inbox")
 		"log": return reached("bolo")
 	return false
 
@@ -148,7 +226,11 @@ static func resource_open(id: String) -> bool:
 		return true
 	match id:
 		"credits": return true
-		"population": return reached("housing")
+		"population":
+			if is_simulation() and step() == "residential":
+				var site := host(GameState.get_home_planet(), "residential")
+				return site != null and not site.constructing
+			return reached("housing")
 		"energy": return reached("energy")
 		"science": return reached("lab")
 		"raw": return reached("quarry")
@@ -221,7 +303,7 @@ static func trade_limit(id: String, selling: bool, quantity: float) -> float:
 	if not acknowledged():
 		return 0.0
 	if step() == "sell" and selling and id == "ferrite":
-		return minf(quantity, maxf(0.0, FERRITE_SALE - _trade_amount("sell", id)))
+		return minf(quantity, maxf(0.0, ferrite_sale() - _trade_amount("sell", id)))
 	if step() == "buy" and id == "goods":
 		if not selling:
 			return minf(quantity, _goods_to_buy())
@@ -244,7 +326,7 @@ static func _goods_to_buy() -> float:
 
 static func _bureau_goods_target(pd: PlanetData, pp: PlanetProgress) -> float:
 	var bureau_cost := _building_cost(pd, pp, BUILDINGS["bureau"])
-	return float(bureau_cost.get(Economy.GOODS, 0.0)) + 2.0
+	return float(bureau_cost.get(Economy.GOODS, 0.0)) + (0.0 if is_simulation() else 2.0)
 
 static func _building_cost(pd: PlanetData, pp: PlanetProgress, s: Array) -> Dictionary:
 	var poi := host(pd, s[1])
@@ -255,7 +337,7 @@ static func _building_cost(pd: PlanetData, pp: PlanetProgress, s: Array) -> Dict
 	if s[0] in ["wind_turbine", "solar_matrix"]:
 		cost["goods"] = float(cost.get("goods", 0.0)) + float(b.inputs.get("goods", 0.0))
 	elif s[0] == "residential":
-		cost["goods"] = float(cost.get("goods", 0.0)) + 2.0
+		cost["goods"] = float(cost.get("goods", 0.0)) + (1.0 if is_simulation() else 2.0)
 	elif s[0] == "refinery":
 		cost["ferrite"] = float(cost.get("ferrite", 0.0)) + 4.0
 	return cost
@@ -274,8 +356,13 @@ static func _cost(pd: PlanetData, pp: PlanetProgress, id: String) -> Dictionary:
 		return {"science": SkillTree.get_next_cost(research)}
 	match id:
 		"city_2": return {"credits": Leveling.city_level_credits(2)}
-		"sell": return {"ferrite": FERRITE_SALE + 4.0}
-		"buy": return {"credits": Trade.buy_cost("goods", _goods_to_buy())}
+		"bureau_need":
+			var reserved := _building_cost(pd, pp, BUILDINGS["bureau"])
+			reserved.erase(Economy.GOODS)
+			reserved["ferrite"] = float(reserved.get("ferrite", 0.0)) + ferrite_sale()
+			return reserved
+		"sell": return {} if is_simulation() else {"ferrite": ferrite_sale() + 4.0}
+		"buy": return {} if is_simulation() else {"credits": Trade.buy_cost("goods", _goods_to_buy())}
 		"first_goods": return {} if Trade.stock("goods") > 0.0 else {"ferrite": 4.0}
 		"dig":
 			var site := Excavations.find_site(FIRST_DIG)
@@ -309,12 +396,14 @@ static func _done(pd: PlanetData, pp: PlanetProgress, id: String) -> bool:
 	if not research.is_empty():
 		return SkillTree.is_unlocked(research)
 	match id:
+		"scan": return GameState.is_scanned(pd.seed)
+		"cradle": return PlanetTags.CRADLE in PlanetTags.traits_of(pd.seed)
 		"city_2":
 			var city := host(pd, "city")
 			return city != null and Leveling.city_level(pp, city) >= 2
 		"advisor": return not GameState.active_advisor.is_empty()
 		"first_goods": return Trade.stock("goods") >= 1.0
-		"sell": return _trade_amount("sell", "ferrite") >= FERRITE_SALE
+		"sell": return _trade_amount("sell", "ferrite") >= ferrite_sale()
 		"buy": return _trade_amount("buy", "goods") > 0.0 and Trade.stock("goods") >= _bureau_goods_target(pd, pp)
 		"dig": return GameState.excavations_digging.has(FIRST_DIG) or Excavations.is_done(FIRST_DIG)
 		"dig_result": return Excavations.is_done(FIRST_DIG) and GameState.unlocked_advisors.has("bolo")
@@ -331,7 +420,7 @@ static func tick(view: Node) -> void:
 	var pp := GameState.get_planet(pd.seed)
 	var id := step()
 	var building := _building_for_step(pd, id)
-	if id == "turn" and not acknowledged() and not Narrative.has_played("opening_arrival"):
+	if id == "turn" and not acknowledged() and not is_simulation() and not Narrative.has_played("opening_arrival"):
 		var opening := Narrative.scene_lines("opening_arrival")
 		if not opening.is_empty():
 			Narrative.play("opening_arrival", {"id": "opening_arrival", "lines": opening, "pause": false})
@@ -341,7 +430,7 @@ static func tick(view: Node) -> void:
 		return
 	# An older save can already be at construction after buying only Wind Power.
 	if id == "turbine" and not _done(pd, pp, id) and not SkillTree.is_unlocked(research_for_step("wind")):
-		GameState.story_flags["course:index"] = STEPS.find("wind")
+		GameState.story_flags[STEP_ID] = "wind"
 		GameState.story_flags["course:confirmed"] = false
 		view.call("_refresh_colony_course")
 		GameState.save()
@@ -352,8 +441,12 @@ static func tick(view: Node) -> void:
 			GameState.story_flags["course:confirmed"] = false
 		GameState.story_flags[BUILD_TARIFF_FLAG] = true
 		GameState.save()
-	if acknowledged():
-		if _done(pd, pp, id):
+	var already_built := id in ["energy_2", "solar_four"] and _done(pd, pp, id)
+	if acknowledged() or already_built:
+		if is_simulation() and id == "graduation":
+			GameState.finish_tutorial_simulation.call_deferred()
+			return
+		if already_built or _done(pd, pp, id):
 			if id == "mining" and SkillTreeView.is_open:
 				return
 			if id == "comms":
@@ -367,7 +460,10 @@ static func tick(view: Node) -> void:
 				GameState._complete_advisor_roster()
 				NewsFeed.post_story("first_government_handover")
 			else:
-				GameState.story_flags["course:index"] = index() + 1
+				if is_simulation():
+					_advance_simulation(view, pd, pp, id)
+					return
+				GameState.story_flags[STEP_ID] = STEPS[index() + 1]
 				GameState.story_flags["course:confirmed"] = false
 			if id == "buy" and TradePanel.is_open:
 				HUDManager.toggle_trade_panel()
@@ -383,30 +479,72 @@ static func tick(view: Node) -> void:
 	if lines.is_empty():
 		lines = [["", id.replace("_", " ").capitalize()]]
 	var short := _missing(_cost(pd, pp, id))
-	if not short.is_empty():
+	if not is_simulation() and not short.is_empty():
 		var supplies := Narrative.scene_lines("tutorial_supplies", [_supply_branch(id)])
 		if not supplies.is_empty():
 			supplies[0][1] += "\n" + Narrative.amounts_text(short)
 			lines.append_array(supplies)
 	Narrative.play("colony_tutorial", {"id": "course:" + id, "lines": lines, "once": false,
+		"continue_tip": func() -> String: return _funding_tip(pd, pp, id) if is_simulation() else "",
 		"on_done": func(_exit: String) -> void:
 			if not active() or step() != id:
 				return
-			var supplies := _missing(_cost(pd, pp, id))
-			for resource: String in supplies:
-				Economy.add(resource, float(supplies[resource]))
-			if not supplies.is_empty():
-				Narrative.log_event(Narrative.ui("log.tutorial_supplies", {"amounts": Narrative.amounts_text(supplies)}))
+			_fund(pd, pp, id)
 			GameState.story_flags[BUILD_TARIFF_FLAG] = true
 			GameState.story_flags["course:confirmed"] = true
+			if is_simulation() and is_instance_valid(view):
+				view.call("_refresh_colony_course")
 			GameState.save()
 			_open_action(view, id)
 			_focus_action(view, pd, id)})
+
+static func _funding_tip(pd: PlanetData, pp: PlanetProgress, id: String) -> String:
+	var short := _missing(_cost(pd, pp, id))
+	return "" if short.is_empty() else Narrative.amounts_text(short)
+
+static func _fund(pd: PlanetData, pp: PlanetProgress, id: String) -> void:
+	var supplies := _missing(_cost(pd, pp, id))
+	for resource: String in supplies:
+		Economy.add(resource, float(supplies[resource]))
+	if not is_simulation() and not supplies.is_empty():
+		Narrative.log_event(Narrative.ui("log.tutorial_supplies", {"amounts": Narrative.amounts_text(supplies)}))
+
+static func _advance_simulation(view: Node, pd: PlanetData, pp: PlanetProgress, id: String) -> void:
+	if id == "buy" and TradePanel.is_open:
+		HUDManager.toggle_trade_panel()
+	if not research_for_step(id).is_empty() and SkillTreeView.is_open:
+		HUDManager._try_close_skill_tree()
+	var next_id: String = SIM_STEPS[index() + 1]
+	var lines := Narrative.scene_lines("tutorial_done_" + id)
+	var gives_instruction := lines.is_empty() and next_id != "solar_fill" \
+		and not _missing(_cost(pd, pp, next_id)).is_empty()
+	if gives_instruction:
+		lines = _dialogue_lines(pd, pp, next_id)
+	var advance := func(_exit: String) -> void:
+		if not is_simulation() or step() != id:
+			return
+		_fund(pd, pp, next_id)
+		GameState.story_flags[STEP_ID] = next_id
+		GameState.story_flags["course:confirmed"] = next_id == "solar_fill" or (gives_instruction and not lines.is_empty())
+		if is_instance_valid(view):
+			view.call("_refresh_colony_course")
+		GameState.save()
+	if lines.is_empty():
+		advance.call("")
+		return
+	Narrative.play("colony_tutorial", {"id": "course:result:" + id, "lines": lines, "once": false,
+		"continue_tip": func() -> String: return _funding_tip(pd, pp, next_id),
+		"on_done": advance})
 
 static func _dialogue_lines(pd: PlanetData, pp: PlanetProgress, id: String) -> Array:
 	var branches: Array = []
 	var tokens := {}
 	match id:
+		"turn", "survey", "capital_2", "city_2", "trade", "factory":
+			if is_simulation():
+				var simulation_lines := Narrative.scene_lines("simulation_" + id)
+				if not simulation_lines.is_empty():
+					return simulation_lines
 		"city":
 			branches.append("assisted" if placement_assisted() else "unassisted")
 		"inbox", "bolo":
@@ -424,11 +562,18 @@ static func _dialogue_lines(pd: PlanetData, pp: PlanetProgress, id: String) -> A
 			var factory := BuildingDef.find("refinery")
 			tokens["ferrite_input"] = Economy.fmt(float(factory.inputs.get("ferrite", 4.0)))
 		"sell":
-			tokens["ferrite_sale"] = Economy.fmt(FERRITE_SALE)
+			tokens["ferrite_sale"] = Economy.fmt(ferrite_sale())
+			if is_simulation():
+				return Narrative.scene_lines("simulation_sell", [], tokens)
 		"buy":
 			if Trade.room("goods") < 1.0:
 				branches.append("goods_full")
-	return Narrative.scene_lines("tutorial_" + id, branches, tokens)
+	var lines := Narrative.scene_lines("tutorial_" + id, branches, tokens)
+	if is_simulation() and id == "housing_fill":
+		var intro := Narrative.scene_lines("tutorial_inbox", [GameState.active_advisor])
+		intro.append_array(lines)
+		return intro
+	return lines
 
 static func _play_completion_line(id: String) -> void:
 	var scene := ""
@@ -464,7 +609,7 @@ static func _supply_branch(id: String) -> String:
 	return "missing_resources"
 
 static func _focus_action(view: Node, pd: PlanetData, id: String) -> void:
-	if not is_instance_valid(view):
+	if is_simulation() or not is_instance_valid(view):
 		return
 	if id in ["housing_fill", "solar_fill", "commercial"]:
 		Inbox.open()
@@ -486,6 +631,8 @@ static func _open_action(view: Node, id: String) -> void:
 	if not is_instance_valid(view):
 		return
 	match id:
+		"scan": view.call("_open_course_scan")
+		"cradle": view.call("_open_course_cradle")
 		"city": view.call("_maybe_require_first_city")
 		"advisor": view.call("_choose_tutorial_advisor")
 		"overflow":
@@ -499,7 +646,7 @@ static func _open_action(view: Node, id: String) -> void:
 				note("overflow")
 
 static func notifications() -> Array:
-	if not active() or not reached("inbox"):
+	if not active() or not allows_ui("inbox"):
 		return []
 	var pd := GameState.get_home_planet()
 	if pd == null:
@@ -530,6 +677,16 @@ static func _notification_row(id: String, icon: String, poi: POIData) -> Diction
 		"act": {"course": id, "district": poi.label}}
 
 static func allows_notification(id: String) -> bool:
+	if is_simulation():
+		match step():
+			"housing_fill":
+				var pd := GameState.get_home_planet()
+				return pd != null and id == ("population" if Economy.free_population(pd, GameState.get_planet(pd.seed)) < 0 else "housing_slot")
+			"solar_fill":
+				var power := ProductionManager.get_global_energy_split()
+				return id == ("energy" if power.y > power.x + 0.001 else "energy_slot")
+			"commercial": return id == "city_slot"
+		return false
 	match step():
 		"housing_fill": return id in ["population", "housing_slot"]
 		"solar_fill": return id in ["energy", "energy_slot"]

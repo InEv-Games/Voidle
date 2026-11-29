@@ -10,7 +10,7 @@ const RIM_RADIUS := Vector2(377, 473)
 const NODES := {
 	"exploration": {
 		"root": [Vector2(380, 624), "core"],
-		"civilization_studies": [Vector2(380, 320)],
+		"civilization_studies": [Vector2(380, 528)],
 		"rocketry": [Vector2(380, 242), "major"],
 		"orbital_assembly": [-90, "major"],
 		"lunar_program": [Vector2(380, 119), "major"],
@@ -23,7 +23,7 @@ const NODES := {
 	},
 	"energy": {
 		"start_energy": [Vector2(343, 592), "major"],
-		"wind_power": [Vector2(269, 496), "building"],
+		"wind_power": [Vector2(293, 555), "building"],
 		"solar_efficiency": [Vector2(325, 367)],
 		"solar_matrix": [Vector2(314, 478)],
 		"fusion_power": [Vector2(142, 496)],
@@ -180,6 +180,7 @@ const LINKS := [
 	["wind_power", "fusion_power", "energy", "outline"],
 	["fusion_power", "load_balancing", "energy", "outline"],
 	["start_energy", "solar_matrix", "energy", "outline"],
+	["start_energy", "wind_power", "energy", "spoke"],
 	["start_production", "processing_basics", "industry", "outline"],
 	["start_production", "surface_excavation", "industry", "spoke"],
 	["processing_basics", "surface_excavation", "industry", "outline"],

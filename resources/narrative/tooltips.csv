@@ -94,3 +94,5 @@ government.press,tooltip.government.press,body,,Gives statements in the News fee
 agents.term,tooltip.agents.term,body,,{agent} serves for at least five years.,{agent} en az beş yıl görev yapar.,agents.term,
 agents.replace_free,tooltip.agents.replace_free,body,,The term has ended. Replacing this agent is free.,Görev süresi bitti. Ajanı ücretsiz değiştirebilirsin.,agents.replace_free,
 agents.replace_pick,tooltip.agents.replace_pick,body,,Choose a replacement in Agents.,Yeni görevliyi Agents ekranından seç.,agents.replace_pick,
+"new_game.tutorial_play","tooltip.new_game.tutorial_play","body","","Practise with marked sites before founding your colony.","Kolonini kurmadan önce işaretli yerlerle simülasyonda alıştırma yap.","new_game.tutorial_play",""
+"new_game.tutorial_skip","tooltip.new_game.tutorial_skip","body","","Choose your own City site and begin with the colony's public offices and basic research ready.","City'nin yerini kendin seç. Koloninin kamu binaları ve başlangıç araştırmaları hazır olsun.","new_game.tutorial_skip",""

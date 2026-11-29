@@ -641,7 +641,7 @@ func _process(delta: float) -> void:
 	_complete_advisor_roster()
 	if not story_flags.has("government:reformed") and government_available():
 		story_flags["government:reformed"] = true
-	if not get_tree().paused:
+	if not get_tree().paused and ColonyTutorial.clock_runs():
 		play_seconds += delta
 		Excavations.tick()
 		if onboarding_stage == "done":
@@ -693,7 +693,8 @@ func _bootstrap_world() -> void:
 	_seed_starting_resources()
 	_apply_pending_pois()
 	_sync_mineral_discoveries()
-	PlanetTags.ensure_home(get_home_planet())   # the home world's trait (older saves too)
+	if not ColonyTutorial.is_simulation():
+		PlanetTags.ensure_home(get_home_planet())
 	world_ready.emit()
 
 ## Starting budget and unlocks of a brand-new game (Balance.cfg + Starting Config).
@@ -713,16 +714,54 @@ func _apply_new_game_start() -> void:
 	start_world = String(setup.get("world", "terran"))
 	start_boon = ""
 	_set_colony_identity(setup)
-	if tutorial_guided:
-		colony_trait = ""
 	if not setup.is_empty():   # only a game started from the New Game window (not a bare boot)
 		story_flags[ColonyTutorial.START_RULES] = true
-		story_flags[ColonyTutorial.FLAG] = true
-		story_flags[ColonyTutorial.PLACEMENT_ASSIST] = bool(setup.get("placement_assist", true))
 		onboarding_stage = "done"
-		tutorial_step = "colony_course"
-		earn_credits(float(SessionPrep.STANDARD_BONUS["credits"]))
-		add_science(float(SessionPrep.STANDARD_BONUS["science"]))
+		if bool(setup.get("play_tutorial", false)):
+			colony_trait = ""
+			story_flags[ColonyTutorial.FLAG] = true
+			story_flags[ColonyTutorial.SIMULATION] = setup.duplicate(true)
+			story_flags[ColonyTutorial.PLACEMENT_ASSIST] = true
+			story_flags[ColonyTutorial.BUILD_TARIFF_FLAG] = true
+			tutorial_step = "colony_course"
+			credits = 0.0
+			science_points = 0.0
+		else:
+			story_flags[ColonyTutorial.STARTER_PENDING] = true
+			tutorial_step = "done"
+			tutorial_guided = false
+			earn_credits(float(SessionPrep.STANDARD_BONUS["credits"]))
+			add_science(float(SessionPrep.STANDARD_BONUS["science"]))
+
+func finish_tutorial_simulation() -> void:
+	if not ColonyTutorial.is_simulation():
+		return
+	var view := get_tree().current_scene
+	if is_instance_valid(view):
+		view.set_process(false)
+	pending_setup = (story_flags[ColonyTutorial.SIMULATION] as Dictionary).duplicate(true)
+	pending_setup["play_tutorial"] = false
+	SettingsManager.tutorial_ever_done = true
+	SettingsManager.save_settings()
+	delete_save(false)
+	save()
+	SceneTransition.go("res://scenes/planetary/PlanetaryView.tscn", get_home_planet())
+
+func complete_colony_starter(pp: PlanetProgress, city: POIData) -> void:
+	if pp.planet_seed != home_planet_seed or not city.is_city() \
+			or not story_flags.has(ColonyTutorial.STARTER_PENDING):
+		return
+	story_flags.erase(ColonyTutorial.STARTER_PENDING)
+	story_flags[ColonyTutorial.STARTER_ADVISOR] = true
+	pp.district_levels[city.label] = 2
+	for id: String in ["survey_office", "communications_station", "government_building"]:
+		pp.buildings.append({"district_id": city.label, "building_id": id, "amount": 1,
+			"constructing": false, "uid": str(randi()), "paid": 0.0, "paid_mats": {}})
+	for id: String in ["start_production", "trade_access", "civilization_studies"]:
+		SkillTree.grant(id)
+	NewsFeed.post_story("first_surface_transmission")
+	Economy.invalidate_caps()
+	save()
 
 func _set_colony_identity(data: Dictionary) -> void:
 	var trait_id := String(data.get("colony_trait", ""))
@@ -1027,7 +1066,7 @@ var scanned_bodies: Dictionary = {}
 var landing_paid: Dictionary = {}
 
 func is_scanned(planet_seed: int) -> bool:
-	return planet_seed == home_planet_seed or scanned_bodies.has(planet_seed)
+	return (planet_seed == home_planet_seed and not ColonyTutorial.is_simulation()) or scanned_bodies.has(planet_seed)
 
 ## The lander reached the Moon: it sets up the Moon's Central Orbit (the hub of
 ## the trade network there) as the first part of colonising it.
@@ -1560,7 +1599,6 @@ func new_game_in(slot: int) -> void:
 	save_slot = clampi(slot, 0, SAVE_SLOTS - 1)
 	_write_last_slot(save_slot)
 	incompatible_save_version = -1 if slot_info(save_slot).get("ok", true) else 0
-	ProductionManager.load_save_data({})
 	delete_save()
 
 ## Removes the save in `slot` (an unreadable one is set aside, never destroyed).
@@ -1592,7 +1630,8 @@ func save() -> void:
 		return
 	if _save_suspended or offline_pending:
 		return
-	if not has_founded_city():   # 10.11: no save file until the first City is placed
+	if not has_founded_city() and not ColonyTutorial.is_simulation() \
+			and not story_flags.has(ColonyTutorial.STARTER_PENDING):
 		return
 	var data := {
 		"save_version":         SAVE_VERSION,
@@ -1778,6 +1817,7 @@ func load_save() -> bool:
 	excavations_digging = data.get("excavations_digging", {})
 	excavation_sites = data.get("excavation_sites", {})
 	story_flags = data.get("story_flags", {})
+	ColonyTutorial.migrate_progress(story_flags)
 	inbox_data = data.get("inbox", [])
 	if has_node("/root/Inbox"):
 		get_node("/root/Inbox").call("load_data", inbox_data)
@@ -1805,7 +1845,7 @@ func load_save() -> bool:
 	Excavations.migrate_relics(data.get("relics_found", {}))
 	var saved_at := float(data.get("saved_at", 0.0))
 	offline_seconds = maxf(Time.get_unix_time_from_system() - saved_at, 0.0) if saved_at > 0.0 else 0.0
-	offline_pending = offline_seconds >= OFFLINE_MIN_SECONDS
+	offline_pending = not ColonyTutorial.is_simulation() and offline_seconds >= OFFLINE_MIN_SECONDS
 	ProductionManager.load_save_data(data.get("production", {}))
 	credits                  = data.get("credits",              500.0)
 	science_points           = data.get("science_points",       0.0)
@@ -1925,6 +1965,7 @@ func delete_save(remove_file := true, rebuild := true) -> void:
 			DirAccess.remove_absolute(path)
 	incompatible_save_version = -1
 	_loaded_from_save = false   # what follows is a brand-new world
+	ProductionManager.load_save_data({})
 	exit_showcase()
 	play_seconds = 0.0
 	moon_city_celebrated = false
@@ -1945,9 +1986,12 @@ func delete_save(remove_file := true, rebuild := true) -> void:
 	galaxy_unlocked      = false
 	discovered_asteroids = []
 	asteroid_scan_counts = {}
-	# the seed typed in the New Game window (SessionPrep), else a random one
+	# The real world's seed is drawn in New Game. The simulation uses Corara.
 	home_planet_seed     = int(pending_setup.get("seed", randi_range(1000, 99999)))
 	home_planet_name     = String(pending_setup.get("name", ""))
+	if bool(pending_setup.get("play_tutorial", false)):
+		home_planet_seed = SessionPrep.tutorial_seed()
+		home_planet_name = ""
 	home_star_idx        = -1
 	home_planet_idx      = -1
 	_home_solar          = null
@@ -1956,6 +2000,7 @@ func delete_save(remove_file := true, rebuild := true) -> void:
 	moon_local_moonstone = 0.0
 	trade_reserves.clear()
 	trade_pressure.clear()
+	Trade.reset_session()
 	trade_history.clear()
 	trade_orders.clear()
 	trade_log.clear()
@@ -1997,6 +2042,8 @@ func delete_save(remove_file := true, rebuild := true) -> void:
 	global_resources.clear()
 	Economy.invalidate_caps()
 	_planet_progress.clear()
+	_planet_data_cache.clear()
+	_pending_poi_restore.clear()
 	# the old game's ships (freighters, landers) must not keep flying in the new one
 	if has_node("/root/ShipManager"):
 		get_node("/root/ShipManager").deserialize([])

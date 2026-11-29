@@ -103,11 +103,11 @@ static func trait_picker_open() -> bool:
 ## The world's first waiting pick, in icons more than words (the words are in
 ## the tooltips): three trait cards, a re-roll and "later" (the pick stays waiting).
 static func open_trait_picker(host: Node, planet_seed: int) -> void:
-	if PlanetTags.offers_of(planet_seed).is_empty():
+	if trait_picker_open() or PlanetTags.offers_of(planet_seed).is_empty():
 		return
 	var pd := GameState.get_planet_data(planet_seed)
-	var o := _overlay(host, pd.planet_name if pd else "This world",
-		"Pick a trait // It stays for good", TRAIT_DIM)
+	var o := _overlay(host, pd.planet_name if pd else Narrative.ui("world.new"),
+		Narrative.ui("course.pick_trait"), TRAIT_DIM)
 	var layer: CanvasLayer = o[0]
 	_trait_layer = layer
 	var col: VBoxContainer = o[1]
@@ -115,6 +115,9 @@ static func open_trait_picker(host: Node, planet_seed: int) -> void:
 	row.add_theme_constant_override("separation", 16)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(row)
+	if ColonyTutorial.is_simulation():
+		_fill_trait_cards(row, planet_seed, layer)
+		return
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 12)
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -237,9 +240,12 @@ static func _trait_card(def: TraitDef, planet_seed: int, layer: CanvasLayer) -> 
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL   # CHOOSE at the foot of each card
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(sp)
-	var btn := IconButton.create("CHOOSE", "confirm", IconButton.Variant.POSITIVE)
+	var btn := IconButton.create(Narrative.ui("course.choose_trait"), "confirm", IconButton.Variant.POSITIVE)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var tid := def.trait_id
+	if ColonyTutorial.is_simulation() and tid != PlanetTags.CRADLE:
+		btn.disabled = true
+		item.modulate.a = 0.45
 	btn.pressed.connect(func() -> void:
 		if PlanetTags.choose(planet_seed, tid):
 			AudioManager.play("building_done")

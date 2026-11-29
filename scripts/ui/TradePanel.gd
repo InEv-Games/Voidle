@@ -165,7 +165,7 @@ func _show_trade_tip() -> void:
 	var qty := _click_qty(id, selling)
 	if selling:
 		qty = minf(qty, Trade.sellable(id))
-	else:
+	elif not ColonyTutorial.is_simulation() or Trade.buy_cost(id, qty) > GameState.credits or Trade.room(id) < qty:
 		qty = minf(qty, Trade.max_buy(id))
 	var credits := Trade.sell_value(id, qty) if selling else Trade.buy_cost(id, qty)
 	var key := "%s|%s|%s|%s" % [id, selling, Economy.fmt(qty), Economy.fmt(credits)]
@@ -277,7 +277,7 @@ static func _joy_shoulder(right: bool) -> bool:
 ## Units a click trades: one lot, ×10 with Shift/LB, everything with Ctrl/Cmd/RB.
 static func _click_qty(id: String, selling: bool) -> float:
 	if ColonyTutorial.active():
-		return ColonyTutorial.trade_limit(id, selling, lot(id))
+		return ColonyTutorial.trade_limit(id, selling, INF if ColonyTutorial.is_simulation() else lot(id))
 	if Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META) or _joy_shoulder(true):
 		return Trade.sellable(id) if selling else Trade.max_buy(id)
 	return lot(id) * (10.0 if (Input.is_key_pressed(KEY_SHIFT) or _joy_shoulder(false)) else 1.0)

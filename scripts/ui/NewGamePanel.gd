@@ -67,7 +67,7 @@ func _ready() -> void:
 	_leader_edit.placeholder_text = Narrative.ui("new_game.leader_name")
 	_colony_edit.placeholder_text = Narrative.ui("new_game.colony_name")
 	_name_edit.placeholder_text = Narrative.ui("new_game.world_name")
-	_assist.label_text = Narrative.ui("new_game.assist")
+	_assist.label_text = Narrative.ui("new_game.tutorial_play")
 	_ok.label_text = Narrative.ui("new_game.begin")
 	_next.label_text = Narrative.ui("button.next")
 	_back.label_text = Narrative.ui("button.back")
@@ -77,8 +77,10 @@ func _ready() -> void:
 	# choices were lost by a stray click); the ✕ and Esc still do. The Dim
 	# still takes the click, so nothing behind it reacts.
 	(_hero.get_node("Title") as Label).autowrap_mode = TextServer.AUTOWRAP_OFF   # one line
-	_choice = {"world": "terran", "moon": "rocky", "civ": "c0", "placement_assist": true,
-		"seed": SessionPrep.tutorial_seed(), "name": ""}
+	_choice = {"world": "terran", "moon": "rocky", "civ": "c0", "play_tutorial": true,
+		"seed": randi_range(SessionPrep.SEED_MIN, SessionPrep.SEED_MAX), "name": ""}
+	if int(_choice["seed"]) == SessionPrep.tutorial_seed():
+		_choice["seed"] = int(_choice["seed"]) + 1
 	# the main menu's planets give way to the preview while it is open
 	_menu_planets(false)
 	closed.connect(func() -> void:
@@ -277,7 +279,7 @@ func _build_logos() -> void:
 # ── The buttons and the steps ────────────────────────────────────────────────
 
 func _assist_tip() -> void:
-	var key := "new_game.assist_on" if bool(_choice["placement_assist"]) else "new_game.assist_off"
+	var key := "new_game.tutorial_play" if bool(_choice["play_tutorial"]) else "new_game.tutorial_skip"
 	TooltipManager.show_tip(Narrative.ui(key), Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip." + key))
 
 func _build_buttons() -> void:
@@ -289,8 +291,9 @@ func _build_buttons() -> void:
 		TooltipManager.hide_tip())
 	_assist.pressed.connect(func() -> void:
 		AudioManager.play("click")
-		var enabled := not bool(_choice["placement_assist"])
-		_choice["placement_assist"] = enabled
+		var enabled := not bool(_choice["play_tutorial"])
+		_choice["play_tutorial"] = enabled
+		_assist.label_text = Narrative.ui("new_game.tutorial_play" if enabled else "new_game.tutorial_skip")
 		_assist.icon_name = "confirm" if enabled else "empty"
 		_assist_tip())
 	_next.pressed.connect(func() -> void:

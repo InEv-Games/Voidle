@@ -424,6 +424,28 @@ Başlangıç commit'i `f4f8e2a`.
 - `BuildingDef`, `DistrictDef`, `SkillTree` ve `CompanionDef` artık oyuncuya gösterilen metinleri CSV'den alır. Öğretici, Trade, kaynak tooltip'leri ve eski kayıtların kullandığı bildirimler de ilgili tablolara bağlandı. Ödül ve ücret bilgileri oyun verilerinden okunur.
 - CSV biçimi ve metin anahtarları kaynak dosyalarından kontrol edildi. Godot çalıştırılmadı. Son öğretici turu bekliyor.
 
+## 29 Kasım 2026
+
+### Öğreticinin sabit Corara yerleşimi
+
+Başlangıç commit'i `a18f7ab`.
+
+- `SessionPrep.tutorial_seed()` Corara'nın 17859 dünya seed'ini üreten `610499359804634315` kodunu kullanır. `TutorialSites.fixed_plan()` altı yüzey işaretini hazır verir. `PlanetaryView._suggest_city_sites()` planı ilk City gösterilmeden kayda yazar. Mevcut kayıtların sakladığı yerleşimler aynı şekilde okunur.
+- Godot'ta 41 aday dünya tarandı. Corara'da Residential 4×, Energy 4×, Commercial 5×, Science 5× ve Production 6× değerleri hem yerleştirme anında hem tüm district'ler kurulduktan sonra doğrulandı. Science göl kenarında, Energy türbine uygun dağ sahasında. Beş district de Capital'e karadan bağlanabiliyor.
+
+### Field Lab sonrasında şebeke genişletmesi
+
+- Öğretici Field Lab tamamlanınca Upgrade Tree düğmesini gösterir. Sıradaki adımlar Energy District Lv 2 ve dördüncü Solar Array'dir. Mining Operations ve Production bunları izler. İki enerji adımının İngilizce ve Türkçe replikleri yeni sıraya göre güncellendi.
+- `ColonyTutorial.migrate_progress()` eski adım numaralarını kayıt yüklenirken adım kimliklerine çevirir. Field Lab öncesindeki eski enerji adımlarından devam eden oyuncular Science District'e geçer. Bitmiş enerji yükseltmesi ve dördüncü Solar Array yeniden istenmez. Godot çalıştırılmadı.
+
+### Öğretici simülasyonu ve gerçek koloni
+
+- Yeni Oyun ekranında öğretici oynanabilir veya atlanabilir. Simülasyon Corara'nın sabit seed'ini ve yerleşimlerini kullanır. Gerçek koloni ayrı bir seed ile başlar. İlk City'nin yerini oyuncu belirler. City bitince Capital District Lv 2 olur. Etüt Bürosu, İletişim İstasyonu ve Yönetim Binası hazır gelir. Danışman seçimi bundan sonra açılır.
+- Gerçek başlangıçta Mining Operations, Trade Access ve Civilization Studies açık gelir. Bu araştırmalar sonraki Science fiyatlarını artırır. Basic Processing oyuncunun kararına bırakılır. Capital bina yuvaları simülasyonda ve gerçek oyunda ilk üç seviye için 2, 4 ve 6'dır.
+- Simülasyon kamera kontrolleri, yüzey taraması ve Cradle World ile açılır. Lensler district adımlarıyla görünür. İnşa seçimleri ve Bildirimler sıradaki eylemi vurgular. Araştırma ağacı tüm düğümleri gösterir ve o adımda yalnızca hedef araştırmanın alınmasına izin verir. Diyaloglar ve yeni arayüz metinleri mevcut İngilizce ve Türkçe CSV dosyalarına eklendi.
+- Simülasyonda kaynak ihtiyacı Devam Et tooltip'inde görünür. Yalnızca eksik miktar eklenir. İnşa ve ilk Goods çevrimi arasında bütçe planlanırken koloni saati durur. Konut uyarıları için Capital Lv 2'nin simülasyondaki iş gücü bedeli 3.250. Depo dersi 20 Ferrite kapasitesiyle başlayıp 2 Ferrite taşmasını gösterir. Goods Factory'nin simülasyondaki inşaatı 273 Credits ve 55 Ferrite, ilk çevrimi 4 Ferrite'tir.
+- Son bölümde 36 Ferrite satılır ve Arkeoloji Bürosu için eksik Goods alınır. Simülasyon Büro inşa edilmeden kapanır. Kazılar ve Bolo gerçek kolonide oyuncunun ilerleyişine bağlıdır. Simülasyon ilerlemesi, araştırmaları ve kaynakları gerçek oyuna aktarılmaz.
+
 ## Başka bir AI ile kod incelemesi
 
 Repo kökünde ilk komut dalı ve çalışma ağacını, ayrı `git diff` komutları ise değişiklik gruplarının başlangıç commit’ine göre güncel farklarını gösterir. Bu dosyalarda yeni işler başladıysa inceleme çıktısı onları da kapsar.

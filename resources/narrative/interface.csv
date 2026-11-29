@@ -25,7 +25,6 @@ glossary.idle,Idle population,Boştaki nüfus
 glossary.kardashev,Kardashev scale,Kardaşev ölçeği
 settings.language,LANGUAGE,DİL
 settings.tutorial,TUTORIAL,ÖĞRETİCİ
-settings.tutorial.note,Every new colony begins with the tutorial. Choose placement assist in New Game.,Her yeni koloni öğreticiyle başlar. Yerleştirme yardımını Yeni Oyun ekranında seç.
 settings.title,Settings,Ayarlar
 settings.audio,AUDIO,SES
 settings.display,DISPLAY,GÖRÜNTÜ
@@ -108,7 +107,6 @@ new_game.civilization,CIVILIZATION TYPE,MEDENİYET TİPİ
 new_game.world,START WORLD,BAŞLANGIÇ DÜNYASI
 new_game.setup,COLONY SETUP,KOLONİ KURULUMU
 new_game.begin,BEGIN,BAŞLA
-new_game.assist,PLACEMENT ASSIST,YERLEŞTİRME YARDIMI
 new_game.leader_name,Leader name,Lider adı
 new_game.colony_name,Colony name,Koloni adı
 new_game.world_name,World name,Gezegen adı
@@ -116,8 +114,6 @@ new_game.no_logo,No logo,Logo yok
 new_game.no_logo_demo,LOGO LOCKED,LOGO KİLİTLİ
 new_game.locked,Locked.,Kilitli.
 new_game.unlocked_later,Unlocked. Starting here comes in a later build.,Kilit açıldı. Buradan başlama seçeneği sonraki sürümde gelecek.
-new_game.assist_on,Placement assist on,Yerleştirme yardımı açık
-new_game.assist_off,Placement assist off,Yerleştirme yardımı kapalı
 inbox.title,Notifications,Bildirimler
 inbox.dig,EXCAVATIONS,KAZILAR
 inbox.expedition,EXPEDITIONS,SEFERLER
@@ -324,3 +320,48 @@ legacy_guide.grant,Tutorial supplies  {amount},Öğretici desteği  {amount}
 legacy_guide.place_district,Place {district},{district} yerleştir
 legacy_guide.district,a district,District
 legacy_guide.build,Build {building},{building} kur
+"new_game.tutorial_play","PLAY TUTORIAL","ÖĞRETİCİYİ OYNA"
+"new_game.tutorial_skip","SKIP TUTORIAL","ÖĞRETİCİYİ ATLA"
+"course.scan","SCAN SURFACE","YÜZEYİ TARA"
+"course.pick_trait","Choose a planet trait","Bir gezegen özelliği seç"
+"course.choose_trait","CHOOSE","SEÇ"
+"course.unknown_size","Planet size unknown","Gezegenin boyutu bilinmiyor"
+"course.unknown_atmosphere","Atmospheric density unknown","Atmosfer yoğunluğu bilinmiyor"
+"course.no_slots","No free slots","Boş yuva yok"
+"course.other_building","Unavailable in this lesson","Bu adımda kullanılamaz"
+"course.other_research","Research other nodes after this lesson","Diğer araştırmalar bu adımda alınamaz"
+"course.new_city","NEW CITY","YENİ ŞEHİR"
+"course.add_district","ADD DISTRICT","DISTRICT EKLE"
+"course.empty_slot","EMPTY SLOT","BOŞ YUVA"
+"course.click_build","Click to build","Kurmak için tıkla"
+"course.city_full","City full. Level it up to add districts.","City dolu. District eklemek için City'yi yükselt."
+"course.level_up","LEVEL UP  LV {level} → {next}","YÜKSELT  SV {level} → {next}"
+"course.city_level_up","CITY LV {level} → {next}","CITY SV {level} → {next}"
+"course.normal","NORMAL","NORMAL"
+"course.lens","LENSES","LENSLER"
+"log.advisor_appointed","{advisor} was appointed as advisor.","{advisor} danışman olarak atandı."
+"lens.energy","Energy","Enerji"
+"lens.residential","Population","Nüfus"
+"lens.commercial","Commercial","Ticaret"
+"lens.science","Science","Bilim"
+"lens.production","Production","Üretim"
+"lens.site_buildings","Researched buildings available here","Burada kurulabilen araştırılmış binalar"
+"lens.title","{name} lens","{name} lensi"
+"course.site_bonus","{name} here","Bu arazide {name}"
+"course.site_no_bonus","No bonus for {name} here.","Bu arazide {name} bonusu yok."
+"course.click_place","Click to place","Yerleştirmek için tıkla"
+"course.cant_place","Can't place","Yerleştirilemez"
+"course.found_city","FOUND CITY","ŞEHİR KUR"
+"course.city_title","City - Level {level}","City - Seviye {level}"
+"course.planet_level","{planet} - Level {level}","{planet} - Seviye {level}"
+"planet.size.small","Small world","Küçük gezegen"
+"planet.size.medium","Medium world","Orta boy gezegen"
+"planet.size.large","Large world","Büyük gezegen"
+"planet.size.description","Planet size: {size}.","Gezegen boyutu: {size}."
+"planet.atmosphere.none","No atmosphere","Atmosfer yok"
+"planet.atmosphere.thin","Thin atmosphere","Seyrek atmosfer"
+"planet.atmosphere.standard","Standard atmosphere","Normal atmosfer"
+"planet.atmosphere.dense","Dense atmosphere","Yoğun atmosfer"
+"planet.atmosphere.description","Atmospheric density: {density}. Wind Turbines need an atmosphere.","Atmosfer yoğunluğu: {density}. Rüzgâr Türbinleri atmosfer gerektirir."
+"planet.atmosphere.none_description","Wind Turbines need an atmosphere.","Rüzgâr Türbinleri atmosfer gerektirir."
+"course.preparing_lesson","Preparing the surface map","Yüzey haritası hazırlanıyor"

@@ -81,7 +81,7 @@ const COLONY_TRAITS := {
 ## range. Anything typed (a long number, a word) is folded into it (seed_of).
 const SEED_MIN := 1000
 const SEED_MAX := 99999
-const TUTORIAL_SEED_CODE := "847209631758492063"
+const TUTORIAL_SEED_CODE := "610499359804634315"
 const NAME_MAX := 20
 
 static var _popup: ModalPopup = null

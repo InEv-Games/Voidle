@@ -82,6 +82,8 @@ static func city_level_credits(next: int) -> float:
 
 ## Population for City level `next`: base × (next−1 if linear) × growth^(next−2).
 static func city_level_pop(next: int) -> int:
+	if ColonyTutorial.is_simulation() and next == 2:
+		return 1100
 	var c: BalanceConfig = Balance.cfg
 	var lin := float(next - 1) if c.city_level_pop_linear else 1.0
 	return int(round(c.city_level_pop_base * lin * pow(c.city_level_pop_growth, float(next - 2))))

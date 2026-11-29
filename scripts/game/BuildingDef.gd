@@ -128,6 +128,8 @@ func is_moon_only() -> bool:
 @export var pop_cost: int = -1
 
 func pop_use() -> int:
+	if ColonyTutorial.is_simulation() and building_id == "survey_office":
+		return 0
 	var workers := Balance.cfg.building_workers_by_tier
 	if is_wonder:
 		return workers[3] * WONDER_TIER_MULTIPLIER
@@ -141,6 +143,14 @@ func pop_use() -> int:
 	if not planet_bonus.is_empty():
 		return 250
 	return [125, 250, 750, 2250][clampi(econ_tier(), 0, 3)]
+
+func energy_flow() -> float:
+	if ColonyTutorial.is_simulation():
+		match building_id:
+			"communications_station": return -5.0
+			"government_building": return -1.0
+			"refinery": return -3.0
+	return energy_per_tick
 
 ## Building tier 0–3 (§8.1: 0 = no research, 3 = advanced). Separate from the
 ## civilization type: Civilization 0 holds Tier 0–3 models.
@@ -385,9 +395,12 @@ static func find(bid: String) -> BuildingDef:
 ## Buildings a district of `poi_type` can hold. Cities hold the Capital's
 ## planet-wide boost buildings; each other district type its own production line.
 static func for_poi_and_planet(poi_type: POIData.POIType, planet_type: PlanetData.Type,
-		orbital := false) -> Array[BuildingDef]:
+		orbital := false, show_locked := false) -> Array[BuildingDef]:
 	var result: Array[BuildingDef] = []
-	for b in available_buildings():
+	var source := all() if show_locked else available_buildings()
+	for b: BuildingDef in source:
+		if b.retired or b.min_civilization > GameState.playable_content_type or not ColonyTutorial.building_available(b.building_id):
+			continue
 		if poi_type in b.allowed_poi_types and b.allows_planet(planet_type, poi_type) and not (orbital and b.surface_only):
 			result.append(b)
 	result.sort_custom(func(x: BuildingDef, y: BuildingDef) -> bool: return x.list_order() < y.list_order())

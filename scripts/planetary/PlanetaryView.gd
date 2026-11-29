@@ -239,7 +239,8 @@ func _ready() -> void:
 			_update_panel(current_data)
 			_refresh_pois(current_data)
 			_build_details_panel(current_data)
-			_refresh_active_panel())
+			_refresh_active_panel()
+			_maybe_choose_starter_advisor.call_deferred())
 	_refresh_solar_btn()
 	_register_mission_tasks()
 	_register_context_commands()
@@ -248,6 +249,9 @@ func _ready() -> void:
 	TutorialManager.highlight_cleared.connect(_on_tutorial_highlight_clear)
 	get_node("/root/SkillTree").skill_unlocked.connect(func(_id: String) -> void:
 		_lens_tip_cell = ""
+		if ColonyTutorial.is_simulation() and SkillTreeView.is_open:
+			return
+		_refresh_lens()
 		for k: String in _bar_meta:
 			_refresh_bar_label_status(k)
 		_refresh_district_energy_lbl()
@@ -880,6 +884,8 @@ func _start_tut_node_pulse(node: Control) -> void:
 		_tut_highlight_node.modulate = Color.WHITE
 	if not is_instance_valid(node):
 		return
+	if ColonyTutorial.is_simulation():
+		_tut_highlight_node = node
 	node.modulate = Color.WHITE
 	_tut_node_tween = create_tween().set_loops()
 	_tut_node_tween.tween_property(node, "modulate", Color(2.2, 2.0, 1.6, 1.0), 0.50)
@@ -1388,7 +1394,8 @@ func _input(event: InputEvent) -> void:
 			planet_renderer.begin_drag(_rmb["from"])
 		if _rmb["drag"]:
 			planet_renderer.drag_to(mm.position)
-			ColonyTutorial.note("turn")
+			if not ColonyTutorial.is_simulation():
+				ColonyTutorial.note("turn")
 			get_viewport().set_input_as_handled()
 			return
 
@@ -1797,7 +1804,7 @@ func _tick_key_spin(delta: float) -> void:
 	if dir == Vector2.ZERO and _key_spin_vel.length_squared() < 1e-4:
 		_key_spin_vel = Vector2.ZERO
 		return
-	if dir != Vector2.ZERO:
+	if dir != Vector2.ZERO and not ColonyTutorial.is_simulation():
 		ColonyTutorial.note("turn")
 	if planet_renderer.tilt_locked:
 		_key_spin_vel.y = 0.0
@@ -3028,6 +3035,9 @@ func _maybe_require_first_city() -> void:
 		return
 	if not ColonyTutorial.permits_district(city_def.id):
 		return
+	if GameState.story_flags.has(ColonyTutorial.STARTER_PENDING) and not Narrative.has_played("opening_arrival"):
+		Narrative.play("opening_arrival", {"on_done": func(_exit: String) -> void: _maybe_require_first_city.call_deferred()})
+		return
 	# the opening comes first: the story, the advisor, the handover (playtest 07.11 J)
 	if GameState.onboarding_stage != "done" and not GameState.showcase_mode:
 		# the panel stays shut through the story; it opens once the City stands
@@ -3067,9 +3077,32 @@ func _choose_tutorial_advisor() -> void:
 			if not GameState.unlocked_advisors.has(advisor):
 				GameState.unlocked_advisors.append(advisor)
 		GameState.appoint_advisor(id)
-		Narrative.log_event("%s was appointed as advisor." % GameState._advisor_name(id))
+		GameState.story_flags.erase(ColonyTutorial.STARTER_ADVISOR)
+		Narrative.log_event(Narrative.ui("log.advisor_appointed", {"advisor": GameState._advisor_name(id)}))
 		_onboarding_busy = false
 		GameState.save())
+
+func _maybe_choose_starter_advisor() -> void:
+	if current_data != null and current_data.seed == GameState.home_planet_seed \
+			and GameState.story_flags.has(ColonyTutorial.STARTER_ADVISOR) and not Narrative.is_busy():
+		_choose_tutorial_advisor()
+
+var _course_scan_opened := false
+
+func _open_course_scan() -> void:
+	if _course_scan_opened:
+		return
+	_course_scan_opened = true
+	_reveal_panel()
+	_build_planet_overview(current_data)
+
+func _open_course_cradle() -> void:
+	if current_data == null or GameOverlays.trait_picker_open():
+		return
+	var seed_key := str(current_data.seed)
+	if PlanetTags.offers_of(current_data.seed).is_empty():
+		GameState.tag_offers[seed_key] = [[PlanetTags.CRADLE, "clear_skies", "fertile_basins"]]
+	GameOverlays.open_trait_picker(self, current_data.seed)
 
 func _open_tutorial_district(label: String, capital_panel := false) -> void:
 	var poi := _find_poi(current_data, label)
@@ -3083,12 +3116,83 @@ func _open_tutorial_district(label: String, capital_panel := false) -> void:
 		_build_district_panel(poi, current_data)
 
 func _refresh_colony_course() -> void:
+	if ColonyTutorial.is_simulation():
+		_on_tutorial_highlight_clear()
 	if _ui_held and not _awaiting_capital(current_data):
 		_maybe_require_first_city()
 	_rebuild_lens_bar()
 	HUDManager._sync_shortcuts()
+	if ColonyTutorial.is_simulation() and is_instance_valid(_dd_layer):
+		_dd_layer.queue_free()
+		_dd_layer = null
+		_active_slot_dropdown = null
 	_refresh_active_panel()
 	_refresh_excavation_sites()
+
+var _course_cam_step := ""
+var _course_cam_dir := Vector2.ZERO
+var _course_cam_moved := 0.0
+var _course_zoom_start := 1.0
+var _course_shade: Control
+var _course_shade_opening := Rect2()
+
+func _update_course_shade() -> void:
+	if not ColonyTutorial.is_simulation():
+		return
+	var target := _tut_highlight_node
+	var show_target := is_instance_valid(target) and target.is_visible_in_tree() \
+		and not Narrative.is_busy() and not Inbox.is_open() and not TradePanel.is_open() \
+		and not SkillTreeView.is_open and not _is_placing_site()
+	if not show_target:
+		if is_instance_valid(_course_shade):
+			_course_shade.hide()
+		return
+	if not is_instance_valid(_course_shade):
+		var layer := CanvasLayer.new()
+		layer.layer = 231
+		add_child(layer)
+		_course_shade = Control.new()
+		_course_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_course_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		layer.add_child(_course_shade)
+		_course_shade.draw.connect(_draw_course_shade)
+	var opening := target.get_global_rect().grow(4.0).intersection(_course_shade.get_rect())
+	_course_shade.visible = opening.has_area()
+	if opening != _course_shade_opening:
+		_course_shade_opening = opening
+		_course_shade.queue_redraw()
+
+func _draw_course_shade() -> void:
+	var opening := _course_shade_opening
+	var extent := _course_shade.size
+	var dim := Color(0.0, 0.0, 0.0, 0.34)
+	_course_shade.draw_rect(Rect2(0.0, 0.0, extent.x, opening.position.y), dim)
+	_course_shade.draw_rect(Rect2(0.0, opening.end.y, extent.x, extent.y - opening.end.y), dim)
+	_course_shade.draw_rect(Rect2(0.0, opening.position.y, opening.position.x, opening.size.y), dim)
+	_course_shade.draw_rect(Rect2(opening.end.x, opening.position.y, extent.x - opening.end.x, opening.size.y), dim)
+
+func _tick_course_camera() -> void:
+	if not ColonyTutorial.is_simulation():
+		return
+	var step := ColonyTutorial.step()
+	if step not in ["turn", "zoom"] or not ColonyTutorial.acknowledged():
+		return
+	if _panel_open:
+		_tuck_panel(true)
+	var dir := Vector2(planet_renderer.get_rotation_offset(), planet_renderer.tilt)
+	if step != _course_cam_step:
+		_course_cam_step = step
+		_course_cam_dir = dir
+		_course_cam_moved = 0.0
+		_course_zoom_start = _zoom_target
+	if step == "turn":
+		var turn := Vector2(angle_difference(_course_cam_dir.x, dir.x), dir.y - _course_cam_dir.y)
+		_course_cam_moved += turn.length()
+		_course_cam_dir = dir
+		if _course_cam_moved >= deg_to_rad(25.0):
+			ColonyTutorial.note("turn")
+	elif maxf(_zoom / _course_zoom_start, _course_zoom_start / _zoom) >= 1.20:
+		ColonyTutorial.note("zoom")
 
 ## Closes the planet panel: at once (`snap`, nothing on screen yet) or sliding.
 func _tuck_panel(snap: bool) -> void:
@@ -4122,7 +4226,9 @@ func _set_planet_hero(data: PlanetData) -> void:
 	var items: Array = []
 	for t: Array in _planet_tag_items(data).slice(0, 2):
 		items.append([t[0], t[1], t[2]])
-	var caption: String = PLANET_TYPE_NAMES[data.planet_type] + (" - Level %d" % pp.level if pp.is_colonized else "")
+	var caption: String = PLANET_TYPE_NAMES[data.planet_type]
+	if pp.is_colonized:
+		caption = Narrative.ui("course.planet_level", {"planet": caption, "level": pp.level})
 	_set_hero(caption, data.planet_name, items)
 
 var _name_form_overlay: Control = null
@@ -4682,6 +4788,9 @@ func _planet_energy_balance(_pp: PlanetProgress) -> float:
 ## with their effect, and a "choose a trait" tag while a pick waits.
 ## [[text, HeroTag.Tone, tooltip, kind ("info" | "trait" | "pick")], …]
 func _planet_tag_items(data: PlanetData) -> Array:
+	if ColonyTutorial.is_simulation() and not GameState.is_scanned(data.seed):
+		return [["?", HeroTag.Tone.PLAIN, Narrative.ui("course.unknown_size"), "info"],
+			["?", HeroTag.Tone.PLAIN, Narrative.ui("course.unknown_atmosphere"), "info"]]
 	var st := PlanetTags.size_tag(data)
 	var at := PlanetTags.atmosphere_tag(data)
 	var out: Array = [[st[0], HeroTag.Tone.PLAIN, st[1], "info"], [at[0], HeroTag.Tone.PLAIN, at[1], "info"]]
@@ -5457,6 +5566,9 @@ var _last_hud_h := -1.0
 func _process(delta: float) -> void:
 	# drag easing / fling first, so every layer this frame sees the same globe
 	planet_renderer.tick_motion(delta)
+	_tick_course_camera()
+	_update_course_shade()
+	_maybe_choose_starter_advisor()
 	_place_objectives()
 	if not _build_tip_ctx.is_empty():
 		_show_build_row_tip()   # Shift / Ctrl change how many a click buys
@@ -5707,7 +5819,7 @@ func _rebuild_lens_bar() -> void:
 	_lens_menu.add_child(list)
 	row.add_child(_lens_menu)
 	# NORMAL: the plain map, no lens
-	var nb := _make_lens_button("NORMAL", Color(0.80, 0.84, 0.95), func() -> void:
+	var nb := _make_lens_button(Narrative.ui("course.normal"), Color(0.80, 0.84, 0.95), func() -> void:
 		_set_role("")
 		_set_lens_menu(false))
 	nb.set_meta("tint", Color(0.80, 0.84, 0.95))
@@ -5721,7 +5833,7 @@ func _rebuild_lens_bar() -> void:
 		var info: Dictionary = FeatureMap.ROLES[role]
 		var tint: Color = info["tint"]
 		var cap_role := role
-		var b := _make_lens_button(String(info["label"]).to_upper(), tint, func() -> void:
+		var b := _make_lens_button(Narrative.ui("lens." + role).to_upper(), tint, func() -> void:
 			if not GameState.is_scanned(current_data.seed):
 				AudioManager.play("error")
 				_show_unlock_toast("Not scanned yet", "Scan this world's surface from orbit to use its lenses.")
@@ -5756,6 +5868,10 @@ func _rebuild_lens_bar() -> void:
 	_lens_main.pressed.connect(func() -> void:
 		AudioManager.play("click")
 		_set_lens_menu(not _lens_menu_open))
+	if ColonyTutorial.is_simulation() and ColonyTutorial.acknowledged() \
+			and ColonyTutorial.LENSES.has(ColonyTutorial.step()) \
+			and not GameState.story_flags.has("course:lens:" + String(ColonyTutorial.LENSES[ColonyTutorial.step()])):
+		_start_tut_node_pulse(_lens_main)
 	# top row: [orbit toggle] [LENS], right-aligned so the button stays put
 	_lens_top = HBoxContainer.new()
 	_lens_top.alignment = BoxContainer.ALIGNMENT_END
@@ -5925,6 +6041,11 @@ func _tick_surface_scan(delta: float) -> void:
 		if is_instance_valid(_scan_canvas):
 			_scan_canvas.queue_redraw()
 		GameState.scanned_bodies[seed_val] = true
+		if ColonyTutorial.is_simulation() and seed_val == GameState.home_planet_seed:
+			AudioManager.process_done()
+			_refresh_colony_course()
+			GameState.save()
+			return
 		# a newly scanned world draws its trait: pick one of three (PlanetTags)
 		var scanned := GameState.get_planet_data(seed_val)
 		if scanned != null and PlanetTags.traits_of(seed_val).is_empty() and PlanetTags.offers_of(seed_val).is_empty():
@@ -6029,7 +6150,7 @@ func _style_lens_bar() -> void:
 		b.variant = IconButton.Variant.NEUTRAL if role == _role else IconButton.Variant.DEFAULT
 	# the one button names the lens that's on (no "LENS": the menu says it)
 	if _lens_main != null and is_instance_valid(_lens_main):
-		var on := "NORMAL" if _role == "" else String(FeatureMap.ROLES[_role]["label"]).to_upper()
+		var on := Narrative.ui("course.normal") if _role == "" else Narrative.ui("lens." + _role).to_upper()
 		_lens_main.text = on   # just the lens that's on
 		# a lens on reads as selected (Neutral), like the lenses in its menu
 		_lens_main.theme_type_variation = UIStyle.DEFAULT if _role == "" else UIStyle.NEUTRAL
@@ -6239,6 +6360,7 @@ func _try_lens_hotkey(ke: InputEventKey) -> bool:
 ## With a lens on, hovering the globe tells what that spot gives the role:
 ## "Production here  +30%" and the features behind it (on them full, near half).
 var _lens_tip_cell := ""
+var _lens_tip_title := ""
 func _tick_lens_tip() -> void:
 	var mouse := (planet_renderer.global_position + planet_renderer.size * 0.5) \
 		if (_world_cursor_active and planet_renderer != null) else get_viewport().get_mouse_position()
@@ -6263,8 +6385,7 @@ func _tick_lens_tip() -> void:
 			if _world_cursor_active:
 				TooltipManager.clear_focus_point()
 			# only our own tip: the mouse may have moved onto a button with its own
-			var shown := TooltipManager.shown_title()
-			if shown.ends_with(" LENS") or shown == "GEOGRAPHY":
+			if TooltipManager.shown_title() == _lens_tip_title.to_upper():
 				TooltipManager.hide_tip()
 		return
 	if _world_cursor_active:
@@ -6285,7 +6406,8 @@ func _tick_lens_tip() -> void:
 			if TooltipManager.shown_title() == "GEOGRAPHY":
 				TooltipManager.hide_tip()
 			return
-		TooltipManager.show_tip("Geography", "\n".join(names) + "\n\nPick a lens below to see what each one boosts.")
+		_lens_tip_title = "Geography"
+		TooltipManager.show_tip(_lens_tip_title, "\n".join(names) + "\n\nPick a lens below to see what each one boosts.")
 		return
 	var info: Dictionary = FeatureMap.ROLES[_role]
 	var site := FeatureMap.shares(current_data, hit["lon"], hit["lat"])
@@ -6303,11 +6425,24 @@ func _tick_lens_tip() -> void:
 			var extra := base * (SkillTree.get_feature_mult(fid) - 1.0)
 			if extra > 0.0005:
 				lines.append("  %s Specialisation  +%s%%" % [FeatureMap.feature_name(fid), _pct(extra)])
-	var head := "No bonus for %s here." % String(info["label"]).to_lower() if total <= 0.004 \
-		else "%s here  %s" % [info["label"], Economy.mult_text(1.0 + total)]
+	var label := Narrative.ui("lens." + _role)
+	var head := Narrative.ui("course.site_no_bonus", {"name": label}) if total <= 0.004 \
+		else Narrative.ui("course.site_bonus", {"name": label}) + "  " + Economy.mult_text(1.0 + total)
 	if not lines.is_empty():
 		head += "\n\n" + "\n".join(lines)
-	TooltipManager.show_tip(String(info["label"]) + " lens", head)
+	var role_def_id := int(ColonyTutorial.DISTRICTS.get(_role, -1))
+	if role_def_id >= 0:
+		var def := DistrictDef.find(role_def_id as DistrictDef.Type)
+		var terrain := TerrainSampler.sample(current_data, hit["lon"], hit["lat"])
+		var probe := _site_probe(def, {}, bool(terrain["coastal"]), int(terrain["terrain"]), hit["lon"], hit["lat"])
+		var buildings := _site_building_rows(def, probe)
+		if not buildings.is_empty():
+			var choices: PackedStringArray = []
+			for row: Array in buildings:
+				choices.append(String(row[0]))
+			head += "\n\n" + Narrative.ui("lens.site_buildings") + "\n" + "\n".join(choices)
+	_lens_tip_title = Narrative.ui("lens.title", {"name": label})
+	TooltipManager.show_tip(_lens_tip_title, head)
 
 ## Shows one role's overlay ("" = none).
 func _set_role(role: String) -> void:
@@ -6367,7 +6502,7 @@ func _refresh_lens() -> void:
 		tex = FeatureMap.role_texture(current_data.seed, _role)
 	mat.set_shader_parameter("lens_tex", tex)
 	mat.set_shader_parameter("lens_alpha", 1.0 if tex != null else 0.0)
-	mat.set_shader_parameter("wind_vis", 1.0 if _role == "energy" else 0.0)   # Mountain currents
+	mat.set_shader_parameter("wind_vis", 1.0 if _role == "energy" and SkillTree.is_unlocked("wind_power") else 0.0)
 	var wind_tex: ImageTexture = FeatureMap.wind_texture(current_data.seed) if current_data != null else null
 	mat.set_shader_parameter("wind_tex", wind_tex)
 	mat.set_shader_parameter("wind_on", 1.0 if wind_tex != null else 0.0)
@@ -6534,7 +6669,7 @@ func _can_hover_excavation(at: Vector2) -> bool:
 
 func _set_zoom_target(z: float, anchor: Vector2) -> void:
 	var target := clampf(z, ZOOM_SYSTEM if _system_zoom_ok() else ZOOM_MIN, _zoom_max())
-	if not is_equal_approx(target, _zoom_target):
+	if not ColonyTutorial.is_simulation() and not is_equal_approx(target, _zoom_target):
 		ColonyTutorial.note("zoom")
 	_zoom_target = target
 	_zoom_anchor = anchor
@@ -6805,7 +6940,10 @@ var _role_before_place := "-"
 func _end_district_placement() -> void:
 	_hover_cell = ""   # the next placing draws its card at once
 	_road_cache.clear()   # roads change once something is placed
-	if _role_before_place != "-":
+	if ColonyTutorial.is_simulation() and _placing_def != null:
+		_set_role("")
+		_role_before_place = "-"
+	elif _role_before_place != "-":
 		_set_role(_role_before_place)
 		_role_before_place = "-"
 	if _reopen_panel_after_place:
@@ -6942,6 +7080,10 @@ func _update_placement_hover() -> void:
 		poi_layer.clear_ghost()
 		return
 	var guided_site := _snap_to_tutorial_site(hit)
+	if ColonyTutorial.is_simulation() and not guided_site:
+		poi_layer.clear_ghost()
+		_hover_road_args.clear()
+		return
 	var chk := TerrainSampler.check_site(current_data, _placing_def, hit["lon"], hit["lat"])
 	if not guided_site:
 		chk["ok"] = false
@@ -7315,10 +7457,6 @@ func _site_probe(def: DistrictDef, tags: Dictionary, coastal: bool, terrain: int
 func _site_building_rows(def: DistrictDef, probe: POIData) -> Array:
 	var rows: Array = []
 	var buildings := BuildingDef.for_poi_and_planet(def.to_poi_type(), current_data.planet_type, def.is_orbital)
-	if ColonyTutorial.active() and def.id == DistrictDef.Type.GENERATOR:
-		var turbine := BuildingDef.find("wind_turbine")
-		if turbine != null and not buildings.has(turbine):
-			buildings.append(turbine)
 	for b: BuildingDef in buildings:
 		if b.required_tag == "" and not b.requires_coastal and b.required_terrain.is_empty() \
 				and b.required_features.is_empty():
@@ -7352,7 +7490,7 @@ func _placement_card(def: DistrictDef, chk: Dictionary, sys: Dictionary, site_na
 	var good := UIStyle.color(&"good")
 	var head: Array = []
 	head.append(["[font_size=%d]%s[/font_size]" % [PLACE_TITLE_FONT, def.display_name],
-		_bb("Click to place", good) if ok else _bb("Can't place", BB_BAD)])
+		_bb(Narrative.ui("course.click_place"), good) if ok else _bb(Narrative.ui("course.cant_place"), BB_BAD)])
 	head.append([_bb(site_name, Color(0.78, 0.82, 0.92)), ""])
 	if not ok:
 		head.append([_bb(String(chk["reason"]) if not chk["ok"] else String(sys["reason"]), BB_BAD), ""])
@@ -7579,6 +7717,11 @@ func _suggest_city_sites(def: DistrictDef) -> Array:
 		var saved: Dictionary = GameState.story_flags.get(TutorialSites.PLAN, {})
 		if saved.has("city"):
 			return [TutorialSites.marker(saved["city"], current_data)]
+		var fixed := TutorialSites.fixed_plan(current_data)
+		if not fixed.is_empty():
+			GameState.story_flags[TutorialSites.PLAN] = fixed
+			GameState.save()
+			return [TutorialSites.marker(fixed["city"], current_data)]
 	var cands: Array = []
 	var lat_lim := int(TerrainSampler.MAX_PLACE_LAT_DEG) - 5
 	for lat_d in range(-lat_lim, lat_lim + 1, 5):
@@ -7694,7 +7837,7 @@ func _prompt_city_name(def: DistrictDef, site: Vector2, cost: float) -> void:
 	edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	p.add_content(edit)
 	var ok_btn := p.confirm_button()
-	ok_btn.label_text = "LAND HERE" if _lunar_landing else "FOUND CITY"
+	ok_btn.label_text = "LAND HERE" if _lunar_landing else Narrative.ui("course.found_city")
 	ok_btn.icon_name = "rocket" if _lunar_landing else "city"
 	if cost > 0.0:
 		ok_btn.counter_items = _cost_items({Economy.CREDITS: cost})
@@ -8006,6 +8149,14 @@ func _build_planet_overview(data: PlanetData) -> void:
 	var planet_page := VBoxContainer.new()
 	planet_page.add_theme_constant_override("separation", 6)
 	root.add_child(planet_page)
+	if ColonyTutorial.is_simulation() and ColonyTutorial.step() == "scan":
+		var scan := IconButton.create(Narrative.ui("course.scan"), "explore", IconButton.Variant.POSITIVE)
+		_live_enable(scan, func() -> bool:
+			return ColonyTutorial.acknowledged() and FeatureMap.has_map(data.seed) and not GameState.is_scanned(data.seed))
+		scan.pressed.connect(func() -> void: _start_surface_scan(data))
+		planet_page.add_child(scan)
+		if ColonyTutorial.acknowledged() and not GameState.is_scanned(data.seed):
+			_start_tut_node_pulse(scan)
 
 	_overview_energy_val = null  # energy shown in top-center HUD
 
@@ -8221,9 +8372,12 @@ func _build_planet_overview(data: PlanetData) -> void:
 	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	# --- LEVEL UP SECTION ---
-	root.add_child(HSeparator.new())
+	if not ColonyTutorial.is_simulation():
+		root.add_child(HSeparator.new())
 
-	if pp.is_upgrading:
+	if ColonyTutorial.is_simulation():
+		pass
+	elif pp.is_upgrading:
 		# revision 12.11: the same in-progress look as the City / Orbit level-ups
 		# (the button itself, LEVELLING UP…, a striped fill), not the old card
 		var up_card := IconButton.create("LEVELLING UP…", "upgrade", IconButton.Variant.POSITIVE)
@@ -8521,9 +8675,17 @@ func _build_district_overview_card(poi: POIData, planet: PlanetData, pp: PlanetP
 			TooltipManager.show_tip("Constructing", "This District is not fully operational yet.\nBuild time: %.0fs" % cap_poi.construct_duration)
 			return
 		if as_city:
+			ColonyTutorial.note("city_need")
 			_build_city_panel(cap_poi, cap_planet)
 		else:
+			if cap_poi.is_city():
+				ColonyTutorial.note("capital_need")
 			_build_district_panel(cap_poi, cap_planet))
+	if ColonyTutorial.is_simulation() and ColonyTutorial.acknowledged() and not poi.constructing:
+		var step := ColonyTutorial.step()
+		if (poi.is_city() and ((as_city and step == "city_need") \
+				or (not as_city and step == "capital_need"))) or ColonyTutorial.course_build_site(planet, poi):
+			_start_tut_node_pulse(card)
 	if cancel_btn == null:
 		return card
 	var row := HBoxContainer.new()
@@ -8620,6 +8782,9 @@ func _select_district_on_planet(label: String) -> void:
 func _build_add_district_card(data: PlanetData, enabled: bool, orbital_only: bool = false,
 		parent: POIData = null) -> VBoxContainer:
 	var wrapper := VBoxContainer.new()
+	if ColonyTutorial.is_simulation():
+		enabled = enabled and ColonyTutorial.permits_district(
+			int(ColonyTutorial.DISTRICTS.get(ColonyTutorial.step(), -1))) and parent != null
 	wrapper.add_theme_constant_override("separation", 0)
 	wrapper.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Orbital tab: don't show the card at all when slots are full
@@ -8634,13 +8799,15 @@ func _build_add_district_card(data: PlanetData, enabled: bool, orbital_only: boo
 			return wrapper
 
 	# NEW CITY / ADD DISTRICT: a Neutral IconButton (scenes/ui/components/IconButton.tscn)
-	var txt := "SLOTS FULL"
+	var txt := Narrative.ui("course.no_slots").to_upper()
 	if enabled:
-		txt = "ADD DISTRICT" if (orbital_only or parent != null) else "NEW CITY"
+		txt = Narrative.ui("course.add_district" if (orbital_only or parent != null) else "course.new_city")
 	var card := IconButton.create(txt, "new", IconButton.Variant.NEUTRAL)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.disabled = not enabled
 	wrapper.add_child(card)
+	if enabled and ColonyTutorial.is_simulation():
+		_start_tut_node_pulse(card)
 
 	var founds_city := parent == null and not orbital_only
 	if founds_city:   # the cost and what's in the way, before the player tries
@@ -8665,7 +8832,7 @@ func _build_add_district_card(data: PlanetData, enabled: bool, orbital_only: boo
 				return
 			# Only one choice (founding a City until other city kinds exist): start placing at once
 			var opts := _district_options(cap_data, orbital_only, parent)
-			if opts.size() == 1 and not orbital_only \
+			if not ColonyTutorial.is_simulation() and opts.size() == 1 and not orbital_only \
 					and not (parent == null and _orbit_option_visible(cap_data)):
 				if opts[0].is_system_anchor() and _found_city_block(cap_data) != "":
 					AudioManager.play("error")
@@ -8748,11 +8915,11 @@ func _show_found_city_tip(data: PlanetData) -> void:
 func _district_options(data: PlanetData, orbital_only: bool, parent: POIData) -> Array[DistrictDef]:
 	var out: Array[DistrictDef] = []
 	for def: DistrictDef in DistrictDef.for_planet(data.planet_type):
-		if not ColonyTutorial.permits_district(def.id):
+		if not ColonyTutorial.is_simulation() and not ColonyTutorial.permits_district(def.id):
 			continue
 		if def.is_orbital != orbital_only or def.is_orbit_city:
 			continue   # the Orbit City comes with the Orbit, never as a district
-		if def.unlock_skill != "" and not get_node("/root/SkillTree").is_unlocked(def.unlock_skill):
+		if not ColonyTutorial.is_simulation() and def.unlock_skill != "" and not get_node("/root/SkillTree").is_unlocked(def.unlock_skill):
 			continue
 		if not orbital_only and def.is_system_anchor() != (parent == null):
 			continue
@@ -8777,6 +8944,8 @@ func _build_district_type_row(data: PlanetData, def: DistrictDef,
 		dropdown_ref: Array[Node], parent: POIData = null) -> Control:
 	var btn := IconButton.create(def.display_name.to_upper(), _district_def_icon(def))
 	btn.set_meta("district_def_id", int(def.id))
+	if ColonyTutorial.is_simulation() and ColonyTutorial.permits_district(def.id):
+		_start_tut_node_pulse(btn)
 	var parent_label := parent.label if parent != null else ""
 	var cost: float = DistrictDef.placement_cost(def, data, parent_label)
 	var pop_need := Economy.founding_pop(def, data, parent_label)
@@ -8792,7 +8961,8 @@ func _build_district_type_row(data: PlanetData, def: DistrictDef,
 
 	var cap_limit := at_limit
 	_live_enable(btn, func() -> bool:
-		return Economy.can_pay(DistrictDef.placement_full_cost(def, data, parent_label)) and not cap_limit)
+		return ColonyTutorial.permits_district(def.id) \
+			and Economy.can_pay(DistrictDef.placement_full_cost(def, data, parent_label)) and not cap_limit)
 
 	var type_tip := func() -> void:
 		# re-read on every refresh: credits and housing change while it is up
@@ -8934,6 +9104,7 @@ func _on_district_clicked(index: int, _data: Dictionary) -> void:
 	# two things was confusing). Its Capital District opens from the City panel's
 	# Capital card or the right-click menu.
 	if poi.is_city():
+		ColonyTutorial.note("city_need")
 		_build_city_panel(poi, current_data)
 	else:
 		_build_district_panel(poi, current_data)
@@ -8948,6 +9119,7 @@ func _on_capital_clicked(index: int) -> void:
 	if _orbital_layer != null and is_instance_valid(_orbital_layer):
 		_orbital_layer.set_selected_station("")
 	_reveal_panel()
+	ColonyTutorial.note("capital_need")
 	_build_district_panel(poi, current_data)
 
 ## Hides a click tooltip once the mouse moves away from where it was shown
@@ -9123,7 +9295,7 @@ func _refresh_building_item(key: String, m: Dictionary, item: ListItem) -> void:
 			return
 		var stats := _building_stats(r_pp, m.get("entry", {}), def, int(m.get("count", 1)))
 		var er := ProductionManager.get_energy_ratio(m.get("planet_seed", -1))
-		if not def.is_wonder and def.energy_per_tick < 0.0 and er < 0.999:
+		if not def.is_wonder and def.energy_flow() < 0.0 and er < 0.999:
 			stats.append("warning:Slowed %d%%" % int((1.0 - er) * 100))
 		item.stats = stats
 
@@ -10244,8 +10416,8 @@ func _building_stats(pp: PlanetProgress, entry: Dictionary, def: BuildingDef, co
 		out.append("warehouse:+%s %s" % [Economy.fmt(float(def.storage[id]) * n), Economy.INFO.get(id, {}).get("short", id)])
 	for id: String in def.planet_bonus:
 		out.append(":+%d%% %s" % [int(round(float(def.planet_bonus[id]) * n * 100.0)), Economy.INFO.get(id, {}).get("short", id)])
-	if def.energy_per_tick < 0.0:
-		var etick := def.energy_per_tick * float(count) * float(get_node("/root/SkillTree").get_energy_consume_mult())
+	if def.energy_flow() < 0.0:
+		var etick := def.energy_flow() * float(count) * float(get_node("/root/SkillTree").get_energy_consume_mult())
 		out.append("energy:%.0f" % etick)
 	for id: String in def.inputs:
 		var nm: String = Economy.INFO.get(id, {}).get("short", Economy.display_name(id))
@@ -10469,8 +10641,8 @@ func _show_build_row_tip() -> void:
 	var flow: Array[String] = []
 	for oid: String in def.outputs:
 		flow.append(_res_bb(oid, ProductionManager.output_before_support(pp, c["entry"], def, oid) * n, "+", _raw_label()))
-	if def.energy_per_tick < 0.0:
-		flow.append(_res_bb(Economy.ENERGY, def.energy_per_tick * n * float(sk.get_energy_consume_mult()), "−"))
+	if def.energy_flow() < 0.0:
+		flow.append(_res_bb(Economy.ENERGY, def.energy_flow() * n * float(sk.get_energy_consume_mult()), "−"))
 	for iid: String in def.inputs:
 		flow.append(_res_bb(iid, float(def.inputs[iid]) * n, "−"))
 	var foot_l := (_cycle_bb(ProductionManager.building_cycle_sec(def)) + "   " if _shows_building_cycle(def) else "") + "   ".join(flow)
@@ -10494,9 +10666,11 @@ func _live_build_reason(c: Dictionary) -> Array:
 	var has_slots := pp.district_slots(poi) - pp.slots_used_in_district(poi.label) >= def.slot_cost
 	var can_pay := Economy.can_pay(cost)
 	if not has_slots:
-		return ["No free slots", false]
+		return [Narrative.ui("course.no_slots"), false]
 	if not can_pay:
 		return [Economy.cost_block(cost), false]
+	if ColonyTutorial.build_limit(c["planet"], poi, def.building_id) <= 0:
+		return [Narrative.ui("course.other_building"), false]
 	if Economy.free_population(c["planet"], pp) < def.pop_use():
 		return ["Population will exceed housing: output drops until you build more homes.", true]
 	return ["", true]
@@ -10847,7 +11021,9 @@ func _build_district_base_row(poi: POIData, planet: PlanetData, pp: PlanetProgre
 ## "LEVEL UP" row of the district panel: population pays for each new level.
 func _build_district_level_row(poi: POIData, planet: PlanetData, pp: PlanetProgress, lv: int) -> Control:
 	# scenes/ui/components/IconButton.tscn, Positive
-	var btn := IconButton.create("LEVEL UP  LV %d → %d" % [lv, lv + 1], "upgrade", IconButton.Variant.POSITIVE)
+	var btn := IconButton.create(Narrative.ui("course.level_up", {"level": lv, "next": lv + 1}), "upgrade", IconButton.Variant.POSITIVE)
+	if ColonyTutorial.is_simulation() and ColonyTutorial.permits_level(planet, poi, false):
+		_start_tut_node_pulse(btn)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var need := Economy.level_up_pop_for(poi, lv)
 	var credits := Leveling.district_level_credits(lv)
@@ -10872,7 +11048,8 @@ func _build_district_level_row(poi: POIData, planet: PlanetData, pp: PlanetProgr
 			items.append("worker:" + Economy.fmt(need))
 		btn.counter_items = items
 		_live_enable(btn, func() -> bool:
-			return Leveling.district_level_block(planet, pp, poi) == "" and GameState.credits >= credits)
+			return ColonyTutorial.permits_level(planet, poi, false) \
+				and Leveling.district_level_block(planet, pp, poi) == "" and GameState.credits >= credits)
 		var add_slots := PlanetProgress.slots_per_level(poi)
 		# what the level changes, one icon row each: now → next (+gain), then
 		# the slots; the cost in the bottom-right corner (playtest 31.10).
@@ -10886,6 +11063,8 @@ func _build_district_level_row(poi: POIData, planet: PlanetData, pp: PlanetProgr
 					continue
 				var m_now := DistrictDef.level_mult(lv, poi, rid)
 				var m_next := DistrictDef.level_mult(lv + 1, poi, rid)
+				if is_equal_approx(m_now, m_next):
+					continue
 				rows.append(_change_row(rid, cur, cur * m_next / maxf(m_now, 0.0001)))
 			rows.append(_change_row("factory", float(slots_now), float(slots_now + add_slots)))
 			# no "Output ×1 → ×1.5" row: the rows above already show the gain (playtest 07.11)
@@ -10949,8 +11128,8 @@ func _build_production_bar(def: BuildingDef, pm_key: String, _planet_seed: int,
 	if not paused:
 		for oid: String in def.outputs:
 			flow.append(_res_bb(oid, ProductionManager.output_before_support(pp, entry, def, oid)))
-	if def.energy_per_tick < 0.0:
-		flow.append(_res_bb(Economy.ENERGY, def.energy_per_tick * float(count)
+	if def.energy_flow() < 0.0:
+		flow.append(_res_bb(Economy.ENERGY, def.energy_flow() * float(count)
 			* float(get_node("/root/SkillTree").get_energy_consume_mult()), "−"))
 	for iid: String in def.inputs:
 		flow.append(_res_bb(iid, float(def.inputs[iid]) * float(count), "−"))
@@ -12321,7 +12500,7 @@ func _sp_show_pickup_popup(entry: Dictionary, _pp: PlanetProgress, rebuild_sp: C
 func _build_slot_card(poi: POIData, planet: PlanetData, pp: PlanetProgress,
 		root: VBoxContainer, slot_idx: int) -> PanelContainer:
 	# a faded ListItem; full strength on hover
-	var card := ListItem.create("EMPTY SLOT", "new", "", [], "Click to build")
+	var card := ListItem.create(Narrative.ui("course.empty_slot"), "new", "", [], Narrative.ui("course.click_build"))
 	card.set_meta("is_slot_card", true)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.modulate.a = 0.55
@@ -12335,6 +12514,8 @@ func _build_slot_card(poi: POIData, planet: PlanetData, pp: PlanetProgress,
 	card.pressed.connect(func() -> void:
 		AudioManager.play("click")
 		_toggle_slot_dropdown(card, poi, planet, pp, root, slot_idx))
+	if ColonyTutorial.is_simulation() and ColonyTutorial.course_build_site(planet, poi):
+		_start_tut_node_pulse(card)
 	return card
 
 ## Open building picker: its arguments and what made its rows enabled, so it
@@ -12398,7 +12579,7 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 				_start_tut_node_pulse(_tut_highlight_node)
 			return
 
-	var buildable := BuildingDef.for_poi_and_planet(poi.build_poi_type(), current_data.planet_type, poi.is_orbital())
+	var buildable := BuildingDef.for_poi_and_planet(poi.build_poi_type(), current_data.planet_type, poi.is_orbital(), ColonyTutorial.is_simulation())
 	if buildable.is_empty():
 		return
 	_slot_dd_args = [card, poi, planet, pp, root, _slot_idx]
@@ -12426,7 +12607,10 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 	scroll.add_child(list)
 
 	for def: BuildingDef in buildable:
-		if ColonyTutorial.build_limit(planet, poi, def.building_id) <= 0:
+		var allowed := ColonyTutorial.build_limit(planet, poi, def.building_id) > 0
+		var inspecting := ColonyTutorial.is_simulation() and ColonyTutorial.acknowledged() \
+			and ColonyTutorial.step() == "bureau_need" and poi.is_city() and def.building_id == "archaeology_bureau"
+		if not allowed and not ColonyTutorial.is_simulation():
 			continue
 		if def.min_planet_lv > pp.level:
 			continue
@@ -12452,7 +12636,7 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 		var has_pop: bool = Economy.free_population(planet, pp) >= pop_need
 		var known: bool = def.minerals_known()
 		var facility_block := def.facility_build_block(pp, poi)
-		var enabled: bool = can_afford and has_slots and not at_limit and known and facility_block.is_empty()
+		var enabled: bool = allowed and can_afford and has_slots and not at_limit and known and facility_block.is_empty()
 
 		var reason := ""
 		if not facility_block.is_empty(): reason = facility_block
@@ -12466,7 +12650,7 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 		# a row like the Add District list (playtest 31.10): icon, name, cost on
 		# the right; its tip ends with what it makes (cycle beside) and the cost
 		var preview_entry := {"amount": 1, "district_id": poi.label, "building_id": def.building_id}
-		var row_label := def.display_name.to_upper()
+		var row_label := def.localized_name().to_upper()
 		if def.is_wonder:
 			row_label += "  //  T4 WONDER"
 		elif def.is_moon_only():
@@ -12474,9 +12658,11 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 		var row_panel := IconButton.create(row_label, _building_icon(def))
 		row_panel.counter_items = _cost_items(full_cost, pop_need)
 		row_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row_panel.disabled = not enabled
+		row_panel.disabled = not (enabled or inspecting)
 		row_panel.set_meta("building_id", def.building_id)
 		list.add_child(row_panel)
+		if ColonyTutorial.is_simulation() and (allowed or inspecting):
+			_start_tut_node_pulse(row_panel)
 
 		var cap_poi    := poi
 		var cap_def    := def
@@ -12502,7 +12688,7 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 				and cap_def.facility_build_block(pp, cap_poi).is_empty() \
 				and Economy.free_population(cap_planet, pp) >= cap_def.pop_use()   # never buy for a build that can't go up
 		if static_reason == "":   # enables as credits / slots come (playtest 07.11)
-			_live_enable(row_panel, func() -> bool: return bool(_live_build_reason(ctx)[1]) or bool(force_now.call()))
+			_live_enable(row_panel, func() -> bool: return inspecting or bool(_live_build_reason(ctx)[1]) or bool(force_now.call()))
 		row_panel.mouse_entered.connect(func() -> void:
 			AudioManager.play("hover")
 			if not row_panel.disabled and not _is_at_edge():
@@ -12521,6 +12707,9 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 		var cap_overlay := outer
 		if static_reason == "":
 			row_panel.pressed.connect(func() -> void:
+				if inspecting:
+					ColonyTutorial.note("bureau_need")
+					return
 				if not bool(_live_build_reason(ctx)[1]):
 					if bool(force_now.call()):
 						_force_row = {"poi": cap_poi, "planet": cap_planet, "def": cap_def, "overlay": cap_overlay}
@@ -12998,7 +13187,7 @@ func _build_city_panel(city: POIData, planet: PlanetData) -> void:
 	var count := Leveling.city_district_count(planet, city)
 	var max_d := Leveling.city_max_districts(lv, planet)
 	# no tags under the name (playtest 30.10): the same facts are rows below
-	_set_hero("City - Level %d" % lv, city.shown_name(), [])
+	_set_hero(Narrative.ui("course.city_title", {"level": lv}), city.shown_name(), [])
 
 	# Districts
 	var body_scroll := ScrollContainer.new()
@@ -13028,7 +13217,7 @@ func _build_city_panel(city: POIData, planet: PlanetData) -> void:
 		add_card.queue_free()
 		add_card = VBoxContainer.new()
 		var full := Label.new()
-		full.text = "City full: level up the City (below) to add districts."
+		full.text = Narrative.ui("course.city_full")
 		full.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		full.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_apply_orbitron(full, 9)
@@ -13055,7 +13244,9 @@ func _build_city_level_row(city: POIData, planet: PlanetData, pp: PlanetProgress
 	var credits := Leveling.city_level_credits(next)
 	var pop := Leveling.city_level_pop(next)
 	var upgrading := pp.city_upgrading.has(city.label)
-	var btn := IconButton.create("CITY LV %d → %d" % [lv, next], "upgrade", IconButton.Variant.POSITIVE)
+	var btn := IconButton.create(Narrative.ui("course.city_level_up", {"level": lv, "next": next}), "upgrade", IconButton.Variant.POSITIVE)
+	if ColonyTutorial.is_simulation() and ColonyTutorial.permits_level(planet, city, true):
+		_start_tut_node_pulse(btn)
 	btn.counter_items = PackedStringArray(["credits:" + Economy.fmt(credits), "worker:" + Economy.fmt(pop)])
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if upgrading:
@@ -13069,7 +13260,8 @@ func _build_city_level_row(city: POIData, planet: PlanetData, pp: PlanetProgress
 				return "%s credits" % Economy.fmt(Settlement.cancel_level(pp, city, true))))
 		return btn
 	_live_enable(btn, func() -> bool:
-		return Leveling.city_level_block(planet, pp, city) == "" and GameState.credits >= credits)
+		return ColonyTutorial.permits_level(planet, city, true) \
+			and Leveling.city_level_block(planet, pp, city) == "" and GameState.credits >= credits)
 	var city_tip := func() -> void:   # re-read while it is up (credits, workers, levels change)
 		var tip := "\n".join([_bb("Lv %d  →  [b]Lv %d[/b]" % [lv, next], "#e8ecf6"), "",
 			_change_row("district", float(Leveling.city_max_districts(lv, planet)), float(Leveling.city_max_districts(next, planet))),
