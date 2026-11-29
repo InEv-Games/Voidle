@@ -136,9 +136,9 @@ extends Resource
 @export var terrain_bonuses: Dictionary = {
 	"terrain_mountain":   {"production": 1.0, "science": 1.0},
 	"terrain_plain":      {"residential": 1.0, "commercial": 1.0},
-	"terrain_forest":     {"production": 1.0, "science": 1.0},
+	"terrain_forest":     {"production": 1.0},
 	"terrain_seacoast":   {"residential": 1.0, "commercial": 1.0},
-	"terrain_lakeside":   {"residential": 1.0},
+	"terrain_lakeside":   {"residential": 1.0, "science": 1.0},
 	"terrain_river":      {"commercial": 1.0},
 	"terrain_desert":     {"energy": 1.0},
 	"terrain_tundra":     {"science": 1.0},
