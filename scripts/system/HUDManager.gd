@@ -149,10 +149,11 @@ func _tree_open() -> bool:
 				return true
 	return false
 
-## The two caretakers are on the roster from the handover on (narrative J-d).
 static func _companions_open() -> bool:
+	if ColonyTutorial.is_simulation() or not ColonyTutorial.active():
+		return true
 	return GameState.onboarding_stage == "done" \
-		and (ColonyTutorial.allows_ui("companions") or GameState.government_available())
+		and ColonyTutorial.allows_ui("companions")
 
 ## Shows each shortcut once it is open; the row (and its rule) only with one in it.
 func _sync_shortcuts() -> void:
@@ -164,6 +165,8 @@ func _sync_shortcuts() -> void:
 		for b in pair[0]:
 			if is_instance_valid(b):
 				(b as Button).visible = pair[1]
+	for b: Button in _companion_btns:
+		b.disabled = ColonyTutorial.is_simulation() and not ColonyTutorial.allows_ui("companions")
 	for b in _skill_btns:
 		if not is_instance_valid(b) or (b as Button).get_parent() == null:
 			continue
@@ -207,6 +210,8 @@ func _make_skill_button() -> Button:
 	skill_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 
 	skill_btn.pressed.connect(func() -> void:
+		if ColonyTutorial.is_simulation() and not ColonyTutorial.allows_ui("tree"):
+			return
 		if TutorialManager._active and not TutorialManager._tutorial_done \
 				and TutorialManager.get_action_step_type() != "skill":
 			AudioManager.play("error")
@@ -301,17 +306,19 @@ func _make_trade_button() -> Button:
 
 ## Companions: every companion of the game, joined or not (CompanionGallery).
 func _make_companions_button() -> Button:
-	var b := IconButton.create("", "population", IconButton.Variant.DEFAULT)
+	var b := IconButton.create("", "local_police", IconButton.Variant.DEFAULT)
 	b.mouse_filter = Control.MOUSE_FILTER_STOP
 	b.pressed.connect(func() -> void:   # 10.11: Government (ministers) and, from it, the Agents
+		if ColonyTutorial.is_simulation() and not ColonyTutorial.allows_ui("companions"):
+			return
 		TooltipManager.hide_tip()
 		GovernmentPanel.toggle(self))
 	b.mouse_entered.connect(func() -> void:
 		CursorManager.set_state(CursorManager.State.POINTER)
 		var adv := CompanionDef.find(GameState.active_advisor)
-		var government := GameState.government_available() or GameState.legacy_government_available()
-		TooltipManager.show_tip("Government" if government else "Agents", ("Advisor: %s. " % adv.display_name if adv != null else "") \
-			+ ("View the council.  [C]" if government else "View your Agents.  [C]")))
+		TooltipManager.show_tip(Narrative.ui("government.title"),
+			Narrative.ui("government.shortcut_advisor", {"advisor": adv.display_name}) if adv != null \
+			else Narrative.ui("government.shortcut")))
 	b.mouse_exited.connect(func() -> void:
 		CursorManager.set_state(CursorManager.State.NORMAL)
 		TooltipManager.hide_tip())
@@ -430,12 +437,21 @@ func _make_explore_button() -> Button:
 
 var _trade_layer: CanvasLayer = null
 
+func course_shortcut(which: String) -> Control:
+	var buttons := _shortcut_list(which)
+	for button: Button in buttons:
+		if is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled:
+			return button
+	return null
+
 ## Opens Trade (nothing when it is open already).
 func open_trade_panel() -> void:
 	if not TradePanel.is_open:
 		toggle_trade_panel()
 
 func toggle_trade_panel() -> void:
+	if ColonyTutorial.is_simulation() and not TradePanel.is_open and not ColonyTutorial.allows_ui("trade"):
+		return
 	LeftPanel.close_dropdowns(get_tree())   # revision 12.11: a dropdown stayed open over Trade
 	# inside the view's left panel when it has one (slides out, swaps, slides in)
 	var lp: LeftPanel = null
@@ -522,6 +538,8 @@ func _try_shortcut_key(event: InputEvent) -> bool:
 	if dc != null and bool(dc.get("_open")):
 		return false
 	if help:
+		if ColonyTutorial.is_simulation():
+			return true
 		ShortcutsHelp.toggle(self)
 		return true
 	return press_shortcut({KEY_T: "trade", KEY_U: "tree", KEY_C: "companions"}[key])
@@ -530,6 +548,8 @@ func _try_shortcut_key(event: InputEvent) -> bool:
 ## would (nothing before it is unlocked, nothing the guided tutorial shuts);
 ## open, the same call closes it, wherever its button is. False if it can't.
 func press_shortcut(which: String) -> bool:
+	if ColonyTutorial.is_simulation() and not ColonyTutorial.allows_ui(which):
+		return true
 	if not Guide.allows_shortcut(which):
 		AudioManager.play("denied")   # the guided step comes first
 		return true

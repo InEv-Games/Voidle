@@ -146,6 +146,9 @@ func _ready() -> void:
 ## menu; several calls in one frame play it once.
 var _reveal_queued := false
 
+func is_revealing() -> bool:
+	return _reveal_queued or _opening
+
 func reveal() -> void:
 	_last_focus_root = 0   # a new menu: the keys start at its top
 	if _reveal_queued:

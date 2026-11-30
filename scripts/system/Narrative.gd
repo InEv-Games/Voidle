@@ -90,7 +90,7 @@ func play(scene_id: String, opts: Dictionary = {}) -> bool:
 		"now": bool(opts.get("now", false)), "lines": lines,
 		"skippable": bool(opts.get("skippable", false)),
 		"incident_damage": opts.get("incident_damage", ""), "plain_choices": opts.get("choices", Callable()),
-		"on_answer": opts.get("on_answer", Callable()), "continue_tip": opts.get("continue_tip", Callable())}
+		"on_answer": opts.get("on_answer", Callable()), "continue_reward": opts.get("continue_reward", Callable())}
 	if item["now"]:
 		if not _current.is_empty() and not bool(_current["main"]):
 			_end_scene("", true)   # a short line gives way (it stays in the log)
@@ -168,7 +168,7 @@ func _process(delta: float) -> void:
 ## a popup, a placement or its naming, a scene change.
 func _can_present_main() -> bool:
 	var scene := get_tree().current_scene
-	if scene == null or Inbox.is_open():
+	if scene == null or SceneTransition.is_fading() or Inbox.is_open():
 		return false
 	if scene.get("_placing_def") != null or bool(scene.get("_naming_open")):
 		return false
@@ -211,12 +211,13 @@ func _show_plain_line() -> void:
 	var lines: Array = _current["lines"]
 	var l: Array = lines[_line_i]
 	_on_line(String(l[0]), String(l[1]))
-	var tip: Callable = _current.get("continue_tip", Callable())
 	if not _on_comms:
-		var text := String(tip.call()) if _line_i == lines.size() - 1 and tip.is_valid() else ""
-		_panel.set_continue_tip(text)
-	if _line_i == lines.size() - 1 and not _on_comms:
-		_show_plain_choices()
+		var last := _line_i == lines.size() - 1
+		var reward: Callable = _current.get("continue_reward", Callable())
+		var amounts: Dictionary = reward.call() if last and reward.is_valid() else {}
+		_panel.set_continue_reward(amounts)
+		if last:
+			_show_plain_choices()
 
 func _begin(item: Dictionary) -> void:
 	_current = item

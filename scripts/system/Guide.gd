@@ -306,6 +306,8 @@ func nav_filter(items: Array[Control]) -> Array[Control]:
 
 ## Tab, Backspace / Esc in the panel: not while the target is up (they'd lead away).
 func blocks_panel_keys() -> bool:
+	if ColonyTutorial.is_simulation():
+		return true
 	return blocking() and not _free_now() and (_strict() or String(_cur_sub.get("how", "")) == HOW_WAIT)
 
 ## A shortcut ("trade", "tree", "companions" …) the step allows.

@@ -31,15 +31,9 @@ static func open(host: Node) -> void:
 	if is_open():
 		_popup.close()
 	LeftPanel.close_dropdowns(host.get_tree())   # revision 12.11: none left open behind it
-	var council := GameState.government_available()
-	if not council and not GameState.legacy_government_available():
-		CompanionGallery.open(host)
-		return
 	var p := ModalPopup.open(host, Narrative.ui("government.title"), "groups", "", LAYER)
 	_popup = p
 	var caption := Narrative.ui("government.year", {"year": GameState.calendar_year()})
-	if not GameState.colony_name.is_empty():
-		caption = "%s  //  %s" % [GameState.colony_name, caption]
 	var hero := p.use_hero(caption, Narrative.ui("government.title").to_upper())
 	p.card.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())   # the ministries have their own cards
 	(p.card.get_node("VBox/Buttons") as Control).visible = false   # the ✕ by the hero, Esc
@@ -48,6 +42,7 @@ static func open(host: Node) -> void:
 	var agents := IconButton.create(Narrative.ui("agents.title"), "population", IconButton.Variant.DEFAULT,
 		Narrative.ui("agents.met", {"count": GameState.unlocked_advisors.size()}))
 	agents.size_flags_vertical = Control.SIZE_SHRINK_END   # level with the title
+	agents.disabled = ColonyTutorial.is_simulation()
 	agents.pressed.connect(func() -> void:
 		AudioManager.play("click")
 		p.close()
@@ -71,8 +66,7 @@ static func open(host: Node) -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_content(row)
 	var fronts: Array[Control] = []
-	var offices: Array = [GameState.ministry_def(GameState.CHANCELLERY), FACILITATOR,
-		GameState.ASSISTANT_OFFICE] if council else GameState.MINISTRIES
+	var offices: Array = [GameState.ministry_def(GameState.CHANCELLERY), FACILITATOR, GameState.ASSISTANT_OFFICE]
 	for i in offices.size():
 		row.add_child(_slot(host, p, offices[i], i, fronts))
 	(func() -> void:   # the cards come in as the panels' rows do
@@ -87,7 +81,7 @@ static func _slot(host: Node, p: ModalPopup, m: Dictionary, i: int, fronts: Arra
 	var leader := mid == FACILITATOR["id"]
 	var press := mid == GameState.PRESS_ASSISTANT
 	var open_slot := GameState.ministry_unlocked(mid)
-	var agent_id := GameState.minister_of(mid) if (open_slot or press) else ""
+	var agent_id := GameState.minister_of(mid) if open_slot else ""
 	var def := CompanionDef.find(agent_id)
 	var col := Control.new()
 	col.custom_minimum_size = Vector2(COL_W, COL_H)
@@ -138,9 +132,18 @@ static func _slot(host: Node, p: ModalPopup, m: Dictionary, i: int, fronts: Arra
 	card.add_child(inner)
 	var dim := UIStyle.hex(&"text_subtle")
 	if leader:
+		var colony := GameState.colony_name
+		if colony.is_empty():
+			var home := GameState.get_home_planet()
+			colony = home.planet_name if home != null else Narrative.ui("world.colony")
+		var name_label := Label.new()
+		name_label.text = Narrative.ui("government.colony_name", {"colony": colony})
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		inner.add_child(name_label)
 		inner.add_child(_text(Narrative.ui("government.leader")))
 	elif not open_slot:
-		inner.add_child(_text("[color=#%s]%s[/color]" % [dim, Narrative.ui("government.locked")]))
+		var reason := "government.press_locked" if press else "government.locked"
+		inner.add_child(_text("[color=#%s]%s[/color]" % [dim, Narrative.ui(reason)]))
 		col.modulate = Color(0.6, 0.62, 0.7, 0.85)
 	elif def == null:
 		inner.add_child(_text("[color=#%s]%s[/color]" % [dim, Narrative.ui("government.vacant")]))
@@ -158,6 +161,11 @@ static func _slot(host: Node, p: ModalPopup, m: Dictionary, i: int, fronts: Arra
 	btn.pressed.connect(func() -> void:
 		AudioManager.play("click")
 		p.close()
+		if mid == GameState.CHANCELLERY and ColonyTutorial.is_simulation():
+			var view := host.get_tree().current_scene
+			if view != null and view.has_method("_choose_tutorial_advisor"):
+				view.call("_choose_tutorial_advisor")
+			return
 		CompanionGallery.open(host, mid, func() -> void: open(host)))
 	# the term and what replacing costs: its tip, not the card
 	if def != null:
@@ -166,7 +174,11 @@ static func _slot(host: Node, p: ModalPopup, m: Dictionary, i: int, fronts: Arra
 				TooltipManager.show_tip(Narrative.ui("agents.replace").capitalize(), _replace_tip(mid, def))))
 		btn.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	buttons.add_child(btn)
-	if leader or not open_slot:   # keep the cards aligned
+	if press and not open_slot:
+		btn.label_text = Narrative.ui("government.office_locked")
+		btn.icon_name = "cancel"
+		btn.disabled = true
+	elif leader or not open_slot:   # keep the cards aligned
 		buttons.custom_minimum_size.y = btn.get_combined_minimum_size().y
 		btn.visible = false
 	# at the column's bottom once its size is known

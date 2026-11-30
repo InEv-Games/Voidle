@@ -322,6 +322,10 @@ func _tick_all(delta: float) -> void:
 					entry["constructing"] = false
 					if ColonyTutorial.is_simulation() and bid in ["wind_turbine", "solar_matrix", "residential"]:
 						_paused[key] = not _pay_inputs(def, amount, entry)
+					if ColonyTutorial.is_simulation() and ColonyTutorial.step() == "factory" and bid == "refinery" \
+							and _pay_inputs(def, amount, entry):
+						_calc_global_energy()
+						_on_tick_complete(pp, def, key, amount, entry)
 					if not def.storage.is_empty():
 						Economy.invalidate_caps()
 					if def.is_wonder:
@@ -387,7 +391,8 @@ func _tick_all(delta: float) -> void:
 			if def.outputs.has(Economy.RAW):
 				speed_mult *= st.get_mine_speed_mult()
 			var rate: float = delta / (def.tick_duration / maxf(speed_mult, 0.0001))
-			var next: float = prev + rate
+			var next: float = 1.0 if ColonyTutorial.is_simulation() and ColonyTutorial.step() == "first_goods" \
+				and bid == "refinery" else prev + rate
 
 			if next >= 1.0:
 				_on_tick_complete(pp, def, key, amount, entry)

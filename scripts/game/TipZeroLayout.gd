@@ -23,7 +23,7 @@ const NODES := {
 	},
 	"energy": {
 		"start_energy": [Vector2(343, 592), "major"],
-		"wind_power": [Vector2(293, 555), "building"],
+		"wind_power": [Vector2(269, 496), "building"],
 		"solar_efficiency": [Vector2(325, 367)],
 		"solar_matrix": [Vector2(314, 478)],
 		"fusion_power": [Vector2(142, 496)],
@@ -180,7 +180,6 @@ const LINKS := [
 	["wind_power", "fusion_power", "energy", "outline"],
 	["fusion_power", "load_balancing", "energy", "outline"],
 	["start_energy", "solar_matrix", "energy", "outline"],
-	["start_energy", "wind_power", "energy", "spoke"],
 	["start_production", "processing_basics", "industry", "outline"],
 	["start_production", "surface_excavation", "industry", "spoke"],
 	["processing_basics", "surface_excavation", "industry", "outline"],

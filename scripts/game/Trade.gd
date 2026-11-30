@@ -336,6 +336,8 @@ static func max_buy(id: String, credit_floor: float = 0.0) -> float:
 static func sell(id: String, qty: float, source: String = "manual", extra_reserve: float = 0.0) -> float:
 	if ColonyTutorial.active():
 		qty = ColonyTutorial.trade_limit(id, true, qty) if source == "manual" else 0.0
+		if ColonyTutorial.is_simulation() and id == "ferrite":
+			extra_reserve = maxf(extra_reserve, ColonyTutorial.trade_bureau_reserve(id))
 	if not can_trade(id) or qty <= 0.0:
 		return 0.0
 	var n := minf(qty, sellable(id, extra_reserve))
@@ -354,6 +356,8 @@ static func sell(id: String, qty: float, source: String = "manual", extra_reserv
 static func buy(id: String, qty: float, source: String = "manual", credit_floor: float = 0.0) -> float:
 	if ColonyTutorial.active():
 		qty = ColonyTutorial.trade_limit(id, false, qty) if source == "manual" else 0.0
+		if ColonyTutorial.is_simulation() and id == "goods":
+			credit_floor = maxf(credit_floor, ColonyTutorial.trade_bureau_reserve("credits"))
 	if not can_trade(id) or qty <= 0.0:
 		return 0.0
 	var n := minf(qty, max_buy(id, credit_floor))

@@ -163,10 +163,11 @@ func _show_trade_tip() -> void:
 	var id: String = _trade_hover["id"]
 	var selling: bool = _trade_hover["sell"]
 	var qty := _click_qty(id, selling)
+	var reserve := ColonyTutorial.trade_bureau_reserve(id if selling else "credits")
 	if selling:
-		qty = minf(qty, Trade.sellable(id))
-	elif not ColonyTutorial.is_simulation() or Trade.buy_cost(id, qty) > GameState.credits or Trade.room(id) < qty:
-		qty = minf(qty, Trade.max_buy(id))
+		qty = minf(qty, Trade.sellable(id, reserve))
+	elif not ColonyTutorial.active() or Trade.buy_cost(id, qty) > GameState.credits - reserve or Trade.room(id) < qty:
+		qty = minf(qty, Trade.max_buy(id, reserve))
 	var credits := Trade.sell_value(id, qty) if selling else Trade.buy_cost(id, qty)
 	var key := "%s|%s|%s|%s" % [id, selling, Economy.fmt(qty), Economy.fmt(credits)]
 	if key == _trade_tip_key:
@@ -276,11 +277,14 @@ static func _joy_shoulder(right: bool) -> bool:
 
 ## Units a click trades: one lot, ×10 with Shift/LB, everything with Ctrl/Cmd/RB.
 static func _click_qty(id: String, selling: bool) -> float:
-	if ColonyTutorial.active():
-		return ColonyTutorial.trade_limit(id, selling, INF if ColonyTutorial.is_simulation() else lot(id))
+	if ColonyTutorial.active() and not ColonyTutorial.is_simulation():
+		return ColonyTutorial.trade_limit(id, selling, lot(id))
 	if Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META) or _joy_shoulder(true):
-		return Trade.sellable(id) if selling else Trade.max_buy(id)
-	return lot(id) * (10.0 if (Input.is_key_pressed(KEY_SHIFT) or _joy_shoulder(false)) else 1.0)
+		var all := Trade.sellable(id, ColonyTutorial.trade_bureau_reserve(id)) if selling \
+			else Trade.max_buy(id, ColonyTutorial.trade_bureau_reserve("credits"))
+		return ColonyTutorial.trade_limit(id, selling, all)
+	var qty := lot(id) * (10.0 if (Input.is_key_pressed(KEY_SHIFT) or _joy_shoulder(false)) else 1.0)
+	return ColonyTutorial.trade_limit(id, selling, qty)
 
 ## A fixed-size control: never grows with its content.
 static func _fixed(c: Control, w: float, h: float = ROW_H) -> Control:

@@ -176,9 +176,6 @@ size_flags_horizontal = 3
 placeholder_text = ""
 max_length = 20
 
-[node name="Logo" type="OptionButton" parent="Center/Box/Pages/Steps/Rest/IdentityRow"]
-layout_mode = 2
-
 [node name="PlanetHead" type="Label" parent="Center/Box/Pages/Steps/Rest"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"

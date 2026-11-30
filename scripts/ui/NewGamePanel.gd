@@ -39,7 +39,6 @@ var begin: Callable
 @onready var _info: RichTextLabel = $Center/Box/Pages/Steps/Start/Info
 @onready var _leader_edit: LineEdit = $Center/Box/Pages/Steps/Rest/IdentityRow/LeaderName
 @onready var _colony_edit: LineEdit = $Center/Box/Pages/Steps/Rest/IdentityRow/ColonyName
-@onready var _logo: OptionButton = $Center/Box/Pages/Steps/Rest/IdentityRow/Logo
 @onready var _name_edit: LineEdit = $Center/Box/Pages/Steps/Rest/NameEdit
 @onready var _buttons: HBoxContainer = $Center/Box/Buttons
 @onready var _back: IconButton = $Center/Box/Buttons/Back
@@ -263,18 +262,32 @@ func _build_start() -> void:
 # Step 3: the colony's identity and placement assistance.
 
 func _build_logos() -> void:
+	var identity := _leader_edit.get_parent()
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	_rest.add_child(row)
+	_rest.move_child(row, identity.get_index() + 1)
 	if GameState.demo_build:
-		_logo.add_icon_item(UIIcons.get_icon("flag"), Narrative.ui("new_game.no_logo_demo"))
-		_logo.select(0)
-		_logo.tooltip_text = Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.new_game.logo_locked")
-		_logo.disabled = true
+		var locked := IconButton.create(Narrative.ui("new_game.no_logo_demo"), "flag", IconButton.Variant.NEUTRAL)
+		locked.disabled = true
+		locked.tooltip_text = Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.new_game.logo_locked")
+		row.add_child(locked)
 		return
-	_logo.add_icon_item(UIIcons.get_icon("flag"), Narrative.ui("new_game.no_logo"))
-	_logo.set_item_metadata(0, "")
-	for id: String in SessionPrep.COLONY_LOGOS:
-		_logo.add_icon_item(UIIcons.get_icon(id), String(SessionPrep.COLONY_LOGOS[id]))
-		_logo.set_item_metadata(_logo.item_count - 1, id)
-	_logo.select(0)
+	var logos := [""]
+	logos.append_array(SessionPrep.COLONY_LOGOS.keys())
+	var group := ButtonGroup.new()
+	for id: String in logos:
+		var button := IconButton.create("", "cancel" if id.is_empty() else id)
+		var logo_name := String(SessionPrep.COLONY_LOGOS.get(id, Narrative.ui("new_game.no_logo")))
+		button.tooltip_text = logo_name
+		button.toggle_mode = true
+		button.button_group = group
+		button.button_pressed = id.is_empty()
+		button.pressed.connect(func() -> void:
+			AudioManager.play("click")
+			_choice["colony_logo"] = id)
+		row.add_child(button)
 
 # ── The buttons and the steps ────────────────────────────────────────────────
 
@@ -410,8 +423,6 @@ func _on_begin() -> void:
 	var setup := _choice.duplicate()
 	setup["colony_leader_name"] = _leader_edit.text.strip_edges()
 	setup["colony_name"] = _colony_edit.text.strip_edges()
-	if not GameState.demo_build and _logo.selected >= 0:
-		setup["colony_logo"] = String(_logo.get_item_metadata(_logo.selected))
 	setup["world"] = "terran"
 	setup["moon"] = "rocky"
 	setup["civ"] = "c0"

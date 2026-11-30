@@ -423,6 +423,9 @@ const OBJ_BLINK_SEC := 0.45   # half a blink: yellow, then blue
 const OBJ_BTN_W := 22.0
 const OBJ_BTN_GAP := 4.0
 
+func course_notifications_target() -> Control:
+	return _obj_btn
+
 func toggle_objectives() -> void:
 	set_objectives_open(not objectives_open)
 

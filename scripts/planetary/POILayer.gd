@@ -1588,6 +1588,12 @@ func get_poi_screen_pos(label: String) -> Vector2:
 			return poi["screen"]
 	return Vector2.ZERO
 
+func course_marker_position(label: String, capital: bool) -> Vector2:
+	for poi: Dictionary in _pois:
+		if poi["label"] == label and poi["visible"]:
+			return poi.get("capital_sp" if capital else "screen", Vector2.ZERO)
+	return Vector2.ZERO
+
 ## Returns the (lon, lat) in radians for the given label, or Vector2.ZERO.
 func get_poi_lon_lat(label: String) -> Vector2:
 	for poi: Dictionary in _pois:

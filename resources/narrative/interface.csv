@@ -365,3 +365,8 @@ legacy_guide.build,Build {building},{building} kur
 "planet.atmosphere.description","Atmospheric density: {density}. Wind Turbines need an atmosphere.","Atmosfer yoğunluğu: {density}. Rüzgâr Türbinleri atmosfer gerektirir."
 "planet.atmosphere.none_description","Wind Turbines need an atmosphere.","Rüzgâr Türbinleri atmosfer gerektirir."
 "course.preparing_lesson","Preparing the surface map","Yüzey haritası hazırlanıyor"
+government.shortcut,Open Government,Hükûmeti aç
+government.shortcut_advisor,Open Government. Current advisor: {advisor},Hükûmeti aç. Mevcut danışman: {advisor}
+government.colony_name,Colony · {colony},Koloni · {colony}
+government.press_locked,Build Civil Administration in a Residential District to appoint a Press Assistant.,Bir Basın Yardımcısı atamak için Residential District'e Sivil İdare kur.
+government.office_locked,LOCKED,KİLİTLİ

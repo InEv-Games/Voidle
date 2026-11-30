@@ -228,7 +228,8 @@ func _process(_delta: float) -> void:
 	var on_map := path == GALAXY_SCENE or path == SOLAR_SCENE or path == PLANET_SCENE
 	if path.ends_with("MainMenu.tscn") and not _history.is_empty():
 		clear_history()
-	_bar.visible = BAR_ENABLED and on_map and not SkillTreeView.is_open and not (_user_hidden and GameState.showcase_mode)
+	_bar.visible = BAR_ENABLED and on_map and not SkillTreeView.is_open and not ColonyTutorial.is_simulation() \
+		and not (_user_hidden and GameState.showcase_mode)
 	if not _bar.visible:
 		return
 	# top-centre of the map area (the part of the screen beside the side panel);

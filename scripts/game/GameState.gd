@@ -745,7 +745,7 @@ func finish_tutorial_simulation() -> void:
 	SettingsManager.save_settings()
 	delete_save(false)
 	save()
-	SceneTransition.go("res://scenes/planetary/PlanetaryView.tscn", get_home_planet())
+	SceneTransition.go("res://scenes/planetary/PlanetaryView.tscn", get_home_planet(), true)
 
 func complete_colony_starter(pp: PlanetProgress, city: POIData) -> void:
 	if pp.planet_seed != home_planet_seed or not city.is_city() \

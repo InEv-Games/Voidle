@@ -111,11 +111,14 @@ func _add_kardashev_chip() -> void:
 	_kardashev.icon_color = Economy.color_of(Economy.ENERGY)
 	_kardashev.mouse_filter = Control.MOUSE_FILTER_STOP
 	_kardashev.mouse_entered.connect(func() -> void:
+		ColonyTutorial.inspect_tip("type", true)
 		TooltipManager.live(func() -> void:
 			TooltipManager.show_tip(Narrative.ui("civilization.type", {"type": "%.3f" % kardashev()}),
 				Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.civilization.kardashev"))
 			TooltipManager.set_title_icon("planet")))
-	_kardashev.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
+	_kardashev.mouse_exited.connect(func() -> void:
+		ColonyTutorial.inspect_tip("type", false)
+		TooltipManager.hide_tip())
 	$Row.add_child(_kardashev)
 
 func _refresh_calendar() -> void:
@@ -300,6 +303,7 @@ func _bind_chip(cell: ResourceChip) -> void:
 		# energy: net only; population: available / max — the rest is in the tooltip
 		_rate_lbls[id] = cell.rate_label
 	cell.mouse_entered.connect(func() -> void:
+		ColonyTutorial.inspect_tip(id, true)
 		CursorManager.set_state(CursorManager.State.POINTER)
 		var title := Economy.display_name(id).to_upper() if id != Economy.RAW else Narrative.ui("resources.raw").to_upper()
 		if id == Economy.RAW:
@@ -309,6 +313,7 @@ func _bind_chip(cell: ResourceChip) -> void:
 			return
 		TooltipManager.live(func() -> void: _show_cell_tip(id, title)))   # amounts and rates stay current
 	cell.mouse_exited.connect(func() -> void:
+		ColonyTutorial.inspect_tip(id, false)
 		CursorManager.set_state(CursorManager.State.NORMAL)
 		TooltipManager.hide_tip())
 	if id == Economy.RAW:
@@ -326,7 +331,7 @@ func _bind_chip(cell: ResourceChip) -> void:
 			if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
 					and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 				cell.accept_event()
-				if not Guide.allows_shortcut("trade"):
+				if not Guide.allows_shortcut("trade") or (ColonyTutorial.is_simulation() and not ColonyTutorial.allows_ui("trade")):
 					AudioManager.play("denied")   # the guided step comes first
 					return
 				AudioManager.play("click")
@@ -677,6 +682,21 @@ func _close_raw_dropdown() -> void:
 	_raw_dd_list = null
 	_refresh_resource_cells()
 
+func close_course_resource_menu() -> void:
+	if is_instance_valid(_raw_dd):
+		_close_raw_dropdown()
+
+func course_inspection_target(id: String) -> Control:
+	if id == "type":
+		return _kardashev
+	if id == "ferrite":
+		if is_instance_valid(_raw_dd_list):
+			for row in _raw_dd_list.get_children():
+				if row is Control and row.get_meta("mineral_id", "") == id:
+					return row as Control
+		return _raw_cell
+	return _res_chips.get(id) as Control
+
 ## One ResourceChip per raw resource (mineral colour, stock; red at the cap,
 ## dim when empty). The name is in its tooltip.
 func _fill_raw_dropdown() -> void:
@@ -701,6 +721,7 @@ func _fill_raw_dropdown() -> void:
 			chip.value_width = 44.0
 			var nm: String = r["name"]
 			var rid: String = r["id"]
+			chip.set_meta("mineral_id", rid)
 			chip.mouse_filter = Control.MOUSE_FILTER_STOP
 			var mineral_tip := func() -> void:
 				if Economy.is_mineral_discovered(rid) or Economy.amount(rid) > 0.0:
@@ -710,8 +731,12 @@ func _fill_raw_dropdown() -> void:
 					TooltipManager.set_detail(breakdown_text(rid))
 				else:
 					TooltipManager.show_tip("Undiscovered", "A mineral you haven't found yet.")
-			chip.mouse_entered.connect(func() -> void: TooltipManager.live(mineral_tip))
-			chip.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
+			chip.mouse_entered.connect(func() -> void:
+				ColonyTutorial.inspect_tip(rid, true)
+				TooltipManager.live(mineral_tip))
+			chip.mouse_exited.connect(func() -> void:
+				ColonyTutorial.inspect_tip(rid, false)
+				TooltipManager.hide_tip())
 			# a found mineral opens Trade, like the bar's own chips (playtest 12.11)
 			chip.gui_input.connect(func(e: InputEvent) -> void:
 				var mb := e as InputEventMouseButton

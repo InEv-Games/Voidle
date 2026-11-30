@@ -6,13 +6,20 @@ const ORDER := ["energy", "residential", "commercial", "science", "production"]
 const FIXED_WORLD_GEN := 2
 # Corara, world seed 17859. Coordinates are longitude and latitude in degrees.
 const FIXED_SITES_DEG := {
-	"city": Vector2(254.53125, -0.46875),
-	"residential": Vector2(257.34375, 9.84375),
-	"energy": Vector2(261.09375, -8.90625),
-	"commercial": Vector2(245.15625, 7.96875),
-	"science": Vector2(267.65625, -0.46875),
-	"production": Vector2(247.03125, -10.78125),
+	"city": Vector2(256.40625, -0.46875),
+	"residential": Vector2(258.28125, 9.84375),
+	"energy": Vector2(258.28125, -10.78125),
+	"commercial": Vector2(247.03125, 7.03125),
+	"science": Vector2(268.59375, -3.28125),
+	"production": Vector2(247.03125, -5.15625),
 }
+const PREVIOUS_CITY := Vector2(254.53125, -0.46875)
+
+static func uses_previous_plan() -> bool:
+	var saved: Dictionary = GameState.story_flags.get(PLAN, {})
+	var site: Vector2 = saved.get("city", Vector2.INF)
+	var previous := Vector2(deg_to_rad(PREVIOUS_CITY.x), deg_to_rad(PREVIOUS_CITY.y))
+	return site.is_equal_approx(previous)
 
 ## The course uses surveyed markers when the generated world accepts them.
 static func fixed_plan(pd: PlanetData) -> Dictionary:

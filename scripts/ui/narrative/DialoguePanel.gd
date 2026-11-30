@@ -46,7 +46,7 @@ var _typing: Tween = null
 var _has_choices := false
 var _btn_lit: Control = null   # SKIP / LOG / CONTINUE lit by ← / → (10.11)
 var _lit := -1   # the answer the keys lit up, -1: none
-var _continue_tip := ""
+var _continue_reward: RichTextLabel
 
 ## Layout: scenes/ui/narrative/DialoguePanel.tscn.
 static func create() -> DialoguePanel:
@@ -72,22 +72,22 @@ func _ready() -> void:
 		TooltipManager.show_tip(Narrative.ui("log.title"), Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.dialogue.log")))
 	_log_btn.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	_next.pressed.connect(_on_next)
-	_next.mouse_entered.connect(_show_continue_tip)
-	_next.focus_entered.connect(_show_continue_tip)
-	_next.mouse_exited.connect(func() -> void: TooltipManager.hide_anchored_tip(_next))
-	_next.focus_exited.connect(func() -> void: TooltipManager.hide_anchored_tip(_next))
+	_continue_reward = RichTextLabel.new()
+	_continue_reward.bbcode_enabled = true
+	_continue_reward.fit_content = true
+	_continue_reward.scroll_active = false
+	_continue_reward.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_continue_reward.hide()
+	_side.add_child(_continue_reward)
 
-func set_continue_tip(text: String) -> void:
-	TooltipManager.hide_anchored_tip(_next)
-	_continue_tip = text
-	if _next.has_focus() or _next.get_global_rect().has_point(get_global_mouse_position()):
-		_show_continue_tip()
-
-func _show_continue_tip() -> void:
-	if _continue_tip.is_empty():
-		return
-	TooltipManager.set_focus_anchor(_next)
-	TooltipManager.show_tip(Narrative.ui("button.continue"), _continue_tip)
+func set_continue_reward(amounts: Dictionary) -> void:
+	var items: PackedStringArray = []
+	for resource: String in amounts:
+		var tint := Economy.color_of(resource)
+		items.append("[color=#%s]%s +%s[/color]" % [tint.to_html(false), UIIcons.bb(resource, 15, tint),
+			Economy.fmt(float(amounts[resource]))])
+	_continue_reward.visible = not items.is_empty()
+	_continue_reward.text = "[right]%s[/right]" % "   ".join(items) if not items.is_empty() else ""
 
 ## SKIP shows for scenes the player may skip (the opening after a first run).
 func set_skippable(on: bool) -> void:
@@ -118,7 +118,7 @@ func show_panel() -> void:
 	StoryDialog.pop_in(_card)
 
 func hide_panel() -> void:
-	set_continue_tip("")
+	set_continue_reward({})
 	_kill_typing()
 	if _has_choices:
 		_clear_choices()
@@ -389,6 +389,8 @@ func _tick_stick(delta: float) -> void:
 ## one is up (never over either). The CommsCard uses it too.
 static func play_room(ci: CanvasItem, margin: float) -> Vector2:
 	var vp := ci.get_viewport_rect().size
+	if ColonyTutorial.is_simulation() and ColonyTutorial.step() in ["turn", "zoom"]:
+		return Vector2(margin, vp.x - margin)
 	var left := margin
 	for n in ci.get_tree().get_nodes_in_group(LeftPanel.GROUP):
 		var lp := n as Control

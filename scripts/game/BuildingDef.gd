@@ -147,7 +147,7 @@ func pop_use() -> int:
 func energy_flow() -> float:
 	if ColonyTutorial.is_simulation():
 		match building_id:
-			"communications_station": return -5.0
+			"communications_station": return -5.0 if TutorialSites.uses_previous_plan() else -7.0
 			"government_building": return -1.0
 			"refinery": return -3.0
 	return energy_per_tick
