@@ -3207,7 +3207,7 @@ func _course_target_rect() -> Rect2:
 	if ColonyTutorial.allows_panel_pick(current_data, poi, capital, poi != selected) \
 			and (poi != selected or (ColonyTutorial.LENSES.has(id) and not ColonyTutorial.city_panel_seen()) \
 			or id in ["capital_need", "city_need", "residential_need", "remove_need"]):
-		var point := poi_layer.course_marker_position(poi.label, capital)
+		var point: Vector2 = poi_layer.course_marker_position(poi.label, capital)
 		if point != Vector2.ZERO:
 			var s := 15.0 if capital else 20.0
 			return Rect2(point - Vector2(s, s), Vector2(2.0 * s, 2.0 * s))
