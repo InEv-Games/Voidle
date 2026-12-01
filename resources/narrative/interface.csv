@@ -370,3 +370,23 @@ government.shortcut_advisor,Open Government. Current advisor: {advisor},Hükûme
 government.colony_name,Colony · {colony},Koloni · {colony}
 government.press_locked,Build Civil Administration in a Residential District to appoint a Press Assistant.,Bir Basın Yardımcısı atamak için Residential District'e Sivil İdare kur.
 government.office_locked,LOCKED,KİLİTLİ
+course.suggested_site,Suggested site,Önerilen saha
+course.district.residential,Residential District,Konut District'i
+course.district.energy,Energy District,Enerji District'i
+course.district.commercial,Commercial District,Ticaret District'i
+course.district.science,Science District,Bilim District'i
+course.district.production,Production District,Üretim District'i
+manual.title,Colony Manual,Koloni Kılavuzu
+manual.building,Building,Bina
+manual.building.body,"Use empty district slots to build homes, factories and public offices.","District'teki boş yuvalara konut, fabrika ve kamu binaları kur."
+manual.district,District,District
+manual.district.body,Add districts to a City. Upgrade a district for more building slots.,City'ye district ekle. Yeni bina yuvaları için district'i yükselt.
+manual.city,City,City
+manual.city.body,Found Cities to group districts. Upgrade a City to add more districts.,District'leri bir araya getirmek için City kur. Yeni district yuvaları için City'yi yükselt.
+manual.planet,Planet,Gezegen
+manual.planet.body,Upgrade the planet to raise the number of Cities it can support.,Daha fazla City kurabilmek için gezegeni yükselt.
+manual.system,Star System,Yıldız Sistemi
+manual.galaxy,Galaxy,Galaksi
+manual.locked,Locked,Kilitli
+manual.endgame,End Game,End Game
+manual.future,Later research opens orbit and the route to the Moon.,İleride araştırmalar yörüngeyi ve Ay'a giden yolu açacak.

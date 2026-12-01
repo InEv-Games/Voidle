@@ -59,7 +59,7 @@ func facility_build_block(pp: PlanetProgress, poi: POIData) -> String:
 			return Narrative.ui("build.need_city_district")
 		if pp.has_wonder_in_city(poi.parent_city):
 			return Narrative.ui("build.wonder_present")
-		if not GameState.has_finished_building(pp.planet_seed, "wonder_construction_bureau"):
+		if not wonder_unlocked_on(pp.planet_seed):
 			return Narrative.ui("build.need_wonder_bureau")
 	return ""
 ## Required skill node to unlock this building. Empty = unlocked by default.
@@ -395,16 +395,22 @@ static func find(bid: String) -> BuildingDef:
 ## Buildings a district of `poi_type` can hold. Cities hold the Capital's
 ## planet-wide boost buildings; each other district type its own production line.
 static func for_poi_and_planet(poi_type: POIData.POIType, planet_type: PlanetData.Type,
-		orbital := false, show_locked := false) -> Array[BuildingDef]:
+		orbital := false, show_locked := false, planet_seed := -1) -> Array[BuildingDef]:
 	var result: Array[BuildingDef] = []
 	var source := all() if show_locked else available_buildings()
 	for b: BuildingDef in source:
 		if b.retired or b.min_civilization > GameState.playable_content_type or not ColonyTutorial.building_available(b.building_id):
 			continue
+		if b.is_wonder and (planet_seed == -1 or not wonder_unlocked_on(planet_seed)):
+			continue
 		if poi_type in b.allowed_poi_types and b.allows_planet(planet_type, poi_type) and not (orbital and b.surface_only):
 			result.append(b)
 	result.sort_custom(func(x: BuildingDef, y: BuildingDef) -> bool: return x.list_order() < y.list_order())
 	return result
+
+static func wonder_unlocked_on(planet_seed: int) -> bool:
+	return SkillTree.is_unlocked("wonder_construction") \
+		and GameState.has_finished_building(planet_seed, "wonder_construction_bureau")
 
 ## Sort key of the build list and a district's buildings (playtest 30.10):
 ## extraction, then processing, then storage; the highest tier first in each.

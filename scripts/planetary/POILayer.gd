@@ -276,7 +276,7 @@ var suggested_sites: Array = []:
 	set(v):
 		suggested_sites = v
 		queue_redraw()
-const SUGGEST_COL := Color(1.0, 0.82, 0.35)
+const SUGGEST_COL := Color(0.76, 1.0, 1.0)
 
 func _draw_suggested(font: Font) -> void:
 	var block := maxf(2.0, roundf(_pixel_size() * 0.5))
@@ -287,9 +287,14 @@ func _draw_suggested(font: Font) -> void:
 		_draw_surface_circle(float(st["lon"]), float(st["lat"]), float(st["r"]), Color(SUGGEST_COL, 0.35), 1.0)
 		_draw_site_beam(float(st["lon"]), float(st["lat"]), SUGGEST_COL)
 		var sp := _snap(Vector2(pt.x, pt.y)) - global_position
+		_draw_pixel_brackets(sp, block * 5.0, block * 1.55, Color(0.02, 0.08, 0.15, 0.96))
 		_draw_pixel_brackets(sp, block * 5.0, block, Color(SUGGEST_COL, 0.9))
-		draw_string(font, sp + Vector2(block * 7.0, 4.0), "SUGGESTED", HORIZONTAL_ALIGNMENT_LEFT, -1, 11,
-			Color(SUGGEST_COL, 0.95))
+		var title := Narrative.ui("course.suggested_site").to_upper()
+		var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		var badge := Rect2(sp + Vector2(-width * 0.5 - 6.0, -block * 7.0 - 22.0), Vector2(width + 12.0, 19.0))
+		draw_rect(badge, Color(0.02, 0.09, 0.17, 0.97))
+		draw_rect(badge, SUGGEST_COL, false, 1.0)
+		draw_string(font, badge.position + Vector2(6.0, 13.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, SUGGEST_COL)
 
 ## Title + detail lines in a dark box beside the cursor.
 ## Top-layer canvas for the placement info box (created on first use).
@@ -1593,6 +1598,17 @@ func course_marker_position(label: String, capital: bool) -> Vector2:
 		if poi["label"] == label and poi["visible"]:
 			return poi.get("capital_sp" if capital else "screen", Vector2.ZERO)
 	return Vector2.ZERO
+
+func course_excavation_position(id: String) -> Vector2:
+	var params := _get_planet_params()
+	if params.is_empty() or marker_vis < 0.5:
+		return Vector2.INF
+	for site: Dictionary in sites:
+		if site.get("id", "") == id:
+			var point = _wonder_screen(site, params)
+			if point is Vector2 and _clip_rect().has_point(point):
+				return point
+	return Vector2.INF
 
 ## Returns the (lon, lat) in radians for the given label, or Vector2.ZERO.
 func get_poi_lon_lat(label: String) -> Vector2:

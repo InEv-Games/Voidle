@@ -25,14 +25,15 @@ const STEPS := [
 	"habitat", "capital_3", "trade", "sell", "buy", "bureau", "dig", "dig_result", "bolo",
 ]
 const SIM_STEPS := [
-	"turn", "zoom", "scan", "cradle", "city", "survey", "residential", "population_read", "housing",
+	"turn", "zoom", "scan", "cradle", "city", "city_marker", "capital_marker", "credits_read",
+	"survey", "residential", "population_read", "housing",
 	"comms", "energy", "energy_read", "solar", "capital_need", "capital_2", "government", "advisor",
 	"housing_fill", "solar_fill", "commercial", "market", "market_pop_read", "residential_need", "residential_2",
-	"housing_five", "city_need", "city_2", "science", "lab", "energy_2", "solar_four",
+	"housing_five", "city_need", "city_2", "science", "science_read", "lab", "energy_need", "energy_2", "solar_four",
 	"mining", "production", "quarry", "overflow", "ferrite_read", "warehouse", "warehouse_read", "civilization", "type_read",
 	"processing", "factory", "first_goods", "wind", "wind_lens_open", "wind_lens_close", "turbine",
 	"energy_after_wind", "habitat_research", "remove_need", "remove_house",
-	"habitat", "bureau_need", "trade", "sell", "buy", "graduation",
+	"habitat", "bureau_need", "trade", "sell", "buy", "bureau", "excavation_intro", "graduation", "manual",
 ]
 const DISTRICTS := {
 	"city": DistrictDef.Type.CITY, "residential": DistrictDef.Type.RESIDENTIAL,
@@ -58,11 +59,10 @@ const RESEARCH := {"mining": "start_production", "civilization": "civilization_s
 const LENSES := {"residential": "residential", "energy": "energy", "commercial": "commercial",
 	"science": "science", "production": "production"}
 const INSPECTIONS := {"population_read": "population", "market_pop_read": "population",
+	"credits_read": "credits", "science_read": "science",
 	"energy_read": "energy", "energy_after_wind": "energy", "ferrite_read": "ferrite",
 	"warehouse_read": "ferrite", "type_read": "type", "bureau_need": "bureau"}
-const INSPECTION_MS := 1600
 static var _inspection_step := ""
-static var _inspection_started := 0
 
 static func active() -> bool:
 	return bool(GameState.story_flags.get(FLAG, false)) and GameState.tutorial_step != "done" \
@@ -141,6 +141,9 @@ static func city_housing(pd: PlanetData, poi: POIData, pp: PlanetProgress) -> in
 
 ## Progress was saved as a list index before the Science and Energy steps moved.
 static func migrate_progress(flags: Dictionary) -> void:
+	if flags.has(SIMULATION) and flags.get(STEP_ID) == "graduation" and not flags.has("course:action:excavation_intro"):
+		flags[STEP_ID] = "bureau"
+		flags["course:confirmed"] = false
 	if not flags.has("course:index"):
 		return
 	var old_index := clampi(int(flags["course:index"]), 0, STEPS.size() - 1)
@@ -182,11 +185,9 @@ static func inspect_tip(resource: String, entered: bool) -> void:
 	if not is_simulation() or not acknowledged() or INSPECTIONS.get(step(), "") != resource:
 		return
 	if entered:
-		_inspection_started = Time.get_ticks_msec()
 		_inspection_step = step()
 	elif _inspection_step == step():
-		if Time.get_ticks_msec() - _inspection_started >= INSPECTION_MS:
-			note(step())
+		note(step())
 		_inspection_step = ""
 
 static func note_city_panel() -> void:
@@ -200,6 +201,49 @@ static func lens_selected() -> bool:
 	var role := String(LENSES.get(step(), ""))
 	return role != "" and GameState.story_flags.has("course:lens:" + role)
 
+static func _briefing_key(id: String, part: String) -> String:
+	return "course:briefed:%s:%s" % [id, part]
+
+static func district_briefed(part: String) -> bool:
+	return not is_simulation() or GameState.story_flags.has(_briefing_key(step(), part))
+
+static func _district_briefing(view: Node, id: String) -> bool:
+	if not LENSES.has(id) or not city_panel_seen():
+		return false
+	var part := "build" if lens_selected() else "lens"
+	if district_briefed(part):
+		return false
+	Narrative.play("simulation_district_" + part, {
+		"id": "course:district:%s:%s" % [id, part],
+		"lines": _district_briefing_lines(id, part), "once": false,
+		"on_done": func(_exit: String) -> void:
+			if step() == id and is_instance_valid(view):
+				GameState.story_flags[_briefing_key(id, part)] = true
+				view.call("_refresh_colony_course")
+				GameState.save()})
+	return true
+
+static func _district_briefing_lines(id: String, part: String) -> Array:
+	var role := String(LENSES[id])
+	var tokens := {"district": Narrative.ui("course.district." + id),
+		"lens": Narrative.ui("lens." + role)}
+	var branch := "assisted" if placement_assisted() else "unassisted"
+	if id == "commercial" and part == "lens":
+		branch = "commercial"
+	return Narrative.scene_lines("simulation_district_" + part, [branch], tokens)
+
+static func brief_district_placement(place: Callable) -> void:
+	var id := step()
+	if not is_simulation() or not LENSES.has(id) or district_briefed("place"):
+		place.call()
+		return
+	Narrative.play("simulation_district_place", {
+		"id": "course:district:%s:place" % id, "lines": _district_briefing_lines(id, "place"), "once": false,
+		"on_done": func(_exit: String) -> void:
+			if step() == id and place.is_valid():
+				GameState.story_flags[_briefing_key(id, "place")] = true
+				place.call()})
+
 static func permits_lens_input(role: String) -> bool:
 	if not is_simulation():
 		return true
@@ -208,7 +252,8 @@ static func permits_lens_input(role: String) -> bool:
 	match step():
 		"wind_lens_open": return role == "energy"
 		"wind_lens_close": return role.is_empty()
-	return LENSES.has(step()) and city_panel_seen() and not lens_selected() and LENSES[step()] == role
+	return (LENSES.has(step()) and city_panel_seen() and district_briefed("lens")
+		and not lens_selected() and LENSES[step()] == role)
 
 static func panel_target(pd: PlanetData) -> POIData:
 	var id := step()
@@ -221,12 +266,14 @@ static func panel_target(pd: PlanetData) -> POIData:
 		return host(pd, DISTRICT_LEVELS[id][0])
 	if id in ["residential_need", "remove_need", "remove_house"]:
 		return host(pd, "residential")
-	if id in ["city_need", "city_2", "capital_need", "bureau_need"] or LENSES.has(id):
+	if id == "energy_need":
+		return host(pd, "energy")
+	if id in ["city_marker", "capital_marker", "city_need", "city_2", "capital_need", "bureau_need"] or LENSES.has(id):
 		return host(pd, "city")
 	return null
 
 static func wants_capital() -> bool:
-	return step() in ["survey", "comms", "government", "capital_need", "capital_2", "bureau_need"]
+	return step() in ["capital_marker", "survey", "comms", "government", "capital_need", "capital_2", "bureau_need", "bureau"]
 
 static func allows_panel_pick(pd: PlanetData, poi: POIData, capital: bool, reopening := false) -> bool:
 	if not is_simulation():
@@ -265,7 +312,7 @@ static func permits_district(id: int) -> bool:
 		return false
 	if LENSES.has(current) and not GameState.story_flags.has("course:lens:" + String(LENSES[current])):
 		return false
-	if is_simulation() and LENSES.has(current) and not city_panel_seen():
+	if is_simulation() and LENSES.has(current) and (not city_panel_seen() or not district_briefed("build")):
 		return false
 	return current != "commercial" or _noted("commercial")
 
@@ -310,7 +357,7 @@ static func resource_open(id: String) -> bool:
 				return site != null and not site.constructing
 			return reached("housing")
 		"energy": return reached("energy")
-		"science": return reached("lab")
+		"science": return reached("science_read") if is_simulation() else reached("lab")
 		"raw": return reached("quarry")
 		"goods": return reached("factory")
 	return false
@@ -493,6 +540,9 @@ static func _done(pd: PlanetData, pp: PlanetProgress, id: String) -> bool:
 	match id:
 		"scan": return GameState.is_scanned(pd.seed)
 		"cradle": return PlanetTags.CRADLE in PlanetTags.traits_of(pd.seed)
+		"energy_need":
+			var energy := host(pd, "energy")
+			return _noted(id) or (energy != null and int(pp.district_levels.get(energy.label, 1)) >= 2)
 		"city_2":
 			var city := host(pd, "city")
 			return city != null and Leveling.city_level(pp, city) >= 2
@@ -518,6 +568,9 @@ static func tick(view: Node) -> void:
 	var pp := GameState.get_planet(pd.seed)
 	var id := step()
 	var building := _building_for_step(pd, id)
+	if is_simulation() and id == "excavation_intro" and not acknowledged() \
+			and not bool(view.call("_focus_course_excavation")):
+		return
 	if id == "turn" and not acknowledged() and not is_simulation() and not Narrative.has_played("opening_arrival"):
 		var opening := Narrative.scene_lines("opening_arrival")
 		if not opening.is_empty():
@@ -541,7 +594,9 @@ static func tick(view: Node) -> void:
 		GameState.save()
 	var already_built := id in ["energy_2", "solar_four"] and _done(pd, pp, id)
 	if acknowledged() or already_built:
-		if is_simulation() and id == "graduation":
+		if is_simulation() and _district_briefing(view, id):
+			return
+		if is_simulation() and id == "manual" and _noted(id):
 			GameState.finish_tutorial_simulation.call_deferred()
 			return
 		if already_built or _done(pd, pp, id):
@@ -612,13 +667,13 @@ static func _advance_simulation(view: Node, pd: PlanetData, pp: PlanetProgress, 
 			return
 		if not bool(view.call("_course_research_return_ready")):
 			return
-	if id in ["capital_need", "city_need", "residential_need", "remove_need"] \
+	if id in ["capital_need", "city_need", "residential_need", "remove_need", "energy_need", "city_marker", "capital_marker"] \
 			and not bool(view.call("_course_panel_read", id)):
 		return
 	var next_id: String = SIM_STEPS[index() + 1]
 	if next_id == "wind_lens_open" and _grid_building(pd) != "wind_turbine":
 		next_id = "turbine"
-	var lines := [] if id == "factory" else Narrative.scene_lines("tutorial_done_" + id)
+	var lines := [] if id in ["city", "factory"] else Narrative.scene_lines("tutorial_done_" + id)
 	var gives_instruction := lines.is_empty() and not _missing(_cost(pd, pp, next_id)).is_empty()
 	if gives_instruction:
 		lines = _dialogue_lines(pd, pp, next_id)
@@ -627,7 +682,7 @@ static func _advance_simulation(view: Node, pd: PlanetData, pp: PlanetProgress, 
 			return
 		_fund(pd, pp, next_id)
 		GameState.story_flags[STEP_ID] = next_id
-		GameState.story_flags["course:confirmed"] = gives_instruction and not lines.is_empty()
+		GameState.story_flags["course:confirmed"] = next_id == "manual" or (gives_instruction and not lines.is_empty())
 		if is_instance_valid(view):
 			view.call("_refresh_colony_course")
 		GameState.save()
@@ -642,7 +697,7 @@ static func _dialogue_lines(pd: PlanetData, pp: PlanetProgress, id: String) -> A
 	var branches: Array = []
 	var tokens := {}
 	match id:
-		"turn", "survey", "capital_2", "city_2", "trade", "factory", "city", "mining", "buy":
+		"turn", "zoom", "survey", "capital_2", "city_2", "energy_2", "trade", "factory", "city", "mining", "buy", "bureau":
 			if is_simulation():
 				var simulation_lines := Narrative.scene_lines("simulation_" + id)
 				if not simulation_lines.is_empty():
@@ -671,6 +726,16 @@ static func _dialogue_lines(pd: PlanetData, pp: PlanetProgress, id: String) -> A
 		branches.append("goods_full")
 	if is_simulation() and id == "first_goods":
 		return Narrative.scene_lines("simulation_first_goods", [], tokens)
+	if is_simulation() and id == "wind":
+		var power := ProductionManager.get_global_energy_split()
+		var grid := "grid_deficit" if power.y > power.x + 0.001 else "grid_covered"
+		var wind_lines := Narrative.scene_lines("simulation_grid_revisit", [grid])
+		wind_lines.append_array(Narrative.scene_lines("tutorial_wind", branches))
+		return wind_lines
+	if is_simulation() and LENSES.has(id):
+		var simulation_lines := Narrative.scene_lines("simulation_" + id, branches)
+		if not simulation_lines.is_empty():
+			return simulation_lines
 	var lines := Narrative.scene_lines("tutorial_" + id, branches, tokens)
 	if is_simulation() and id == "housing_fill":
 		var intro := Narrative.scene_lines("tutorial_inbox", [GameState.active_advisor])
@@ -737,6 +802,8 @@ static func _open_action(view: Node, id: String) -> void:
 		"scan": view.call("_open_course_scan")
 		"cradle": view.call("_open_course_cradle")
 		"city": view.call("_maybe_require_first_city")
+		"excavation_intro", "graduation": note(id)
+		"manual": view.call("_open_course_manual")
 		"advisor":
 			if not is_simulation():
 				view.call("_choose_tutorial_advisor")

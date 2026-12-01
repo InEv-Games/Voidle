@@ -55,16 +55,16 @@ func _add_calendar_chip() -> void:
 			TooltipManager.show_tip("Colony calendar", _calendar_tip())
 			TooltipManager.set_title_icon("calendar")))
 	_calendar.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
-	# at the bar's right end; the view's lens button just left of it (right_reserve)
+	# The lens uses the reserved area immediately before the type and calendar.
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$Row.add_child(gap)
-	_add_kardashev_chip()
 	_reserve = Control.new()
 	_reserve.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_reserve.item_rect_changed.connect(func() -> void: reserve_moved.emit())
 	$Row.add_child(_reserve)
+	_add_kardashev_chip()
 	$Row.add_child(_calendar)
 	_refresh_calendar()
 
@@ -76,6 +76,8 @@ signal reserve_moved
 var _reserve: Control = null
 var right_reserve := 0.0:
 	set(v):
+		if is_equal_approx(right_reserve, v):
+			return
 		right_reserve = v
 		if _reserve != null:
 			_reserve.custom_minimum_size.x = v
@@ -83,7 +85,7 @@ var right_reserve := 0.0:
 
 ## From the reserved room's right edge to the screen's right edge (px).
 func reserve_right() -> float:
-	if _reserve == null or not _reserve.is_inside_tree():
+	if _reserve == null or not _reserve.is_inside_tree() or not _reserve.visible:
 		return 6.0
 	return get_viewport_rect().size.x - _reserve.get_global_rect().end.x
 
@@ -557,6 +559,8 @@ func _resource_found(id: String, rates: Dictionary) -> bool:
 		Economy.CREDITS:
 			return true
 		Economy.SCIENCE:
+			if ColonyTutorial.is_simulation() and ColonyTutorial.reached("science_read"):
+				return true
 			return GameState.science_points > 0.0 or float(rates.get(id, 0.0)) > 0.0
 		Economy.ENERGY:
 			var esp: Vector2 = ProductionManager.get_global_energy_split()
@@ -686,9 +690,15 @@ func close_course_resource_menu() -> void:
 	if is_instance_valid(_raw_dd):
 		_close_raw_dropdown()
 
+func refresh_course_hud() -> void:
+	_refresh_resource_cells()
+	_refresh_calendar()
+
 func course_inspection_target(id: String) -> Control:
 	if id == "type":
 		return _kardashev
+	if id == "calendar":
+		return _calendar
 	if id == "ferrite":
 		if is_instance_valid(_raw_dd_list):
 			for row in _raw_dd_list.get_children():

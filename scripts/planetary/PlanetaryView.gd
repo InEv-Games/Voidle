@@ -215,7 +215,7 @@ func _ready() -> void:
 			(planet_renderer.material as ShaderMaterial).set_shader_parameter("night_shadow", v))
 	poi_layer.poi_clicked.connect(_on_district_clicked)
 	poi_layer.capital_clicked.connect(_on_capital_clicked)
-	poi_layer.excavation_clicked.connect(func(id: String) -> void: StoryDialog.open(self, id))
+	poi_layer.excavation_clicked.connect(_on_excavation_clicked)
 	GameState.excavations_changed.connect(_refresh_excavation_sites)
 	GameState.tag_offers_changed.connect(func() -> void:
 		if current_data != null:
@@ -247,8 +247,12 @@ func _ready() -> void:
 	GameState.minerals_discovered.connect(_on_minerals_discovered)
 	TutorialManager.highlight_changed.connect(_on_tutorial_highlight)
 	TutorialManager.highlight_cleared.connect(_on_tutorial_highlight_clear)
+	if ColonyTutorial.is_simulation():
+		_install_course_shade()
 	get_node("/root/SkillTree").skill_unlocked.connect(func(_id: String) -> void:
 		_lens_tip_cell = ""
+		if _id == "civilization_studies" and is_instance_valid(HUDManager.credits_panel):
+			HUDManager.credits_panel.refresh_course_hud()
 		if ColonyTutorial.is_simulation() and SkillTreeView.is_open:
 			return
 		_refresh_lens()
@@ -920,7 +924,7 @@ func _notify_tutorial_district_opened(poi: POIData, root: VBoxContainer) -> void
 	var target_bid := TutorialManager.get_action_building_target()
 	if target_bid == "":
 		return
-	var buildable := BuildingDef.for_poi_and_planet(poi.build_poi_type(), current_data.planet_type, poi.is_orbital())
+	var buildable := BuildingDef.for_poi_and_planet(poi.build_poi_type(), current_data.planet_type, poi.is_orbital(), false, current_data.seed)
 	var can_here := false
 	for def in buildable:
 		if def.building_id == target_bid:
@@ -3105,16 +3109,21 @@ func _open_course_scan() -> void:
 	if _course_scan_opened:
 		return
 	_course_scan_opened = true
+	_frame_zoom(1.65)
 	_reveal_panel()
 	_build_planet_overview(current_data)
 
 func _open_course_cradle() -> void:
-	if current_data == null or GameOverlays.trait_picker_open():
+	if current_data != null:
+		GameOverlays.open_trait_picker(self, current_data.seed)
+
+var _course_manual: ModalPopup
+
+func _open_course_manual() -> void:
+	if is_instance_valid(_course_manual) or ColonyTutorial._noted("manual"):
 		return
-	var seed_key := str(current_data.seed)
-	if PlanetTags.offers_of(current_data.seed).is_empty():
-		GameState.tag_offers[seed_key] = [[PlanetTags.CRADLE, "clear_skies", "fertile_basins"]]
-	GameOverlays.open_trait_picker(self, current_data.seed)
+	_course_manual = preload("res://scripts/ui/narrative/ColonyManual.gd").open(self,
+		func() -> void: ColonyTutorial.note("manual"))
 
 func _open_tutorial_district(label: String, capital_panel := false) -> void:
 	var poi := _find_poi(current_data, label)
@@ -3135,6 +3144,7 @@ func _refresh_colony_course() -> void:
 		_on_tutorial_highlight_clear()
 		if is_instance_valid(HUDManager.credits_panel):
 			HUDManager.credits_panel.close_course_resource_menu()
+			HUDManager.credits_panel.refresh_course_hud()
 	if _ui_held and not _awaiting_capital(current_data):
 		_maybe_require_first_city()
 	_rebuild_lens_bar()
@@ -3149,69 +3159,118 @@ func _refresh_colony_course() -> void:
 var _course_cam_step := ""
 var _course_cam_dir := Vector2.ZERO
 var _course_cam_moved := 0.0
-var _course_zoom_start := 1.0
+var _course_zoom_pass := 0
 class CourseShade extends Control:
 	var opening := Rect2()
+	var blocks := false
+	var refresh: Callable
+
+	func _process(_delta: float) -> void:
+		refresh.call()
 
 	func _has_point(point: Vector2) -> bool:
-		return not opening.has_point(point)
+		return blocks and not opening.has_point(point)
 
 var _course_shade: CourseShade
-var _course_shade_opening := Rect2()
+
+func _install_course_shade() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 231
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+	_course_shade = CourseShade.new()
+	_course_shade.refresh = _update_course_shade
+	_course_shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	_course_shade.hide()
+	layer.add_child(_course_shade)
+	_course_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_course_shade.draw.connect(_draw_course_shade)
 
 func _update_course_shade() -> void:
-	if not ColonyTutorial.is_simulation():
+	if not ColonyTutorial.is_simulation() or Inbox.is_open() or TradePanel.is_open \
+			or SkillTreeView.is_open or is_instance_valid(_dd_layer) or _is_placing_site() \
+			or ColonyTutorial.step() == "wind_lens_close":
+		_course_shade.hide()
 		return
-	if Narrative.is_busy() or Inbox.is_open() or TradePanel.is_open or SkillTreeView.is_open \
-			or is_instance_valid(_dd_layer) or _is_placing_site() or not ColonyTutorial.acknowledged():
-		if is_instance_valid(_course_shade):
-			_course_shade.hide()
-		return
-	var opening := _course_target_rect()
+	var speech := Narrative.current_scene_id()
+	var has_action := speech.is_empty() and ColonyTutorial.acknowledged() and not ColonyTutorial.clock_runs()
+	var blocking := has_action and not ColonyTutorial.lens_selected()
+	var opening := _course_target_rect(speech) if has_action or not speech.is_empty() else Rect2()
 	if not opening.has_area():
-		if is_instance_valid(_course_shade):
-			_course_shade.hide()
+		_course_shade.hide()
 		return
-	if not is_instance_valid(_course_shade):
-		var layer := CanvasLayer.new()
-		layer.layer = 231
-		add_child(layer)
-		_course_shade = CourseShade.new()
-		_course_shade.mouse_filter = Control.MOUSE_FILTER_STOP
-		_course_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		layer.add_child(_course_shade)
-		_course_shade.draw.connect(_draw_course_shade)
-	opening = opening.grow(4.0).intersection(_course_shade.get_rect())
+	opening = _course_shade.get_global_transform_with_canvas().affine_inverse() * opening
+	opening = opening.grow(4.0).intersection(Rect2(Vector2.ZERO, _course_shade.size))
 	_course_shade.visible = opening.has_area()
-	if opening != _course_shade_opening:
-		_course_shade_opening = opening
+	if opening != _course_shade.opening or blocking != _course_shade.blocks:
 		_course_shade.opening = opening
+		_course_shade.blocks = blocking
 		_course_shade.queue_redraw()
 
-func _course_target_rect() -> Rect2:
+static func _course_control_rect(control: Control) -> Rect2:
+	if not is_instance_valid(control) or not control.is_visible_in_tree():
+		return Rect2()
+	var rect: Rect2 = control.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, control.size)
+	var ancestor := control.get_parent() as Control
+	while ancestor != null:
+		if ancestor.clip_contents:
+			var clip: Rect2 = ancestor.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, ancestor.size)
+			rect = rect.intersection(clip)
+		ancestor = ancestor.get_parent() as Control
+	return rect
+
+func _course_resource_rect(id: String) -> Rect2:
+	var bar := HUDManager.credits_panel
+	if not is_instance_valid(bar):
+		return Rect2()
+	return _course_control_rect(bar.course_inspection_target(id))
+
+func _course_marker_rect(poi: POIData, capital: bool) -> Rect2:
+	if poi == null:
+		return Rect2()
+	var point: Vector2 = poi_layer.course_marker_position(poi.label, capital)
+	if point == Vector2.ZERO:
+		return Rect2()
+	var radius := 15.0 if capital else 20.0
+	var size_half := Vector2(radius, radius)
+	return Rect2(point - size_half, size_half * 2.0)
+
+func _course_target_rect(speech: String) -> Rect2:
 	var id := ColonyTutorial.step()
+	if not speech.is_empty():
+		match speech:
+			"course:city_marker", "course:capital_marker":
+				return _course_marker_rect(ColonyTutorial.host(current_data, "city"), id == "capital_marker")
+			"course:result:civilization":
+				var type_rect := _course_resource_rect("type")
+				var date_rect := _course_resource_rect("calendar")
+				return type_rect.merge(date_rect) if type_rect.has_area() and date_rect.has_area() else Rect2()
+			"course:result:energy":
+				return _course_resource_rect("energy")
+			"course:excavation_intro":
+				return _course_excavation_rect()
+		if speech == "course:" + id:
+			return _course_resource_rect(String(ColonyTutorial.INSPECTIONS.get(id, "")))
+		return Rect2()
+	if id == "excavation_intro":
+		return _course_excavation_rect()
 	var inspect := String(ColonyTutorial.INSPECTIONS.get(id, ""))
-	if inspect != "" and is_instance_valid(HUDManager.credits_panel):
-		var chip := HUDManager.credits_panel.course_inspection_target(inspect)
-		if is_instance_valid(chip) and chip.is_visible_in_tree():
-			return chip.get_global_rect()
+	if inspect != "" and inspect != "bureau":
+		return _course_resource_rect(inspect)
 	var role := "" if id == "wind_lens_close" else String(ColonyTutorial.LENSES.get(id, "energy"))
 	if is_instance_valid(_lens_main) and ColonyTutorial.permits_lens_input(role):
 		var lens := _lens_buttons.get(role) as Control
 		var button: Control = lens if _lens_menu_open and is_instance_valid(lens) else _lens_main
-		if button.is_visible_in_tree():
-			return button.get_global_rect()
+		var lens_rect := _course_control_rect(button)
+		if lens_rect.has_area():
+			return lens_rect
 	var poi := ColonyTutorial.panel_target(current_data)
 	var capital := ColonyTutorial.wants_capital()
 	var selected := _city_panel_poi if poi != null and poi.is_city() and not capital else _active_district_poi
 	if ColonyTutorial.allows_panel_pick(current_data, poi, capital, poi != selected) \
 			and (poi != selected or (ColonyTutorial.LENSES.has(id) and not ColonyTutorial.city_panel_seen()) \
-			or id in ["capital_need", "city_need", "residential_need", "remove_need"]):
-		var point: Vector2 = poi_layer.course_marker_position(poi.label, capital)
-		if point != Vector2.ZERO:
-			var s := 15.0 if capital else 20.0
-			return Rect2(point - Vector2(s, s), Vector2(2.0 * s, 2.0 * s))
-		return Rect2()
+			or id in ["capital_need", "city_need", "residential_need", "remove_need", "energy_need", "city_marker", "capital_marker"]):
+		return _course_marker_rect(poi, capital)
 	var shortcut: Control
 	if ColonyTutorial.allows_ui("inbox"):
 		shortcut = NewsFeed.course_notifications_target()
@@ -3221,20 +3280,19 @@ func _course_target_rect() -> Rect2:
 		shortcut = HUDManager.course_shortcut("trade")
 	elif ColonyTutorial.allows_ui("companions"):
 		shortcut = HUDManager.course_shortcut("companions")
-	if is_instance_valid(shortcut) and shortcut.is_visible_in_tree():
-		return shortcut.get_global_rect()
-	if is_instance_valid(_tut_highlight_node) and _tut_highlight_node.is_visible_in_tree():
-		return _tut_highlight_node.get_global_rect()
-	return Rect2()
+	if is_instance_valid(shortcut):
+		return _course_control_rect(shortcut)
+	return _course_control_rect(_tut_highlight_node)
 
 func _draw_course_shade() -> void:
-	var opening := _course_shade_opening
+	var opening := _course_shade.opening
 	var extent := _course_shade.size
 	var dim := Color(0.0, 0.0, 0.0, 0.34)
-	_course_shade.draw_rect(Rect2(0.0, 0.0, extent.x, opening.position.y), dim)
-	_course_shade.draw_rect(Rect2(0.0, opening.end.y, extent.x, extent.y - opening.end.y), dim)
-	_course_shade.draw_rect(Rect2(0.0, opening.position.y, opening.position.x, opening.size.y), dim)
-	_course_shade.draw_rect(Rect2(opening.end.x, opening.position.y, extent.x - opening.end.x, opening.size.y), dim)
+	if _course_shade.blocks:
+		_course_shade.draw_rect(Rect2(0.0, 0.0, extent.x, opening.position.y), dim)
+		_course_shade.draw_rect(Rect2(0.0, opening.end.y, extent.x, extent.y - opening.end.y), dim)
+		_course_shade.draw_rect(Rect2(0.0, opening.position.y, opening.position.x, opening.size.y), dim)
+		_course_shade.draw_rect(Rect2(opening.end.x, opening.position.y, extent.x - opening.end.x, opening.size.y), dim)
 	_course_shade.draw_rect(opening.grow(4.0), Color(1.0, 0.74, 0.22, 0.18), false, 5.0, true)
 	_course_shade.draw_rect(opening, Color(1.0, 0.80, 0.28, 0.95), false, 2.0, true)
 
@@ -3251,15 +3309,23 @@ func _tick_course_camera() -> void:
 		_course_cam_step = step
 		_course_cam_dir = dir
 		_course_cam_moved = 0.0
-		_course_zoom_start = _zoom_target
+		_course_zoom_pass = 0
+		if step == "zoom":
+			_frame_zoom(ZOOM_MIN)
 	if step == "turn":
 		var turn := Vector2(angle_difference(_course_cam_dir.x, dir.x), dir.y - _course_cam_dir.y)
 		_course_cam_moved += turn.length()
 		_course_cam_dir = dir
-		if _course_cam_moved >= deg_to_rad(65.0):
+		if _course_cam_moved >= deg_to_rad(260.0):
 			ColonyTutorial.note("turn")
-	elif _zoom >= minf(_course_zoom_start * 1.65, _zoom_max() * 0.99):
-		ColonyTutorial.note("zoom")
+	else:
+		var near := minf(pow(ZOOM_STEP, 4.0) * ZOOM_MIN, _zoom_max())
+		if _course_zoom_pass == 0 and _zoom_target >= near - 0.01:
+			_course_zoom_pass = 1
+		elif _course_zoom_pass == 1 and _zoom_target <= ZOOM_MIN + 0.01:
+			_course_zoom_pass = 2
+		elif _course_zoom_pass == 2 and _zoom >= near * 0.98 and _zoom_target >= near - 0.01:
+			ColonyTutorial.note("zoom")
 
 ## Closes the planet panel: at once (`snap`, nothing on screen yet) or sliding.
 func _tuck_panel(snap: bool) -> void:
@@ -5042,6 +5108,28 @@ func _refresh_excavation_sites() -> void:
 		poi_layer.sites = Excavations.sites_on(current_data)
 		poi_layer.queue_redraw()
 
+var _course_excavation_focused := false
+
+func _focus_course_excavation() -> bool:
+	if _course_excavation_focused:
+		return _focus_tween == null or not _focus_tween.is_running()
+	_refresh_excavation_sites()
+	for site: Dictionary in poi_layer.sites:
+		if site.get("id", "") == ColonyTutorial.FIRST_DIG:
+			_course_excavation_focused = true
+			_focus_on_site(rad_to_deg(float(site["lon"])), rad_to_deg(float(site["lat"])), 0.6)
+			return false
+	return true
+
+func _course_excavation_rect() -> Rect2:
+	var site_position: Vector2 = poi_layer.course_excavation_position(ColonyTutorial.FIRST_DIG)
+	return Rect2(site_position - Vector2(18, 18), Vector2(36, 36)) if site_position.is_finite() else Rect2()
+
+func _on_excavation_clicked(id: String) -> void:
+	if ColonyTutorial.is_simulation():
+		return
+	StoryDialog.open(self, id)
+
 func _build_system_panel() -> void:
 	if _system_dock and is_instance_valid(_system_dock):
 		_system_dock.queue_free()
@@ -5655,7 +5743,6 @@ func _process(delta: float) -> void:
 	# drag easing / fling first, so every layer this frame sees the same globe
 	planet_renderer.tick_motion(delta)
 	_tick_course_camera()
-	_update_course_shade()
 	_maybe_choose_starter_advisor()
 	_place_objectives()
 	if not _build_tip_ctx.is_empty():
@@ -5873,6 +5960,7 @@ func _make_lens_button(text: String, _tint: Color, on_press: Callable) -> Button
 ## visible features that boost it, strong (solid) or good (dotted). Same data as
 ## the map and the economy (FeatureMap.role_texture). Click again to clear.
 func _rebuild_lens_bar() -> void:
+	_bar_reserve_w = -1.0
 	# the orbit toggle rides in the old bar's top row: take it out first
 	if is_instance_valid(_orbit_btn) and is_instance_valid(_lens_top) and _orbit_btn.get_parent() == _lens_top:
 		_lens_top.remove_child(_orbit_btn)
@@ -5989,12 +6077,19 @@ func _rebuild_lens_bar() -> void:
 		tree_exiting.connect(row.queue_free)
 	row.tree_exiting.connect(func() -> void:
 		var rb := HUDManager.credits_panel
-		if rb != null and is_instance_valid(rb):
+		if _lens_bar == row and rb != null and is_instance_valid(rb):
 			rb.right_reserve = 0.0)
 	_lens_bar = row
 	_mount_orbit_toggle()
 	_style_lens_bar()
 	_place_lens_bar()
+	if ColonyTutorial.is_simulation():
+		var step := ColonyTutorial.step()
+		var saved_lens := String(ColonyTutorial.LENSES.get(step, "")) if ColonyTutorial.lens_selected() else ""
+		if step == "wind_lens_close" and not ColonyTutorial._noted(step):
+			saved_lens = "energy"
+		if not saved_lens.is_empty() and _role != saved_lens:
+			_set_role(saved_lens)
 
 ## The lens button sits at the right end of the resource bar, just left of the
 ## calendar (in the room the bar keeps for it), centred on its height; the lens
@@ -6773,6 +6868,8 @@ func _can_hover_excavation(at: Vector2) -> bool:
 		and _is_over_planet_area(at)
 
 func _set_zoom_target(z: float, anchor: Vector2) -> void:
+	if ColonyTutorial.is_simulation() and ColonyTutorial.step() == "turn" and ColonyTutorial.acknowledged() and z > _zoom_target:
+		return
 	var target := clampf(z, ZOOM_SYSTEM if _system_zoom_ok() else ZOOM_MIN, _zoom_max())
 	if not ColonyTutorial.is_simulation() and not is_equal_approx(target, _zoom_target):
 		ColonyTutorial.note("zoom")
@@ -7557,7 +7654,7 @@ func _site_probe(def: DistrictDef, tags: Dictionary, coastal: bool, terrain: int
 ## River"): the ones it can't build are left out (playtest 31.10).
 func _site_building_rows(def: DistrictDef, probe: POIData) -> Array:
 	var rows: Array = []
-	var buildings := BuildingDef.for_poi_and_planet(def.to_poi_type(), current_data.planet_type, def.is_orbital)
+	var buildings := BuildingDef.for_poi_and_planet(def.to_poi_type(), current_data.planet_type, def.is_orbital, false, current_data.seed)
 	for b: BuildingDef in buildings:
 		if b.required_tag == "" and not b.requires_coastal and b.required_terrain.is_empty() \
 				and b.required_features.is_empty():
@@ -9136,7 +9233,7 @@ func _build_district_type_row(data: PlanetData, def: DistrictDef,
 		TooltipManager.hide_tip()
 		# Surface districts: the player picks the site; credits are spent on placement.
 		if not cap_def.is_orbital:
-			_begin_district_placement(cap_def, parent)
+			ColonyTutorial.brief_district_placement(func() -> void: _begin_district_placement(cap_def, parent))
 			return
 		# an Orbit district is paid together with its prefab buildings (§6.3)
 		if not Economy.pay(DistrictDef.placement_full_cost(cap_def, cap_data)):
@@ -9222,6 +9319,7 @@ func _on_district_clicked(index: int, _data: Dictionary) -> void:
 	# Capital card or the right-click menu.
 	if poi.is_city():
 		ColonyTutorial.note_city_panel()
+		ColonyTutorial.note("city_marker")
 		ColonyTutorial.note("city_need")
 		if ColonyTutorial.is_simulation() and ColonyTutorial.lens_selected():
 			_set_role(String(ColonyTutorial.LENSES[ColonyTutorial.step()]))
@@ -9235,6 +9333,7 @@ func _on_district_clicked(index: int, _data: Dictionary) -> void:
 			if pp.slots_used_in_district(poi.label) >= pp.district_slots(poi):
 				ColonyTutorial.note("residential_need")
 				ColonyTutorial.note("remove_need")
+				ColonyTutorial.note("energy_need")
 
 ## The Capital badge beside a City's marker: opens that City's Capital District.
 func _on_capital_clicked(index: int) -> void:
@@ -9248,6 +9347,7 @@ func _on_capital_clicked(index: int) -> void:
 	if _orbital_layer != null and is_instance_valid(_orbital_layer):
 		_orbital_layer.set_selected_station("")
 	_reveal_panel()
+	ColonyTutorial.note("capital_marker")
 	ColonyTutorial.note("capital_need")
 	_build_district_panel(poi, current_data)
 
@@ -11133,7 +11233,7 @@ func _build_district_base_row(poi: POIData, planet: PlanetData, pp: PlanetProgre
 		box.add_child(brow)
 	# Site-only buildings this spot unlocks
 	var unlocked: Array[String] = []
-	for b: BuildingDef in BuildingDef.for_poi_and_planet(poi.build_poi_type(), planet.planet_type, poi.is_orbital()):
+	for b: BuildingDef in BuildingDef.for_poi_and_planet(poi.build_poi_type(), planet.planet_type, poi.is_orbital(), false, planet.seed):
 		if (b.required_tag != "" or b.requires_coastal or not b.required_terrain.is_empty() or not b.required_features.is_empty()) \
 				and b.site_block_reason(poi, planet) == "":
 			unlocked.append(b.display_name)
@@ -11301,6 +11401,8 @@ func _build_production_bar(def: BuildingDef, pm_key: String, _planet_seed: int,
 	var cap_entry  := entry  # dict reference for demolish
 	var add_btn := card.get_node("Row/Body/Bottom/Stepper/Plus") as Button
 	var rem_btn := card.get_node("Row/Body/Bottom/Stepper/Minus") as Button
+	if ColonyTutorial.is_simulation() and poi == ColonyTutorial.panel_target(planet) and ColonyTutorial.permits_remove(entry):
+		_start_tut_node_pulse(rem_btn)
 	# Re-checked live: credits / slots / workers change while the panel is open
 	var stack_state := func() -> Dictionary:
 		var free_slots: int = pp.district_slots(cap_poi) - pp.slots_used_in_district(cap_poi.label)
@@ -12666,7 +12768,7 @@ func _slot_dd_signature() -> String:
 	var pp: PlanetProgress = _slot_dd_args[3]
 	var free_pop := Economy.free_population(planet, pp)
 	var sig := ""
-	for def: BuildingDef in BuildingDef.for_poi_and_planet(poi.build_poi_type(), planet.planet_type, poi.is_orbital()):
+	for def: BuildingDef in BuildingDef.for_poi_and_planet(poi.build_poi_type(), planet.planet_type, poi.is_orbital(), false, planet.seed):
 		# payable and housed are separate bits: with population short, a row
 		# that became affordable must still rebuild (playtest 30.10)
 		sig += "1" if Economy.can_pay(Economy.building_full_cost(pp, def, poi.label)) else "0"
@@ -12711,7 +12813,7 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 				_start_tut_node_pulse(_tut_highlight_node)
 			return
 
-	var buildable := BuildingDef.for_poi_and_planet(poi.build_poi_type(), current_data.planet_type, poi.is_orbital())
+	var buildable := BuildingDef.for_poi_and_planet(poi.build_poi_type(), current_data.planet_type, poi.is_orbital(), false, current_data.seed)
 	if buildable.is_empty():
 		return
 	_slot_dd_args = [card, poi, planet, pp, root, _slot_idx]
@@ -12790,10 +12892,15 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 		var row_panel := IconButton.create(row_label, _building_icon(def))
 		row_panel.counter_items = _cost_items(full_cost, pop_need)
 		row_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row_panel.disabled = not (enabled or inspecting)
+		row_panel.disabled = not enabled or inspecting
 		row_panel.set_meta("building_id", def.building_id)
 		list.add_child(row_panel)
-		if ColonyTutorial.is_simulation() and (allowed or inspecting):
+		if inspecting:
+			var border := row_panel.get_theme_stylebox("disabled").duplicate() as StyleBoxFlat
+			border.set_border_width_all(2)
+			border.border_color = Color(1.0, 0.80, 0.28)
+			row_panel.add_theme_stylebox_override("disabled", border)
+		elif ColonyTutorial.is_simulation() and allowed:
 			_start_tut_node_pulse(row_panel)
 
 		var cap_poi    := poi
@@ -12803,7 +12910,7 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 
 		# Force Buy (research): short only of tradeable materials → buy them and
 		# build in one go with F while hovering the row
-		var can_force := not enabled and not can_afford and has_slots and not at_limit and known \
+		var can_force := not inspecting and not enabled and not can_afford and has_slots and not at_limit and known \
 			and facility_block.is_empty() and Trade.has_force_buy()
 		if can_force and Trade.force_buy_cost(full_cost) >= INF:
 			can_force = false
@@ -12819,8 +12926,8 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 			return can_force and Trade.force_buy_cost(Economy.building_full_cost(pp, cap_def, cap_poi.label, 1)) <= GameState.credits \
 				and cap_def.facility_build_block(pp, cap_poi).is_empty() \
 				and Economy.free_population(cap_planet, pp) >= cap_def.pop_use()   # never buy for a build that can't go up
-		if static_reason == "":   # enables as credits / slots come (playtest 07.11)
-			_live_enable(row_panel, func() -> bool: return inspecting or bool(_live_build_reason(ctx)[1]) or bool(force_now.call()))
+		if static_reason == "" and not inspecting:
+			_live_enable(row_panel, func() -> bool: return bool(_live_build_reason(ctx)[1]) or bool(force_now.call()))
 		row_panel.mouse_entered.connect(func() -> void:
 			AudioManager.play("hover")
 			if not row_panel.disabled and not _is_at_edge():
@@ -12841,11 +12948,8 @@ func _toggle_slot_dropdown(card: PanelContainer, poi: POIData, planet: PlanetDat
 				ColonyTutorial.inspect_tip("bureau", false))
 
 		var cap_overlay := outer
-		if static_reason == "":
+		if static_reason == "" and not inspecting:
 			row_panel.pressed.connect(func() -> void:
-				if inspecting:
-					_show_build_row_tip()
-					return
 				if not bool(_live_build_reason(ctx)[1]):
 					if bool(force_now.call()):
 						_force_row = {"poi": cap_poi, "planet": cap_planet, "def": cap_def, "overlay": cap_overlay}

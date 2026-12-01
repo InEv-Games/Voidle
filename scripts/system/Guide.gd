@@ -100,6 +100,8 @@ func note_capital_opened() -> void:
 ## the very start confused). Later games (the optional checklist): at once.
 func side_open() -> bool:
 	if ColonyTutorial.active():
+		if ColonyTutorial.is_simulation():
+			return ColonyTutorial.reached("excavation_intro")
 		return ColonyTutorial.reached("dig")
 	if ColonyTutorial.uses_start_rules():
 		return ColonyTutorial.facility_ready("archaeology_bureau")

@@ -103,7 +103,11 @@ static func trait_picker_open() -> bool:
 ## The world's first waiting pick, in icons more than words (the words are in
 ## the tooltips): three trait cards, a re-roll and "later" (the pick stays waiting).
 static func open_trait_picker(host: Node, planet_seed: int) -> void:
-	if trait_picker_open() or PlanetTags.offers_of(planet_seed).is_empty():
+	if trait_picker_open():
+		return
+	if ColonyTutorial.is_simulation() and ColonyTutorial.step() == "cradle" and planet_seed == GameState.home_planet_seed:
+		GameState.tag_offers[str(planet_seed)] = [[PlanetTags.CRADLE, "clear_skies", "restless_core"]]
+	if PlanetTags.offers_of(planet_seed).is_empty():
 		return
 	var pd := GameState.get_planet_data(planet_seed)
 	var o := _overlay(host, pd.planet_name if pd else Narrative.ui("world.new"),

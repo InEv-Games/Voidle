@@ -659,6 +659,9 @@ func show_pause_menu() -> void:
 	if not DemoConfig.get_config().steam_url.is_empty():
 		add.call("WISHLIST ON STEAM", "star", IconButton.Variant.POSITIVE, open_steam_wishlist)
 	add.call("SETTINGS", "settings", IconButton.Variant.DEFAULT, show_settings_popup)
+	if not ColonyTutorial.is_simulation() or ColonyTutorial.reached("manual"):
+		add.call(Narrative.ui("manual.title").to_upper(), "library", IconButton.Variant.DEFAULT, func() -> void:
+			preload("res://scripts/ui/narrative/ColonyManual.gd").open(self))
 	if not GameState.demo_build:   # the browser demo doesn't save
 		add.call("SAVE GAME", "save", IconButton.Variant.DEFAULT, func() -> void:
 			GameState.save()

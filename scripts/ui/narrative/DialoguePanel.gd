@@ -46,7 +46,8 @@ var _typing: Tween = null
 var _has_choices := false
 var _btn_lit: Control = null   # SKIP / LOG / CONTINUE lit by ← / → (10.11)
 var _lit := -1   # the answer the keys lit up, -1: none
-var _continue_reward: RichTextLabel
+var _continue_reward: HBoxContainer
+var _continue_reveal: Tween
 
 ## Layout: scenes/ui/narrative/DialoguePanel.tscn.
 static func create() -> DialoguePanel:
@@ -72,22 +73,38 @@ func _ready() -> void:
 		TooltipManager.show_tip(Narrative.ui("log.title"), Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.dialogue.log")))
 	_log_btn.mouse_exited.connect(func() -> void: TooltipManager.hide_tip())
 	_next.pressed.connect(_on_next)
-	_continue_reward = RichTextLabel.new()
-	_continue_reward.bbcode_enabled = true
-	_continue_reward.fit_content = true
-	_continue_reward.scroll_active = false
+	_continue_reward = HBoxContainer.new()
+	_continue_reward.alignment = BoxContainer.ALIGNMENT_END
+	_continue_reward.add_theme_constant_override("separation", 7)
 	_continue_reward.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_continue_reward.hide()
 	_side.add_child(_continue_reward)
 
 func set_continue_reward(amounts: Dictionary) -> void:
-	var items: PackedStringArray = []
+	for item in _continue_reward.get_children():
+		_continue_reward.remove_child(item)
+		item.queue_free()
 	for resource: String in amounts:
 		var tint := Economy.color_of(resource)
-		items.append("[color=#%s]%s +%s[/color]" % [tint.to_html(false), UIIcons.bb(resource, 15, tint),
-			Economy.fmt(float(amounts[resource]))])
-	_continue_reward.visible = not items.is_empty()
-	_continue_reward.text = "[right]%s[/right]" % "   ".join(items) if not items.is_empty() else ""
+		var item := HBoxContainer.new()
+		item.add_theme_constant_override("separation", 2)
+		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var icon := TextureRect.new()
+		icon.texture = UIIcons.get_icon(resource)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(9, 9)
+		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		icon.modulate = tint
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		item.add_child(icon)
+		var amount := Label.new()
+		amount.add_theme_font_size_override("font_size", 9)
+		amount.add_theme_color_override("font_color", tint)
+		amount.text = "+" + Economy.fmt(float(amounts[resource]))
+		item.add_child(amount)
+		_continue_reward.add_child(item)
+	_continue_reward.visible = not amounts.is_empty() and _typing == null and _next.visible
 
 ## SKIP shows for scenes the player may skip (the opening after a first run).
 func set_skippable(on: bool) -> void:
@@ -161,6 +178,7 @@ func show_choices(texts: Array[String], tips: Array[String] = [], locked := Pack
 	_has_choices = true
 	_side.custom_minimum_size.x = SIDE_W
 	_next.visible = false
+	_continue_reward.hide()
 	for i in texts.size():
 		var b := IconButton.create(texts[i], "confirm", IconButton.Variant.DEFAULT)
 		b.disabled = locked.has(i)
@@ -317,9 +335,13 @@ func owns_keys() -> bool:
 
 func _type(text: String) -> void:
 	_kill_typing()
+	if _continue_reveal != null:
+		_continue_reveal.kill()
 	_body.text = text
 	_body.visible_characters = 0
 	_next.modulate.a = 0.0
+	_continue_reward.modulate.a = 0.0
+	_continue_reward.hide()
 	var chars := _body.get_total_character_count()
 	_typing = create_tween()
 	_typing.tween_property(_body, "visible_characters", chars, chars / TYPE_CPS)
@@ -337,7 +359,11 @@ func _kill_typing() -> void:
 func _done_typing() -> void:
 	_typing = null
 	_body.visible_characters = -1
-	create_tween().tween_property(_next, "modulate:a", 1.0, 0.15)
+	_continue_reveal = create_tween()
+	_continue_reveal.tween_property(_next, "modulate:a", 1.0, 0.15)
+	if _next.visible and _continue_reward.get_child_count() > 0:
+		_continue_reward.show()
+		_continue_reveal.parallel().tween_property(_continue_reward, "modulate:a", 1.0, 0.15)
 	if _has_choices:
 		create_tween().tween_property(_choices, "modulate:a", 1.0, 0.18)
 

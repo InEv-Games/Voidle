@@ -124,6 +124,9 @@ func offer_major_incident(id: String, advisor_line: String, damage: String, acce
 func is_busy() -> bool:
 	return not _current.is_empty()
 
+func current_scene_id() -> String:
+	return String(_current.get("id", ""))
+
 ## The dialogue panel is on screen and takes the arrows / Tab / Enter / Space.
 func owns_keys() -> bool:
 	return _panel != null and is_instance_valid(_panel) and _panel.owns_keys()
@@ -255,6 +258,7 @@ func _ensure_ui(main: bool) -> void:
 		_layer.add_child(_comms)
 		_comms.advance_requested.connect(_advance)
 	_blocker.visible = main
+	(_blocker as ColorRect).color.a = 0.0 if ColonyTutorial.is_simulation() else 0.25
 	_on_comms = not main
 	if main:   # a story scene: the dialogue panel
 		_comms.hide_panel()

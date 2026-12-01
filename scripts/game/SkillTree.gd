@@ -806,8 +806,8 @@ func parent_ok(id: String) -> bool:
 	var node: SkillNode = nodes.get(id, null)
 	if node == null:
 		return false
-	# The guided course teaches Wind Power before its new neighbours are offered.
-	if id == "wind_power" and ColonyTutorial.active():
+	# Older course layouts can require Solar Matrix when their site cannot take a turbine.
+	if id == "solar_matrix" and ColonyTutorial.active() and ColonyTutorial.permits_research(id):
 		return is_unlocked("start_energy")
 	if node.parents.is_empty():
 		return true
