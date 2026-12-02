@@ -3207,8 +3207,12 @@ func _update_course_shade() -> void:
 		_course_shade.blocks = blocking
 		_course_shade.queue_redraw()
 
-static func _course_control_rect(control: Control) -> Rect2:
-	if not is_instance_valid(control) or not control.is_visible_in_tree():
+static func _course_control_rect(target: Variant) -> Rect2:
+	# A rebuilt panel can leave the highlight pointing at a freed control.
+	if not is_instance_valid(target):
+		return Rect2()
+	var control := target as Control
+	if control == null or control.is_queued_for_deletion() or not control.is_visible_in_tree():
 		return Rect2()
 	var rect: Rect2 = control.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, control.size)
 	var ancestor := control.get_parent() as Control
