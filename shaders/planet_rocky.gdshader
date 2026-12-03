@@ -75,6 +75,7 @@ vec3 rot_y(vec3 p, float a) { float c=cos(a),s=sin(a); return vec3(p.x*c+p.z*s,p
 vec3 rot_x(vec3 p, float a) { float c=cos(a),s=sin(a); return vec3(p.x, p.y*c-p.z*s, p.y*s+p.z*c); }
 
 #include "res://shaders/district_territory.gdshaderinc"
+#include "res://shaders/tutorial_surface.gdshaderinc"
 
 
 // Writing COLOR drops the node's modulate, so its fades never showed. On,
@@ -110,7 +111,7 @@ void fragment() {
 		vec3 rn = rot_y(tn, rotation_offset);
 
 		// continent_scale: low = big features (fewer, larger continents)
-		float h = rocky_height(rn) - sea_level;
+		float h = course_height(rn, rocky_height(rn)) - sea_level;
 
 		vec3 surf;
 		if      (h < -0.12) { surf = color_deep_ocean; }

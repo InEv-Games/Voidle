@@ -3074,7 +3074,8 @@ func _maybe_require_first_city(from_button := false) -> void:
 	# on a new game it was never open here, so it stayed shut afterwards)
 	_reopen_panel_after_place = was_open or not GameState.showcase_mode
 	if lead_in and not GameState.showcase_mode:
-		if ColonyTutorial.placement_assisted() or not ColonyTutorial.uses_start_rules():
+		if not TutorialSites.uses_fixed_course(current_data) \
+				and (ColonyTutorial.placement_assisted() or not ColonyTutorial.uses_start_rules()):
 			poi_layer.suggested_sites = _suggest_city_sites(city_def)
 			_show_place_hint(city_def)
 		if not ColonyTutorial.active():
@@ -3728,6 +3729,7 @@ func _setup_material(data: PlanetData) -> void:
 			mat.set_shader_parameter("sea_level",          data.sea_level)
 			mat.set_shader_parameter("continent_scale",    data.continent_scale)
 			mat.set_shader_parameter("continentality", data.effective_continentality())
+			TutorialSites.configure_terrain_shader(mat, data)
 			mat.set_shader_parameter("specular_strength",  data.specular_strength)
 			mat.set_shader_parameter("city_lights",        data.city_lights)
 			var colors := PlanetData.get_colors(data.planet_type)
@@ -7095,7 +7097,12 @@ func _begin_district_placement(def: DistrictDef, parent: POIData = null) -> void
 	poi_layer.deselect_all()
 	CursorManager.set_state(CursorManager.State.NORMAL)
 	poi_layer.suggested_sites = []
-	_suggest_guide_site(def, parent)
+	if TutorialSites.uses_fixed_course(current_data):
+		var site := TutorialSites.course_site(def)
+		if site != Vector2.INF:
+			poi_layer.suggested_sites = [TutorialSites.marker(site, current_data)]
+	else:
+		_suggest_guide_site(def, parent)
 	_show_place_hint(def)
 	# show where this district type thrives; the lens the player had comes back after
 	var lens := _placement_lens(def)
@@ -7286,7 +7293,7 @@ func _update_placement_hover() -> void:
 		poi_layer.clear_ghost()
 		return
 	var guided_site := _snap_to_tutorial_site(hit)
-	var chk := TerrainSampler.check_site(current_data, _placing_def, hit["lon"], hit["lat"])
+	var chk := _check_district_site(_placing_def, hit["lon"], hit["lat"])
 	if not guided_site:
 		chk["ok"] = false
 		chk["reason"] = "Build at the marked site"
@@ -7914,16 +7921,10 @@ func _suggest_city_sites(def: DistrictDef) -> Array:
 	var out: Array = []
 	if current_data == null:
 		return out
-	var guided := ColonyTutorial.active()
-	if guided:
+	if ColonyTutorial.active():
 		var saved: Dictionary = GameState.story_flags.get(TutorialSites.PLAN, {})
 		if saved.has("city"):
 			return [TutorialSites.marker(saved["city"], current_data)]
-		var fixed := TutorialSites.fixed_plan(current_data)
-		if not fixed.is_empty():
-			GameState.story_flags[TutorialSites.PLAN] = fixed
-			GameState.save()
-			return [TutorialSites.marker(fixed["city"], current_data)]
 	var cands: Array = []
 	var lat_lim := int(TerrainSampler.MAX_PLACE_LAT_DEG) - 5
 	for lat_d in range(-lat_lim, lat_lim + 1, 5):
@@ -7942,21 +7943,16 @@ func _suggest_city_sites(def: DistrictDef) -> Array:
 	cands.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) > float(y[0]))
 	var r := deg_to_rad(TerrainSampler.city_reach_deg(current_data, 1))
 	for c: Array in cands:
-		if out.size() >= (24 if guided else SUGGEST_COUNT):
+		if out.size() >= SUGGEST_COUNT:
 			break
 		var apart := true
 		for o: Dictionary in out:
-			if TerrainSampler.angular_distance(float(c[1]), float(c[2]), float(o["lon"]), float(o["lat"])) < r * (0.65 if guided else 1.5):
+			if TerrainSampler.angular_distance(float(c[1]), float(c[2]), float(o["lon"]), float(o["lat"])) < r * 1.5:
 				apart = false
 				break
 		if apart and bool(TerrainSampler.check_site(current_data, def, float(c[1]), float(c[2]))["ok"]):
 			out.append({"lon": float(c[1]), "lat": float(c[2]), "r": r})
-	if guided and not out.is_empty():
-		var plan := TutorialSites.choose(current_data, out)
-		if not plan.is_empty():
-			GameState.story_flags[TutorialSites.PLAN] = plan
-			GameState.save()
-			return [TutorialSites.marker(plan["city"], current_data)]
+	if ColonyTutorial.active() and not out.is_empty():
 		return [TutorialSites.marker(Vector2(out[0]["lon"], out[0]["lat"]), current_data)]
 	return out
 
@@ -7976,14 +7972,26 @@ func _reach_rows(lon: float, lat: float) -> Array:
 	return rows
 
 func _snap_to_tutorial_site(hit: Dictionary) -> bool:
-	if not ColonyTutorial.placement_assisted() or poi_layer.suggested_sites.is_empty():
+	var target: Dictionary
+	if TutorialSites.uses_fixed_course(current_data):
+		var site := TutorialSites.course_site(_placing_def)
+		if site == Vector2.INF:
+			return false
+		target = TutorialSites.marker(site, current_data)
+	elif not ColonyTutorial.placement_assisted() or poi_layer.suggested_sites.is_empty():
 		return true
-	var target: Dictionary = poi_layer.suggested_sites[0]
+	else:
+		target = poi_layer.suggested_sites[0]
 	if TerrainSampler.angular_distance(hit["lon"], hit["lat"], target["lon"], target["lat"]) > float(target["r"]):
 		return false
 	hit["lon"] = target["lon"]
 	hit["lat"] = target["lat"]
 	return true
+
+func _check_district_site(def: DistrictDef, lon: float, lat: float) -> Dictionary:
+	if TutorialSites.uses_fixed_course(current_data) and TutorialSites.course_site(def) == Vector2(lon, lat):
+		return {"ok": true, "reason": "", "terrain": TerrainSampler.sample(current_data, lon, lat)}
+	return TerrainSampler.check_site(current_data, def, lon, lat)
 
 func _try_place_district(global_pos: Vector2) -> void:
 	if _placing_wonder != null:
@@ -8003,7 +8011,7 @@ func _try_place_district(global_pos: Vector2) -> void:
 	if not _snap_to_tutorial_site(hit):
 		AudioManager.play("denied")
 		return
-	var chk := TerrainSampler.check_site(current_data, def, hit["lon"], hit["lat"])
+	var chk := _check_district_site(def, hit["lon"], hit["lat"])
 	if not chk["ok"] or not _placement_system_check(def, hit["lon"], hit["lat"])["ok"]:
 		AudioManager.play("error")
 		return
@@ -9210,7 +9218,7 @@ func _build_district_type_row(data: PlanetData, def: DistrictDef,
 		var made: Array[String] = []
 		var stock := false
 		for oid: String in def.base_outputs:
-			made.append(_res_bb(oid, float(def.base_outputs[oid])))
+			made.append(_res_bb(oid, def.base_output(oid, data)))
 			stock = stock or (oid != Economy.ENERGY and oid != Economy.POPULATION)
 		var foot_l := (_cycle_bb(ProductionManager.district_cycle_sec(def)) + "   " if stock else "") + "   ".join(made)
 		var foot_r := _cost_bb(cost_now, pop_need, data, GameState.get_planet(data.seed))

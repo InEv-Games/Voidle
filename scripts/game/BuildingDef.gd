@@ -146,9 +146,12 @@ func pop_use() -> int:
 
 func energy_flow() -> float:
 	if ColonyTutorial.is_simulation():
+		var fixed_course := TutorialSites.uses_fixed_course(GameState.get_home_planet())
+		# The first Solar Array covers the station. The Government Building adds
+		# the rest of the load so later lessons keep the same total demand.
 		match building_id:
-			"communications_station": return -5.0 if TutorialSites.uses_previous_plan() else -7.0
-			"government_building": return -1.0
+			"communications_station": return -5.0 if fixed_course or TutorialSites.uses_previous_plan() else -7.0
+			"government_building": return -3.0 if fixed_course else -1.0
 			"refinery": return -3.0
 	return energy_per_tick
 

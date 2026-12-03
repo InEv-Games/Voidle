@@ -52,6 +52,7 @@ static func bake(data: PlanetData, host: Node) -> void:
 	mat.set_shader_parameter("continent_scale",   data.continent_scale)
 	mat.set_shader_parameter("continentality",    data.effective_continentality())
 	mat.set_shader_parameter("mode",              mode)
+	TutorialSites.configure_terrain_shader(mat, data)
 	rect.material = mat
 	vp.add_child(rect)
 	host.add_child(vp)

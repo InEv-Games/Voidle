@@ -22,8 +22,8 @@
 [ext_resource type="Resource" uid="uid://dkfar8ik685ax" path="res://VAMevents/ui/denied.tres" id="20_x3ok1"]
 [ext_resource type="Resource" uid="uid://dsb3ct1e6hthh" path="res://VAMevents/ui/hover.tres" id="21_7tffp"]
 [ext_resource type="Resource" uid="uid://6t05ly0bj3x5" path="res://VAMevents/ui/notification.tres" id="22_whj5j"]
-[ext_resource type="Resource" uid="uid://j2whw31cmnus" path="res://VAMevents/ui/popup.tres" id="23_34fyy"]
-[ext_resource type="Resource" uid="uid://djy42nnhfls3o" path="res://VAMevents/ui/skill_buy.tres" id="24_b05yk"]
+[ext_resource type="Resource" uid="uid://j2whw31cmnus" path="res://VAMevents/ui/popup.tres" id="23_whj5j"]
+[ext_resource type="Resource" uid="uid://djy42nnhfls3o" path="res://VAMevents/ui/skill_buy.tres" id="24_34fyy"]
 [ext_resource type="Script" uid="uid://bn8hvsytkx26y" path="res://addons/VAM/data/vam_bank.gd" id="29_40cf4"]
 
 [resource]
@@ -50,6 +50,6 @@ events = Dictionary[StringName, ExtResource("1_1opbw")]({
 &"ui/denied": ExtResource("20_x3ok1"),
 &"ui/hover": ExtResource("21_7tffp"),
 &"ui/notification": ExtResource("22_whj5j"),
-&"ui/popup": ExtResource("23_34fyy"),
-&"ui/skill_buy": ExtResource("24_b05yk")
+&"ui/popup": ExtResource("23_whj5j"),
+&"ui/skill_buy": ExtResource("24_34fyy")
 })

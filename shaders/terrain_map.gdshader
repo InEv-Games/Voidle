@@ -17,6 +17,8 @@ uniform float continent_scale   = 1.0;
 uniform float continentality    = 0.0;
 uniform int   mode              = 0;
 
+#include "res://shaders/tutorial_surface.gdshaderinc"
+
 vec3 hash3(vec3 p) {
 	float s = float(seed) * 0.001;
 	p = vec3(dot(p, vec3(127.1+s,311.7,74.7)),
@@ -63,7 +65,7 @@ void fragment() {
 		vec3 rp = rn * terrain_roughness;
 		v = fbm3(rp * 1.8, 4);
 	} else {
-		v = rocky_height(rn);
+		v = course_height(rn, rocky_height(rn));
 	}
 	float e  = clamp((v + 2.0) / 4.0, 0.0, 1.0) * 65535.0;
 	float hi = floor(e / 256.0);

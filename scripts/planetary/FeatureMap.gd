@@ -142,6 +142,9 @@ static func cells_with(planet_seed: int, f: int) -> Array:
 ## terrain_near_km of its visible edge, nothing otherwise (only keys > 0).
 ## Empty when the planet's map isn't built yet.
 static func shares(data: PlanetData, lon: float, lat: float) -> Dictionary:
+	var course := TutorialSites.course_geography(data, lon, lat)
+	if course.has("shares"):
+		return course["shares"].duplicate()
 	var out := {}
 	if data == null or not _maps.has(data.seed):
 		return out
@@ -470,6 +473,8 @@ static func _compute(data: PlanetData) -> Dictionary:
 		_place_patches(rng, cover, mask, F.ION_STORM, COVER_ION_STORM, 4, 6.0, 10.0)
 	if rocky and data.planet_type == PlanetData.Type.TERRAN:
 		_place_ruins(rng, land, height, spots, mask, 4)
+	if TutorialSites.is_course_world(data):
+		_apply_course_landmarks(mask, cover, lines)
 	var out := {"mask": mask, "img": _pack(cover, lines, spots, windy)}
 	if lake.count(1) > 0:
 		out["lake"] = lake
@@ -490,6 +495,21 @@ static func _compute(data: PlanetData) -> Dictionary:
 				wb[i] = int((WIND_LENS_MIN + (1.0 - WIND_LENS_MIN) * w) * 255.0)
 		out["wind_img"] = Image.create_from_data(WIDTH, HEIGHT, false, Image.FORMAT_R8, wb)
 	return out
+
+## The lens uses this grid, while district yields also include nearby features.
+static func _apply_course_landmarks(mask: PackedInt32Array, cover: PackedByteArray, lines: PackedByteArray) -> void:
+	for site: Dictionary in TutorialSites.SITES.values():
+		var degrees: Vector2 = site["position"]
+		var i := _index(deg_to_rad(degrees.x), deg_to_rad(degrees.y))
+		var on := 0
+		var shares: Dictionary = site["shares"]
+		for feature: String in shares:
+			if float(shares[feature]) >= 1.0:
+				on |= 1 << IDS.find(feature)
+		mask[i] = on
+		cover[i] = COVER_FOREST if on & (1 << F.FOREST) else 0
+		if on & (1 << F.GEOTHERMAL):
+			lines[i] = LINE_RIFT
 
 static func _build_rocky(data: PlanetData, rng: RandomNumberGenerator, height: PackedFloat32Array,
 		land: PackedByteArray, cover: PackedByteArray, lines: PackedByteArray, mask: PackedInt32Array) -> Array:
@@ -648,6 +668,7 @@ static func _place_lakes(data: PlanetData, height: PackedFloat32Array, land: Pac
 	# older save may now stand at a lake's edge; it keeps working.
 	var cand: Array[int] = []
 	var reach := 0
+	var course_center := TutorialSites.surface_center(data)
 	for i in n:
 		if land[i] == 0:
 			continue
@@ -657,6 +678,9 @@ static func _place_lakes(data: PlanetData, height: PackedFloat32Array, land: Pac
 		if lat_deg > TerrainSampler.MAX_PLACE_LAT_DEG:
 			continue
 		reach += 1
+		if course_center != Vector2.INF \
+				and TerrainSampler.angular_distance(ll.x, ll.y, course_center.x, course_center.y) < deg_to_rad(17.0):
+			continue
 		if lat_deg <= LAKE_MAX_LAT and dist[i] >= LAKE_SEA_GAP and height[i] < PLAIN_TOP_H \
 				and cover[i] != COVER_VOLCANIC:
 			cand.append(i)

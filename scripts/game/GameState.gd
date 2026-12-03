@@ -692,6 +692,7 @@ func _bootstrap_world() -> void:
 
 	_seed_starting_resources()
 	_apply_pending_pois()
+	TutorialSites.prepare_course(get_home_planet())
 	_sync_mineral_discoveries()
 	if not ColonyTutorial.is_simulation():
 		PlanetTags.ensure_home(get_home_planet())
@@ -1990,6 +1991,7 @@ func delete_save(remove_file := true, rebuild := true) -> void:
 	home_planet_seed     = int(pending_setup.get("seed", randi_range(1000, 99999)))
 	home_planet_name     = String(pending_setup.get("name", ""))
 	if bool(pending_setup.get("play_tutorial", false)):
+		world_gen = TutorialSites.FIXED_WORLD_GEN
 		home_planet_seed = SessionPrep.tutorial_seed()
 		home_planet_name = ""
 	home_star_idx        = -1

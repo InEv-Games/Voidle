@@ -692,7 +692,11 @@ static func scope_bonus(pp: PlanetProgress, district_label: String, id: String, 
 	var city := city_key(pd, district_label)
 	var ck := "%d|%s|%s" % [pp.planet_seed, city, id]
 	if not _bonus_cache.has(ck):
-		_bonus_cache[ck] = city_support(pp, city, id, pd) * planet_bonus(pp, id, pd) * Excavations.global_mult(id)
+		var advisor_mult := 1.0
+		# The power and housing lessons use the same surplus with either advisor.
+		if id not in [ENERGY, POPULATION] or not TutorialSites.uses_fixed_course(pd):
+			advisor_mult = Excavations.global_mult(id)
+		_bonus_cache[ck] = city_support(pp, city, id, pd) * planet_bonus(pp, id, pd) * advisor_mult
 	return float(_bonus_cache[ck]) * (1.0 + colony_trait_bonus(pd, district_label, id))
 
 ## A world's supports, gathered once per frame: { "city": { city label:

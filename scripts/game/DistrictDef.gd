@@ -106,11 +106,19 @@ func income_from(key: String) -> Dictionary:
 static func level_mult(level: int, poi: POIData, resource_id: String) -> float:
 	if resource_id == Economy.POPULATION and poi.is_city():
 		return 1.0
+	if level == 2 and resource_id == Economy.ENERGY and poi.poi_type == POIData.POIType.ENERGY \
+			and TutorialSites.uses_fixed_course(GameState.get_home_planet()):
+		return TutorialSites.ENERGY_LEVEL_2_MULT
 	var c: BalanceConfig = Balance.cfg
 	var l := float(maxi(level, 1) - 1)
 	if c.level_output_mode == "geometric":
 		return pow(c.level_output_growth, l)
 	return 1.0 + c.level_output_step * l
+
+func base_output(resource_id: String, pd: PlanetData) -> float:
+	if id == Type.RESIDENTIAL and resource_id == Economy.POPULATION and ColonyTutorial.is_simulation():
+		return TutorialSites.RESIDENTIAL_HOUSING if TutorialSites.uses_fixed_course(pd) else 750.0
+	return float(base_outputs.get(resource_id, 0.0))
 
 ## Lower-case type key used by neighbor_bonuses and POIData.type_tag.
 func type_key() -> String:

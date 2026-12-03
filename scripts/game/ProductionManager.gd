@@ -565,10 +565,7 @@ static func district_income_raw(pd: PlanetData, poi: POIData) -> Dictionary:
 		return out
 	var loc := 1.0 if poi.is_orbital() else Location.mult(pd, poi)
 	for id: String in ddef.base_outputs:
-		var base := float(ddef.base_outputs[id])
-		if ColonyTutorial.is_simulation() and ddef.id == DistrictDef.Type.RESIDENTIAL and id == Economy.POPULATION:
-			base = 750.0
-		out[id] = base * Economy.site_mult(FeatureMap.terrain_mult(pd, poi, id), loc)
+		out[id] = ddef.base_output(id, pd) * Economy.site_mult(FeatureMap.terrain_mult(pd, poi, id), loc)
 	return out
 
 ## A district's base income per its cycle (per second for energy, capacity for
