@@ -358,6 +358,11 @@ func _add_story(out: Array) -> void:
 		out.append(_row("story:burkai", "story", "explore",
 			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.meet_burkai.title"),
 			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.meet_burkai.body"), {"story": "burkai"}))
+	if GameState.story_flags.has("immortality_revealed") and not Narrative.has_played("mission_after_reveal") \
+			and not Narrative.is_pending("mission_after_reveal"):
+		out.append(_row("story:mission_after_reveal", "story", "rocket",
+			Narrative.ui("story.mission_after_reveal.title"), Narrative.ui("story.mission_after_reveal.body"),
+			{"story": "mission_after_reveal"}))
 	if Excavations.briefing_open():
 		out.append(_row("story:briefing", "story", "rocket",
 			Narrative.csv_text(Narrative.NOTIFICATIONS_CSV, "notice.expedition_briefing.title"),

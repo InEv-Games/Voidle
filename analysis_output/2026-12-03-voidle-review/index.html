@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voidle oyun incelemesi</title>
+<style>
+:root{color-scheme:dark;--bg:#10171c;--panel:#19242a;--text:#e7efef;--muted:#a9bdc2;--line:#34464d;--accent:#8ce0c5;--warn:#ffd190;--bad:#ffaba6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
+main{max-width:1056px;margin:auto;padding:44px 28px 68px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.035em}h2{font-size:1.65rem;margin-top:42px}h3{font-size:1.1rem}a{color:var(--accent)}a:focus-visible{outline:2px solid var(--warn)}.summary{font-size:1.18rem;max-width:80ch}.meta,.source,.note{color:var(--muted)}.meta,.source{font-size:.88rem}.meta{margin-bottom:18px}.source{margin:0}.pill{font-size:.82rem;border:1px solid var(--line);padding:2px 8px;border-radius:.4rem;margin-right:.45rem;display:inline-block}.high,.neg{color:var(--bad)}.med{color:var(--warn)}.pos{color:var(--accent)}nav{display:flex;gap:12px 22px;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,287px),1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:17px 19px}.card+.card.full{margin-top:12px}.card p:last-child{margin-bottom:0}.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}caption{text-align:left;padding-bottom:5px;color:var(--muted)}td,th{border-bottom:1px solid var(--line);text-align:left;padding:8px 10px}.fig td:not(:first-child),.fig th:not(:first-child){white-space:nowrap}.fig{padding:8px 12px;background:var(--panel);border-radius:10px}.sig{color:var(--accent);font-size:1.28rem;font-weight:700}.sig+p{margin:0}details{margin-top:15px}summary{cursor:pointer;color:var(--accent)}ul,ol{padding-left:1.4rem}li{margin-bottom:9px}code{font:.9em ui-monospace,monospace;color:var(--accent)}footer{border-top:1px solid var(--line);margin-top:35px;padding-top:15px}
+@media(max-width:540px){main{padding:30px 16px 50px}}@media print{:root{color-scheme:light;--bg:white;--panel:#f5f5f5;--text:#111;--muted:#444;--line:#aaa;--accent:#075846;--warn:#744200;--bad:#901f1f}main{max-width:none;padding:0}.card,table{break-inside:avoid}}
+</style>
+<main>
+<header>
+<p class="meta">3 Aralık 2026 · OsmanFix · 596a6d8 ve yerel değişiklikler · Godot 4.7.2</p>
+<h1>Voidle oyun incelemesi</h1>
+<p class="summary">Tutorialın enerji ve iş gücü dersleri ölçülen koşuda hedeflenen yönlerde ilerledi. Seçilen danışman ve son hikâye cevabı gerçek koloniye taşındı. Öncelikli sorunlar inşaat haberinin gecikmesi, gerçek koloniye geçişteki ilk hedeflerin sunumu ve Windows’ta penceresiz çalıştırmanın kapanış hatası.</p>
+<nav aria-label="Rapor bölümleri"><a href="#kosu">Oynatma sonuçları</a><a href="#bulgular">Problemler ve çözümler</a><a href="#sistemler">Sistem kontrolleri</a><a href="#kapsam">Yöntem ve kapsam</a></nav>
+</header>
+<section id="kosu">
+<h2>Oynatma sonuçları</h2>
+<div class="grid">
+<div class="card"><p class="sig">65 tutorial aşaması</p><p>Mother Superior ve High Father rotalarının ikisi de gerçek koloniye geçti. Her iki rotada ilk gerçek kazı, Bolo ve Ay sinyali tamamlandı.</p></div>
+<div class="card"><p class="sig">118 VSM yolu</p><p>73 girişin 67’si koloni grafiğinde, 6’sı tutorial hikâye grafiğinde. 90 yol seçim içeriyor. Taranan yollarda eksik metin veya sonlanmayan yol bulunmadı.</p></div>
+<div class="card"><p class="sig">Roket varışı</p><p>Geç oyun kontrolünde Ay yolculuğu ve roket varışı gerçekleşti. Başlangıç koşulları bu kontrol için hazırlanmıştı.</p></div>
+</div>
+<h3 style="margin-top:21px">Tutorialdaki enerji ve iş gücü</h3>
+<div class="wrap fig"><table><caption>Mother Superior rotası. Ölçümler iş emri tamamlanınca veya sıradaki aşamaya geçildiğinde alındı.</caption>
+<thead><tr><th scope="col">Kontrol noktası</th><th scope="col">Net enerji</th><th scope="col">Boş iş gücü</th></tr></thead><tbody>
+<tr><td>İletişim İstasyonu tamamlandı</td><td class="neg">−5</td><td>+5.140</td></tr>
+<tr><td>Power Grid tamamlandı</td><td class="neg">−1</td><td>+2.140</td></tr>
+<tr><td>İlk güneş paneli devrede</td><td class="pos">+1</td><td>+2.015</td></tr>
+<tr><td>Yeni konutlar bağlı, iki panel daha gerekiyor</td><td class="neg">−3,5</td><td>+590</td></tr>
+<tr><td>İki ek panel devrede</td><td class="pos">+0,5</td><td>+340</td></tr>
+<tr><td>Goods Factory üretimde</td><td class="neg">−2,5</td><td class="neg">−2.700</td></tr>
+<tr><td>Rüzgâr Türbini devrede</td><td class="pos">+5,5</td><td class="neg">−2.825</td></tr>
+<tr><td>Habitat Block tamamlandı</td><td class="pos">+4,5</td><td class="pos">+2.550</td></tr>
+<tr><td>Kazı işareti açıldı</td><td class="pos">+3,5</td><td class="pos">+2.300</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Önceki ekrandaki <strong>+0,5 enerji varken “1,5 açığımız var”</strong> durumu bu koşuda tekrarlanmadı. İki ek panelden sonra Mother Superior şebekenin yükü taşıdığını söyledi. İlk panelden sonraki +1 ayrı bir kontrol noktası. Rüzgâr Türbini enerji açığını, Habitat Block daha sonra iş gücü açığını kapattı.</p>
+</section>
+<section id="bulgular">
+<h2>Problemler ve çözüm önerileri</h2>
+
+<article class="card full">
+<h3><span class="pill high">Yüksek</span> Haber şeridi bina bitişini gecikmeli duyuruyor</h3>
+<p><strong>Problem.</strong> Genel inşaat haberleri ilk bina bitişinden sonra 6 saniyelik bir gruplama kuyruğunda bekliyor. Görünürlük koşulu ana danışman sahnesinde şeridin açık kalmasına izin veriyor. Bina haberinin ne zaman yayımlandığı ayrıca kuyruğa bağlı.</p>
+<p><strong>Çözüm.</strong> İlk tamamlanma haberini anında öne al. Aynı bina kısa aralıkta tekrar tamamlanırsa mevcut satırın sayısını güncelle. Şerit görünürlüğü ile metni kaydıran animasyonun durumunu ayrı tut. Danışman konuşurken şerit ekranda kalır. Kısa aralıktaki inşaatlar şeridi doldurmaz.</p>
+<p class="source"><a href="../../scripts/system/NewsFeed.gd">NewsFeed.gd · BUILD_BATCH_SEC, building_constructed, _process</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill high">Yüksek</span> Kaydetme tek dosyayı doğrudan üzerine yazıyor</h3>
+<p><strong>Problem.</strong> Kaydetme son dosyayı yazma modunda açıp bütün durumu tek seferde yazıyor. Yazma sırasında elektrik kesilmesi veya süreç kapanması son geçerli kaydı da kaybettirebilir. Okuyucu bozuk dosyayı tanıyor ve saklıyor. Normal kayıt akışında geri yükleyebileceği önceki sürüm tutulmuyor.</p>
+<p><strong>Çözüm.</strong> Aynı dizindeki geçici dosyaya yaz, kapatıp doğrula ve geçerli dosyayı güvenli biçimde değiştir. Önceki geçerli kaydı bir kuşak tut. Yarım yazma, dolu disk ve eşzamanlı autosave senaryolarında geri yüklemeyi ölç.</p>
+<p class="source"><a href="../../scripts/game/GameState.gd">GameState.gd · save, load_save</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill high">Yüksek</span> İlk gerçek şehir enerji açığıyla başlıyor</h3>
+<p><strong>Problem.</strong> Simülasyon +3,5 ile bitti. Gerçek şehir kurulduğunda enerji Mother Superior koşusunda −1,75, High Father koşusunda −1,53 idi. İki koşuda da boş iş gücü +16.105 ve bütçe 1.500 idi. Aynı anda kayıt ve kazı gibi yeni anlatı fırsatları açılıyor. Tutorialın sonunda oturan öncelikleri, gerçek şehirde ilk kez tek başına kuran oyuncu için hangi işin şimdi yapılacağı belirsizleşebilir.</p>
+<p><strong>Çözüm.</strong> İlk şehirden sonra seçili danışman güncel enerji açığını ve düzeltmek için yapılacak ilk işi tek replikte söylesin. Arşiv ve kazı bildirimlerini erişilebilir tut. İlk rastgele sektör olayı için enerji toparlanana veya ilk serbest inşaat bitene kadar güvenli bir boşluk ver. Bir sektörel olay kazı sırasında sıraya girdi. Oyun kazı kartı kapanana kadar olay seçimini bekletti. Tutorialdan çıkan oyuncuya normal koloninin ayrı bütçeyle başladığını geçiş anında göster.</p>
+<p class="source"><a href="../../scripts/game/GameState.gd">GameState.gd · simülasyonu bitirme</a> · <a href="../../scripts/system/Guide.gd">Guide.gd · ilk yan hikâyeler</a> · <a href="../../scripts/system/ColonyEvents.gd">ColonyEvents.gd</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill med">Orta</span> Nüfus göstergesi iş gücü açığını nüfus gibi okutuyor</h3>
+<p><strong>Problem.</strong> Nüfus simgesinin yanındaki <code>−2,7K / kapasite</code> biçimi, nüfusun düştüğü izlenimini veriyor. Kod sol tarafta kapasiteden kullanılan iş gücünü çıkarıyor. Göstergeyi hızla okuyan oyuncu açığın neye ait olduğunu tooltip olmadan kestiremeyebilir.</p>
+<p><strong>Çözüm.</strong> Ana değeri “Boş iş gücü +340” veya “İş gücü açığı 2.700” olarak adlandır. Tooltip’te kapasiteyi, mevcut kullanım ve açığı üç ayrı satırda ver. Bina onayında beklenen net değişimi göster.</p>
+<p class="source"><a href="../../scripts/ui/components/ResourceBar.gd">ResourceBar.gd · _refresh_resource_cells</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill med">Orta</span> 65 aşama, oyuncunun hızına yeterince alan açmıyor</h3>
+<p><strong>Problem.</strong> Araştırma, bildirim seçme, tooltip okuma ve sonraki işe geçiş ayrı ayrı akış durakları olabiliyor. İki danışmanlı ve seçimli kısa hikâyeler bu duraklara kişilik katıyor. Aynı örneğin art arda açıklama, onay ve sonuç satırıyla verildiği yerde tempo düşüyor.</p>
+<p><strong>Çözüm.</strong> Sabit inşaat ve ekonomi sırasını koru. Aşamaları yerleşim, altyapı, üretim ve devir gibi birkaç bölüm halinde göster. Kolay anlaşılır ara onayları pasif hedefe çevir. Seçim anları ile enerji açığı, üretim zinciri ve Habitat Block gibi kavram değişikliklerinde danışmanın sözünü tut. Simülasyondaki maddi desteği “egzersiz ödeneği” olarak adlandır ki ilerideki kazanma hızıyla karışmasın.</p>
+<p class="source"><a href="../../scripts/system/ColonyTutorial.gd">ColonyTutorial.gd · SIM_STEPS, continue_reward</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill med">Orta</span> Hikâyenin en iyi ayrıntıları yüzeyden kopuk kalabiliyor</h3>
+<p><strong>Problem.</strong> Anne babanın evlilik kaydı, çocukluk ve seksenine yaklaşan ilk kuşak gibi ayrıntılar tutorialda var. İlk şehrin ardından VSM arşivi ve kalıntı sinyali de açılıyor. Birçok ayrıntının dayanağını oyuncu fiziksel bir kayıtta veya harita üstünde inceleyemeden replikte duyuyor. Tasarım belgesindeki “ilk kuşağın tamamı 25 yaşında” cümlesi mevcut diyalogla çelişiyor.</p>
+<p><strong>Çözüm.</strong> Yönetime geçişte evlilik kaydını simülasyon arayüzünde okunabilen kısa bir belge olarak göster. Saha laboratuvarında bir okul projesi, ilk gerçek kazıda bir nesne veya kayıt seçime konu olsun. Aynı soruna Mother Superior insanın hafızası ve bedeli, High Father kayıtlar ve kararın sonuçları üzerinden yaklaşsın. Birkaç seçimi ilerideki repliklerde geri çağır. Gemiye doğan ilk kuşak, oyuncunun kuşağı ve varış tarihi için tek kanonik zaman çizelgesi tut.</p>
+<p class="source"><a href="../../resources/narrative/story_scenes.csv">story_scenes.csv</a> · <a href="../../resources/stories/colony_story.tres">Koloni VSM grafiği</a> · <a href="../../docs/design/narrative/STORY.md">STORY.md · ilk kuşak</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill med">Orta</span> Rastgele koloni olayları ayrı bir anlatı akışında</h3>
+<p><strong>Problem.</strong> Arşiv, kalıntı, Bolo ve Ay sinyali VSM üzerinde ilerliyor. Küçük olaylar, krizler ve geri dönüş sahnesi ise seçim ve sonuçları GDScript içinden kuruyor. Aynı olay tipinin danışman sesini ve önceki seçimleri kullanması için iki ayrı akışa bakım gerekiyor.</p>
+<p><strong>Çözüm.</strong> Bir küçük olay ve bir krizi örnek alıp VSM’ye taşı. Olayın uygunluğu, maliyeti ve kaynak değişimini kodda tut. Diyalog, cevap seçenekleri, danışman varyantları ve sonuç repliğini grafiğe bağla. Sonraki olaylar önceki kararı hatırlayabilsin.</p>
+<p class="source"><a href="../../scripts/system/ColonyEvents.gd">ColonyEvents.gd · minor, crisis, welcome</a> · <a href="../../scripts/system/Narrative.gd">Narrative.gd · play_colony_story</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill med">Orta</span> Aynı Corara planı için eski kayıt istisnası var</h3>
+<p><strong>Problem.</strong> Sıfırdan açılan iki tutorial aynı seed’i ve kayıtlı altı yerleşim noktasını kullandı. Geçmişte birden çok yerleşim kurmuş tutorial kaydında <code>prepare_course</code> erken dönüyor. Devam eden eski tutorial böylece yeni yerleşim ve coğrafya kurallarına geçmeyebilir. Raporun penceresiz koşusu kıyı hattının son görsel kalitesini ölçmüyor.</p>
+<p><strong>Çözüm.</strong> Tutorial sürümünü kayda yaz. Eski kayıtlar için aynı Corara’ya açık bir bölüm başı geçişi tanımla. Sonraki kıyı düzenini değerlendirirken görünür yüzey ve yol bake’ini aynı GPU koşusunda incele. Altı işaretin koordinatlarını, yürünebilir yolları ve enerji ile iş gücü kontrol noktalarını sabitle.</p>
+<p class="source"><a href="../../scripts/system/TutorialSites.gd">TutorialSites.gd · prepare_course, SITES</a> · <a href="../../shaders/tutorial_surface.gdshaderinc">tutorial_surface.gdshaderinc</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill med">Orta</span> Roket hedefi ve Ay maliyeti birbirinden kopuk görünebilir</h3>
+<p><strong>Problem.</strong> Advanced Planetary Rocket için Ay’dan 100 Moonstone çıkarma koşulu var. Roketi gerçekten hazırlamak 1.200 Moonstone, 12.000 kredi, 120 Fuel, 40 Rare Elements ve 30 Goods istiyor. Roket hazırken geçerli hedef seçilene kadar da yerde bekliyor. Araştırma, üretim planı ve uçuş hedefi farklı ekranlarda görülüyor.</p>
+<p><strong>Çözüm.</strong> Tek görev kartında araştırma eşiğini, gerçek stok ihtiyacını ve geçerli hedefi ayrı kontrol maddeleri olarak göster. Ay için gerekli net birikim hızını ve depolama açığını hesaplat. Hedef yoksa roket kartı oyuncuyu doğrudan uygun gezegenlere götürsün.</p>
+<p class="source"><a href="../../scripts/game/SkillTree.gd">SkillTree.gd · advanced_planet_rocket</a> · <a href="../../scripts/game/GameState.gd">GameState.gd · ROCKET_COST, rocket_target_block</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill med">Orta</span> Simülasyon, normal pazarın zaman baskısını ölçtürmüyor</h3>
+<p><strong>Problem.</strong> Tutorialda Ferrite satışı ve Goods alımı çalıştı. Simülasyonda üretim çalışırken normal fiyat döngüsü atlanıyor. Büro için ayrılan rezerv ve tutorial ödeneği, gerçek pazarda oyuncunun göreceği kısıtları değiştiriyor.</p>
+<p><strong>Çözüm.</strong> Eğitim işlemini sabit tut. Gerçek kolonide ilk ticarette birim fiyat, siparişin toplam tutarı ve işlemden sonra kalan rezerv ekranda birlikte dursun. Fiyat değişimini oyuncunun ilk gerçek emrinden sonra küçük bir karşılaştırmayla göster.</p>
+<p class="source"><a href="../../scripts/game/ProductionManager.gd">ProductionManager.gd · _process</a> · <a href="../../scripts/game/Trade.gd">Trade.gd · sell, buy</a></p>
+</article>
+
+<article class="card full">
+<h3><span class="pill med">Orta</span> Penceresiz kapanışta erişim ihlali ve eksik başarım sesi</h3>
+<p><strong>Problem.</strong> Gönderdiğin Windows bellek hatası bu incelemenin ilk penceresiz Godot sürecinden geldi. Yalıtılmış koşuda kapanışta <code>0xC0000005</code> görüldü. Ayrı kopyada başlangıç ambiyansı ve müziği atlanınca aynı VSM taraması <code>0</code> ile kapandı. Ayrıca gerçek şehir başarımı <code>VAM: unknown event 'ui/achievement'</code> üretti.</p>
+<p><strong>Çözüm.</strong> Penceresiz araç çalıştırırken başlangıç seslerini başlatma. VAM kapanışında ambiyans ve müzik kanallarını ayrı ayrı açıp kapatan bir kontrol ile hangi ses yolunun çöktüğünü daralt. Başarımı var olan bir VAM olayına eşle veya ilgili ses olayını ekle. Yalıtılmış başlatıcı Windows hata penceresini engelledi. Başlangıç sesi atlanan erken koloni koşuları 0 çıkış koduyla bitti ve kapanışta kaynak temizliği uyarıları verdi. Geç oyun kontrolü sessiz çalıştırıldığında kapanışta erişim ihlali sürdü. Bulgular kesin nedeni ayırmaya yetmiyor. Normal pencereli sürüm için ayrı doğrulama gerekiyor.</p>
+<p class="source"><a href="../../scripts/system/AudioManager.gd">AudioManager.gd · _ready ve olay eşlemeleri</a> · <a href="../../addons/VAM/runtime/vam_runtime.gd">VAM çalışma zamanı</a></p>
+</article>
+</section>
+
+<section id="sistemler">
+<h2>Sistem kontrolleri</h2>
+<div class="wrap">
+<table>
+<thead><tr><th scope="col">Sistem</th><th scope="col">Gözlem</th></tr></thead>
+<tbody>
+<tr><td>Açılış, koordinatlar ve yol</td><td>İki koşu da 17859 seed’iyle açıldı. Sürücü sabit planın koordinatlarıyla district kurdu. Yol ve seviye koşulları gerçek oyun mantığından geçerek tutorialın sonuna kadar ilerledi. Ekrana çizilen arazinin kıyı estetiği açık kaldı.</td></tr>
+<tr><td>Danışman ve hikâye</td><td>Atamadan önce iki AI konuştu. Sonraki kontrol noktalarında atanmış AI cevap verdi. Her iki dalda 146 günlük satırı, seçilen danışman ve mezuniyet cevabı geçişte duruyordu. Eski açılış tetiklenmedi. Gerçek kolonide iniş brifingi, arşiv, ilk kalıntı sinyali, Bolo ve Ay sinyalinde seçim yapıldı. İki rota söz konusu beş sahnede ayrı VSM sonuçları üretti.</td></tr>
+<tr><td>Kazı önizlemesi</td><td><em>The Toppled Stones</em> tooltip’i açıldı ve üstüne gelmek aşamayı tamamlamadı. Tıklama mezuniyet hikâyesini başlattı. Gerçek kolonide kazıyı başlattım, sonucu aldım ve Bolo ile Ay sinyali konuşmasını tamamladım.</td></tr>
+<tr><td>Yerleşim lensi</td><td>Yerleştirme başarıyla kapandığında ilgili lensi Normal’e geri alan kod mevcut. Kamera, fare isabet alanı ve klavye geçişlerini ayrıca görsel koşuda değerlendirmek gerekiyor.</td></tr>
+<tr><td>Pazar</td><td>Geç oyun kontrolünde 90 Goods rezervi varken 50’lik satış 30 ile sınırlandı. Satış 232,80 kredi getirdi. 20 Goods alımı 153,60 krediye gerçekleşti. Son stok 110.</td></tr>
+<tr><td>Ay ve roket</td><td>Ay görevi araştırma, Spaceport ve yörünge kapılarını sırayla gösterdi. Hazırlık, kalkış, yörünge, yolculuk ve varış gözlendi. Roket hazırken hedef bekledi, ana dünya ve Ay’ı reddetti ve geçerli gezegene ulaştı. Civ 1 ve demo tamamlandı bayrağı kayıt tekrar yüklenince korundu.</td></tr>
+<tr><td>Çevrimdışı ilerleme</td><td>Kaynak, kazı, takvim ve sefer işleme kodu incelendi. Birikmiş ilerleme kazançları ve geri dönüş olaylarının temposu ölçülmedi.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="kapsam">
+<h2>Yöntem ve kapsam</h2>
+<p>Her iki turda 62 aşama ayrı ölçüm üretti. Depo taşması, ilk Goods partisi ve mezuniyet otomatik geçişte tamamlandığı için ayrı ekonomi örneği alınmadı.</p>
+<p>Godot 4.7.2 çalışma zamanı editör ve oyun penceresi olmadan, ayrı kullanıcı diziniyle çalıştı. Asıl kayıt ve ayar dosyalarının özetleri değişmedi. Yerleşim ve gezinme için otomatik bir sürücü kullandım. Eğitimin ilerleyişi, satın alma, üretim, araştırma, seçim ve kayıt kontrolleri oyun mantığından geçti. Kamera ve bazı inceleme adımlarında sürücü giriş sinyallerini doğrudan iletti.</p>
+<p>Penceresiz çalışmada harita GPU üzerinden çizilemediği için arazi ve kaynaklar CPU’da yaklaşık olarak yeniden üretildi. Bu koşu yerleşim düzeni ve ekonomi için kanıt sağlıyor. Kıyı görünümü, katman çakışması, fare ve klavye hissi, GPU performansı ve ses miksajı görsel oynatma gerektiriyor.</p>
+<p>Sıfırdan tutorialı, ilk gerçek şehri, ilk kazıyı ve Bolo’nun Ay sinyali konuşmasını oynadım. Ay ve roket sistemini gerekli yapılar, araştırma ve stok verilmiş ayrı bir başlangıçla kontrol ettim. Aradaki saatler süren doğal üretim ve araştırma temposu bu çalışmada ölçülmedi. Bu nedenle farklı stratejilerin bitirme süresi ve tüm seed’lerde ilerleme garantisi hakkında sonuç çıkarmıyorum. İnceleme oyun kaynaklarında değişiklik yapmadı.</p>
+</section>
+<footer><p class="note">Önce haberin görünme anını, kayıt güvenliğini ve ilk gerçek şehirdeki hedef sunumunu ele al. Ardından tutorial temposu, iş gücü göstergesi ve VSM seçimlerinin geri dönüşleri.</p></footer>
+</main>
+</html>

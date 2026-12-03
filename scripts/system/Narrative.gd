@@ -7,6 +7,8 @@
 ## opts:
 ##   "id"      saved scene ID for the log and completion (defaults to the CSV scene ID)
 ##   "lines"   optional resolved lines, otherwise the scene is read from the CSV
+##   "graph"   optional VSMData for a story scene. Node text and answer labels are CSV line IDs.
+##   "entry"   occurrence to play in the graph (empty uses its first entry)
 ##   "main"    true (default): a story scene. The game pauses and the map takes
 ##             no input until it ends; it waits while a popup or a placement is
 ##             open. false: a short line (a tutorial hint, a comment): the game
@@ -32,6 +34,7 @@ signal log_changed   # an entry was added to the Narrative Log (an open log foll
 
 const LAYER := 233   # over the news bar (229) and the HUD (230), under popups (235+)
 const LOG_MAX := 600
+const COLONY_STORY: VSMData = preload("res://resources/stories/colony_story.tres")
 
 ## Who speaks with which face. Speakers not listed (Narrator, I-330 Archive,
 ## Player …) show no portrait. Bolo keeps her face before she names herself.
@@ -52,6 +55,7 @@ var _comms: CommsCard = null    # the short scenes' small card (they don't stop 
 var _on_comms := false          # the scene on screen is in the CommsCard
 var _say_n := 0
 var _was_paused := false
+var _vsm: VSMManager = null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -75,19 +79,26 @@ func play(scene_id: String, opts: Dictionary = {}) -> bool:
 	var once := bool(opts.get("once", true))
 	if once and GameState.completed_scenes.has(id):
 		return false
-	if String(_current.get("id", "")) == id:
+	if is_pending(id):
 		return false
-	for q: Dictionary in _queue:
-		if String(q["id"]) == id:
+	var graph := opts.get("graph") as VSMData
+	var entry := String(opts.get("entry", ""))
+	var lines: Array = []
+	if graph != null:
+		if graph.get_entry(entry) == null:
+			push_warning("[Narrative] No VSM entry for %s" % id)
 			return false
-	var lines: Array = opts["lines"] if opts.has("lines") else scene_lines(scene_id)
-	if lines.is_empty():
-		push_warning("[Narrative] No lines for %s" % scene_id)
-		return false
-	var main := bool(opts.get("main", true))
+	else:
+		lines = opts["lines"] if opts.has("lines") else scene_lines(scene_id)
+		if lines.is_empty():
+			push_warning("[Narrative] No lines for %s" % scene_id)
+			return false
+	var main := graph != null or bool(opts.get("main", true))
 	var item := {"id": id, "main": main,
 		"pause": bool(opts.get("pause", main)), "once": once, "on_done": opts.get("on_done", Callable()),
 		"now": bool(opts.get("now", false)), "lines": lines,
+		"graph": graph, "entry": entry, "advisor": String(opts.get("advisor", "")),
+		"tokens": opts.get("tokens", {}), "choice_tips": opts.get("choice_tips", {}),
 		"skippable": bool(opts.get("skippable", false)),
 		"incident_damage": opts.get("incident_damage", ""), "plain_choices": opts.get("choices", Callable()),
 		"on_answer": opts.get("on_answer", Callable()), "continue_reward": opts.get("continue_reward", Callable())}
@@ -104,6 +115,21 @@ func play(scene_id: String, opts: Dictionary = {}) -> bool:
 	else:
 		_queue.append(item)
 	return true
+
+## Authored colony conversations share the tutorial's VSM dialogue panel.
+func play_colony_story(scene_id: String, options: Dictionary = {}) -> bool:
+	var opts := options.duplicate()
+	var on_done: Callable = opts.get("on_done", Callable())
+	opts["graph"] = COLONY_STORY
+	opts["entry"] = opts.get("entry", scene_id)
+	opts["advisor"] = opts.get("advisor", GameState.active_advisor)
+	opts["on_done"] = func(ending: String) -> void:
+		if not ending.is_empty() and ending != "end":
+			GameState.story_flags["story:choice:" + scene_id] = ending
+		if on_done.is_valid():
+			on_done.call(ending)
+		GameState.save()
+	return play(scene_id, opts)
 
 ## Entry point for harmful major events. The event provides its own consequence.
 ## Use a distinct id for each occurrence that can be resolved once.
@@ -123,6 +149,14 @@ func offer_major_incident(id: String, advisor_line: String, damage: String, acce
 ## A scene is on screen.
 func is_busy() -> bool:
 	return not _current.is_empty()
+
+func is_pending(id: String) -> bool:
+	if current_scene_id() == id:
+		return true
+	for item: Dictionary in _queue:
+		if String(item["id"]) == id:
+			return true
+	return false
 
 func current_scene_id() -> String:
 	return String(_current.get("id", ""))
@@ -229,10 +263,47 @@ func _begin(item: Dictionary) -> void:
 		_was_paused = get_tree().paused
 		get_tree().paused = true
 	scene_started.emit(String(item["id"]))
+	var graph := item["graph"] as VSMData
+	if graph != null:
+		_panel.set_continue_reward({})
+		var manager := VSMManager.new()
+		_vsm = manager
+		manager.dialogue_shown.connect(_show_vsm_line)
+		manager.choices_shown.connect(_show_vsm_choices)
+		manager.story_finished.connect(_end_scene.bind(true))
+		manager.start(graph, String(item["entry"]))
+		return
 	_line_i = 0
 	_show_plain_line()
 	if not String(item["incident_damage"]).is_empty():
 		_show_incident_choices()
+
+func _show_vsm_line(speaker: String, line_id: String) -> void:
+	var dialogue := story_line(line_id, speaker, String(_current["advisor"]), _current["tokens"])
+	_on_line(dialogue[0], dialogue[1])
+	# Show answers under the line they refer to, just as in the excavation UI.
+	var manager := _vsm
+	while manager._sub_mgr != null:
+		manager = manager._sub_mgr
+	var line := manager._current as VSMDialogueNodeData
+	if line == null:
+		return
+	var visible := 0
+	for link: VSMExitLink in line.exits:
+		if link.is_visible(manager.blackboard):
+			visible += 1
+	if visible > 1:
+		_vsm.advance()
+
+func _show_vsm_choices(line_ids: Array[String]) -> void:
+	var labels: Array[String] = []
+	var tips: Array[String] = []
+	var tokens: Dictionary = _current["tokens"]
+	var choice_tips: Dictionary = _current["choice_tips"]
+	for line_id: String in line_ids:
+		labels.append(csv_text(SCENES_CSV, line_id, tokens, line_id))
+		tips.append(csv_text(TOOLTIPS_CSV, String(choice_tips.get(line_id, "")), tokens))
+	_panel.show_choices(labels, tips)
 
 func _ensure_ui(main: bool) -> void:
 	if _layer == null or not is_instance_valid(_layer):
@@ -270,6 +341,10 @@ func _ensure_ui(main: bool) -> void:
 
 ## CONTINUE, a click on the card: the next line, or the scene's end.
 func _advance() -> void:
+	var manager := _vsm
+	if manager != null:
+		manager.advance()
+		return
 	if _current.has("displayed_choices") or not String(_current.get("incident_damage", "")).is_empty():
 		return
 	if not _current.is_empty():
@@ -329,6 +404,11 @@ func say(speaker: String, text: String, id := "") -> bool:
 		"main": false, "once": id != "", "lines": [[speaker, text]]})
 
 func _on_choice_made(index: int, text: String) -> void:
+	var manager := _vsm
+	if manager != null:
+		_log("choice", "Player", text)
+		manager.choose(index)
+		return
 	if not String(_current.get("incident_damage", "")).is_empty():
 		if index == 1 and not GameState.start_emergency_response():
 			_show_incident_choices()
@@ -368,6 +448,7 @@ func _show_incident_choices() -> void:
 func _end_scene(exit_name: String, completed: bool) -> void:
 	var item := _current
 	_current = {}
+	_vsm = null
 	if bool(item.get("pause", false)):
 		get_tree().paused = _was_paused
 	if _panel != null and is_instance_valid(_panel):
@@ -663,12 +744,23 @@ func next_personal_scene(advisor: String) -> String:
 
 ## A scene's lines in order, the common ones and those of `branches`:
 ## [[speaker, text], …] for play()'s "lines".
-func scene_lines(scene_id: String, branches: Array = [], tokens: Dictionary = {}, phase := "") -> Array:
+func scene_lines(scene_id: String, branches: Array = [], tokens: Dictionary = {}, phase := "", advisor := "") -> Array:
 	var out: Array = []
 	for row: Dictionary in text_rows(SCENES_CSV):
 		if row.get("scene_id") != scene_id or (phase != "" and row.get("trigger") != phase):
 			continue
 		var branch := String(row.get("branch", ""))
 		if branch.is_empty() or branches.has(branch):
-			out.append([String(row.get("speaker", "")), localized_field(row, "text_en", "text_tr").format(tokens)])
+			var text := localized_field(row, "text_en", "text_tr").format(tokens)
+			out.append(_advisor_line(advisor, String(row.get("line_id", "")), String(row.get("speaker", "")), text, tokens))
 	return out
+
+## Voice variants are keyed to the original line, so economy and VSM branches stay shared.
+func story_line(line_id: String, speaker: String, advisor: String, tokens: Dictionary = {}) -> Array:
+	return _advisor_line(advisor, line_id, speaker, csv_text(SCENES_CSV, line_id, tokens, line_id), tokens)
+
+func _advisor_line(advisor: String, line_id: String, speaker: String, text: String, tokens: Dictionary) -> Array:
+	if advisor.is_empty() or speaker not in ["", "Narrator", "Mother Superior", "High Father"]:
+		return [speaker, text]
+	var variant := csv_text(SCENES_CSV, line_id + "." + advisor, tokens)
+	return [GameState._advisor_name(advisor), variant if not variant.is_empty() else text]

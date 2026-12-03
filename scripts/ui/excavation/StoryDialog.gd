@@ -301,9 +301,10 @@ func _on_line(speaker: String, _graph_text: String) -> void:
 	if line == null:
 		return
 	var row := Narrative.excavation_entry(site.site_id, "line.%d" % line.id)
-	var text := Narrative.localized_field(row, "text_en", "text_tr")
 	speaker = String(row.get("speaker", speaker))
-	speaker = Narrative.voice(speaker)   # no narrator: the advisor tells the dig (playtest 12.11)
+	var dialogue := Narrative.story_line(String(row.get("line_id", "")), speaker, GameState.active_advisor)
+	var text := String(dialogue[1])
+	speaker = Narrative.voice(String(dialogue[0]))
 	Narrative.log_line(site.site_id, speaker, text)   # the Narrative Log has the digs' stories too
 	_clear_choices()
 	_show_face(_companion_named(speaker))

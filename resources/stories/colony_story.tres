@@ -1,0 +1,3226 @@
+[gd_resource type="Resource" script_class="VSMData" format=3]
+
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_exit_link.gd" id="link"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_node_modifier.gd" id="modifier"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_entry_node_data.gd" id="entry"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_dialogue_node_data.gd" id="line"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_exit_node_data.gd" id="exit"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_talker_modifier.gd" id="talker"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_data.gd" id="graph"]
+
+[sub_resource type="Resource" id="speaker_1"]
+script = ExtResource("talker")
+talker = "High Father"
+
+[sub_resource type="Resource" id="speaker_2"]
+script = ExtResource("talker")
+talker = "Mother Superior"
+
+[sub_resource type="Resource" id="speaker_3"]
+script = ExtResource("talker")
+talker = "I-330 Archive"
+
+[sub_resource type="Resource" id="speaker_4"]
+script = ExtResource("talker")
+talker = "Unknown Woman"
+
+[sub_resource type="Resource" id="speaker_5"]
+script = ExtResource("talker")
+talker = "Bolo"
+
+[sub_resource type="Resource" id="speaker_6"]
+script = ExtResource("talker")
+talker = "Burkai"
+
+[sub_resource type="Resource" id="speaker_7"]
+script = ExtResource("talker")
+talker = "I-330 Flight Control"
+
+[sub_resource type="Resource" id="speaker_8"]
+script = ExtResource("talker")
+talker = "Unknown Voice"
+
+[sub_resource type="Resource" id="link_1_0"]
+script = ExtResource("link")
+label = "colony.landing.ask.crew"
+target_id = 10
+
+[sub_resource type="Resource" id="link_1_1"]
+script = ExtResource("link")
+label = "colony.landing.ask.return"
+target_id = 12
+
+[sub_resource type="Resource" id="node_1"]
+script = ExtResource("line")
+text = "colony.landing.check"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_1_0"), SubResource("link_1_1")])
+id = 1
+graph_position = Vector2(1100, 80)
+
+[sub_resource type="Resource" id="link_2_0"]
+script = ExtResource("link")
+target_id = 3
+
+[sub_resource type="Resource" id="node_2"]
+script = ExtResource("entry")
+entry_name = "course_landing"
+exits = Array[ExtResource("link")]([SubResource("link_2_0")])
+id = 2
+graph_position = Vector2(50, 80)
+
+[sub_resource type="Resource" id="link_3_0"]
+script = ExtResource("link")
+target_id = 1
+
+[sub_resource type="Resource" id="node_3"]
+script = ExtResource("line")
+text = "course.landing.live"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_3_0")])
+id = 3
+graph_position = Vector2(400, 80)
+
+[sub_resource type="Resource" id="link_4_0"]
+script = ExtResource("link")
+target_id = 5
+
+[sub_resource type="Resource" id="node_4"]
+script = ExtResource("entry")
+entry_name = "course_landing_first_to_hear"
+exits = Array[ExtResource("link")]([SubResource("link_4_0")])
+id = 4
+graph_position = Vector2(50, 280)
+
+[sub_resource type="Resource" id="link_5_0"]
+script = ExtResource("link")
+target_id = 6
+
+[sub_resource type="Resource" id="node_5"]
+script = ExtResource("line")
+text = "course.landing.live"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_5_0")])
+id = 5
+graph_position = Vector2(400, 280)
+
+[sub_resource type="Resource" id="link_6_0"]
+script = ExtResource("link")
+target_id = 1
+
+[sub_resource type="Resource" id="node_6"]
+script = ExtResource("line")
+text = "course.landing.classroom"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_6_0")])
+id = 6
+graph_position = Vector2(750, 280)
+
+[sub_resource type="Resource" id="link_7_0"]
+script = ExtResource("link")
+target_id = 8
+
+[sub_resource type="Resource" id="node_7"]
+script = ExtResource("entry")
+entry_name = "course_landing_last_advice"
+exits = Array[ExtResource("link")]([SubResource("link_7_0")])
+id = 7
+graph_position = Vector2(50, 480)
+
+[sub_resource type="Resource" id="link_8_0"]
+script = ExtResource("link")
+target_id = 9
+
+[sub_resource type="Resource" id="node_8"]
+script = ExtResource("line")
+text = "course.landing.live"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_8_0")])
+id = 8
+graph_position = Vector2(400, 480)
+
+[sub_resource type="Resource" id="link_9_0"]
+script = ExtResource("link")
+target_id = 1
+
+[sub_resource type="Resource" id="node_9"]
+script = ExtResource("line")
+text = "course.landing.school"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_9_0")])
+id = 9
+graph_position = Vector2(750, 480)
+
+[sub_resource type="Resource" id="link_10_0"]
+script = ExtResource("link")
+target_id = 11
+
+[sub_resource type="Resource" id="node_10"]
+script = ExtResource("line")
+text = "colony.landing.crew"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_10_0")])
+id = 10
+graph_position = Vector2(1450, 80)
+
+[sub_resource type="Resource" id="node_11"]
+script = ExtResource("exit")
+exit_name = "crew_list"
+id = 11
+graph_position = Vector2(1800, 80)
+
+[sub_resource type="Resource" id="link_12_0"]
+script = ExtResource("link")
+target_id = 13
+
+[sub_resource type="Resource" id="node_12"]
+script = ExtResource("line")
+text = "colony.landing.return"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_12_0")])
+id = 12
+graph_position = Vector2(1450, 300)
+
+[sub_resource type="Resource" id="node_13"]
+script = ExtResource("exit")
+exit_name = "return_route"
+id = 13
+graph_position = Vector2(1800, 300)
+
+[sub_resource type="Resource" id="link_14_0"]
+script = ExtResource("link")
+target_id = 15
+
+[sub_resource type="Resource" id="node_14"]
+script = ExtResource("line")
+text = "colony.archive.manifest"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_3")])
+exits = Array[ExtResource("link")]([SubResource("link_14_0")])
+id = 14
+graph_position = Vector2(400, 1880)
+
+[sub_resource type="Resource" id="link_15_0"]
+script = ExtResource("link")
+label = "colony.archive.ask.crew"
+target_id = 17
+
+[sub_resource type="Resource" id="link_15_1"]
+script = ExtResource("link")
+label = "colony.archive.ask.route"
+target_id = 19
+
+[sub_resource type="Resource" id="node_15"]
+script = ExtResource("line")
+text = "colony.archive.read"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_15_0"), SubResource("link_15_1")])
+id = 15
+graph_position = Vector2(750, 1880)
+
+[sub_resource type="Resource" id="link_16_0"]
+script = ExtResource("link")
+target_id = 14
+
+[sub_resource type="Resource" id="node_16"]
+script = ExtResource("entry")
+entry_name = "archive_lazarus"
+exits = Array[ExtResource("link")]([SubResource("link_16_0")])
+id = 16
+graph_position = Vector2(50, 1880)
+
+[sub_resource type="Resource" id="link_17_0"]
+script = ExtResource("link")
+target_id = 18
+
+[sub_resource type="Resource" id="node_17"]
+script = ExtResource("line")
+text = "colony.archive.crew"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_17_0")])
+id = 17
+graph_position = Vector2(1100, 1880)
+
+[sub_resource type="Resource" id="node_18"]
+script = ExtResource("exit")
+exit_name = "crew_manifest"
+id = 18
+graph_position = Vector2(1450, 1880)
+
+[sub_resource type="Resource" id="link_19_0"]
+script = ExtResource("link")
+target_id = 20
+
+[sub_resource type="Resource" id="node_19"]
+script = ExtResource("line")
+text = "colony.archive.route"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_19_0")])
+id = 19
+graph_position = Vector2(1100, 2100)
+
+[sub_resource type="Resource" id="node_20"]
+script = ExtResource("exit")
+exit_name = "missing_route"
+id = 20
+graph_position = Vector2(1450, 2100)
+
+[sub_resource type="Resource" id="link_21_0"]
+script = ExtResource("link")
+label = "colony.ruin.ask.steps"
+target_id = 23
+
+[sub_resource type="Resource" id="link_21_1"]
+script = ExtResource("link")
+label = "colony.ruin.ask.crew"
+target_id = 25
+
+[sub_resource type="Resource" id="node_21"]
+script = ExtResource("line")
+text = "colony.ruin.report"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_21_0"), SubResource("link_21_1")])
+id = 21
+graph_position = Vector2(400, 3680)
+
+[sub_resource type="Resource" id="link_22_0"]
+script = ExtResource("link")
+target_id = 21
+
+[sub_resource type="Resource" id="node_22"]
+script = ExtResource("entry")
+entry_name = "first_ruin_signal"
+exits = Array[ExtResource("link")]([SubResource("link_22_0")])
+id = 22
+graph_position = Vector2(50, 3680)
+
+[sub_resource type="Resource" id="link_23_0"]
+script = ExtResource("link")
+target_id = 24
+
+[sub_resource type="Resource" id="node_23"]
+script = ExtResource("line")
+text = "colony.ruin.steps"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_23_0")])
+id = 23
+graph_position = Vector2(750, 3680)
+
+[sub_resource type="Resource" id="node_24"]
+script = ExtResource("exit")
+exit_name = "inspect_steps"
+id = 24
+graph_position = Vector2(1100, 3680)
+
+[sub_resource type="Resource" id="link_25_0"]
+script = ExtResource("link")
+target_id = 26
+
+[sub_resource type="Resource" id="node_25"]
+script = ExtResource("line")
+text = "colony.ruin.protocol"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_25_0")])
+id = 25
+graph_position = Vector2(750, 3900)
+
+[sub_resource type="Resource" id="node_26"]
+script = ExtResource("exit")
+exit_name = "crew_protocol"
+id = 26
+graph_position = Vector2(1100, 3900)
+
+[sub_resource type="Resource" id="link_27_0"]
+script = ExtResource("link")
+target_id = 28
+
+[sub_resource type="Resource" id="node_27"]
+script = ExtResource("line")
+text = "colony.bolo.stairs"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_4")])
+exits = Array[ExtResource("link")]([SubResource("link_27_0")])
+id = 27
+graph_position = Vector2(400, 5480)
+
+[sub_resource type="Resource" id="link_28_0"]
+script = ExtResource("link")
+target_id = 29
+
+[sub_resource type="Resource" id="node_28"]
+script = ExtResource("line")
+text = "colony.bolo.name"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_28_0")])
+id = 28
+graph_position = Vector2(750, 5480)
+
+[sub_resource type="Resource" id="link_29_0"]
+script = ExtResource("link")
+target_id = 30
+
+[sub_resource type="Resource" id="node_29"]
+script = ExtResource("line")
+text = "colony.bolo.underground"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_29_0")])
+id = 29
+graph_position = Vector2(1100, 5480)
+
+[sub_resource type="Resource" id="link_30_0"]
+script = ExtResource("link")
+label = "colony.bolo.ask.signal"
+target_id = 32
+
+[sub_resource type="Resource" id="link_30_1"]
+script = ExtResource("link")
+label = "colony.bolo.ask.tree"
+target_id = 36
+
+[sub_resource type="Resource" id="node_30"]
+script = ExtResource("line")
+text = "colony.bolo.terms"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_30_0"), SubResource("link_30_1")])
+id = 30
+graph_position = Vector2(1450, 5480)
+
+[sub_resource type="Resource" id="link_31_0"]
+script = ExtResource("link")
+target_id = 27
+
+[sub_resource type="Resource" id="node_31"]
+script = ExtResource("entry")
+entry_name = "meet_bolo"
+exits = Array[ExtResource("link")]([SubResource("link_31_0")])
+id = 31
+graph_position = Vector2(50, 5480)
+
+[sub_resource type="Resource" id="link_32_0"]
+script = ExtResource("link")
+target_id = 33
+
+[sub_resource type="Resource" id="node_32"]
+script = ExtResource("line")
+text = "colony.bolo.signal"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_32_0")])
+id = 32
+graph_position = Vector2(1800, 5480)
+
+[sub_resource type="Resource" id="link_33_0"]
+script = ExtResource("link")
+target_id = 34
+
+[sub_resource type="Resource" id="node_33"]
+script = ExtResource("line")
+text = "colony.bolo.signal_advisor"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_33_0")])
+id = 33
+graph_position = Vector2(2150, 5480)
+
+[sub_resource type="Resource" id="link_34_0"]
+script = ExtResource("link")
+target_id = 35
+
+[sub_resource type="Resource" id="node_34"]
+script = ExtResource("line")
+text = "colony.bolo.agreement"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_34_0")])
+id = 34
+graph_position = Vector2(2500, 5480)
+
+[sub_resource type="Resource" id="node_35"]
+script = ExtResource("exit")
+exit_name = "ask_signal"
+id = 35
+graph_position = Vector2(2850, 5480)
+
+[sub_resource type="Resource" id="link_36_0"]
+script = ExtResource("link")
+target_id = 37
+
+[sub_resource type="Resource" id="node_36"]
+script = ExtResource("line")
+text = "colony.bolo.tree"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_36_0")])
+id = 36
+graph_position = Vector2(1800, 5700)
+
+[sub_resource type="Resource" id="link_37_0"]
+script = ExtResource("link")
+target_id = 38
+
+[sub_resource type="Resource" id="node_37"]
+script = ExtResource("line")
+text = "colony.bolo.tree_advisor"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_37_0")])
+id = 37
+graph_position = Vector2(2150, 5700)
+
+[sub_resource type="Resource" id="link_38_0"]
+script = ExtResource("link")
+target_id = 39
+
+[sub_resource type="Resource" id="node_38"]
+script = ExtResource("line")
+text = "colony.bolo.agreement"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_38_0")])
+id = 38
+graph_position = Vector2(2500, 5700)
+
+[sub_resource type="Resource" id="node_39"]
+script = ExtResource("exit")
+exit_name = "ask_tree"
+id = 39
+graph_position = Vector2(2850, 5700)
+
+[sub_resource type="Resource" id="link_40_0"]
+script = ExtResource("link")
+target_id = 41
+
+[sub_resource type="Resource" id="node_40"]
+script = ExtResource("line")
+text = "colony.port.meet"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_4")])
+exits = Array[ExtResource("link")]([SubResource("link_40_0")])
+id = 40
+graph_position = Vector2(400, 7280)
+
+[sub_resource type="Resource" id="link_41_0"]
+script = ExtResource("link")
+target_id = 42
+
+[sub_resource type="Resource" id="node_41"]
+script = ExtResource("line")
+text = "colony.port.history"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_41_0")])
+id = 41
+graph_position = Vector2(750, 7280)
+
+[sub_resource type="Resource" id="link_42_0"]
+script = ExtResource("link")
+label = "colony.port.ask.recorder"
+target_id = 44
+
+[sub_resource type="Resource" id="link_42_1"]
+script = ExtResource("link")
+label = "colony.port.ask.origin"
+target_id = 48
+
+[sub_resource type="Resource" id="node_42"]
+script = ExtResource("line")
+text = "colony.port.request"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_42_0"), SubResource("link_42_1")])
+id = 42
+graph_position = Vector2(1100, 7280)
+
+[sub_resource type="Resource" id="link_43_0"]
+script = ExtResource("link")
+target_id = 40
+
+[sub_resource type="Resource" id="node_43"]
+script = ExtResource("entry")
+entry_name = "bolo_before_moon"
+exits = Array[ExtResource("link")]([SubResource("link_43_0")])
+id = 43
+graph_position = Vector2(50, 7280)
+
+[sub_resource type="Resource" id="link_44_0"]
+script = ExtResource("link")
+target_id = 45
+
+[sub_resource type="Resource" id="node_44"]
+script = ExtResource("line")
+text = "colony.port.recorder"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_44_0")])
+id = 44
+graph_position = Vector2(1450, 7280)
+
+[sub_resource type="Resource" id="link_45_0"]
+script = ExtResource("link")
+target_id = 46
+
+[sub_resource type="Resource" id="node_45"]
+script = ExtResource("line")
+text = "colony.port.advisor"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_45_0")])
+id = 45
+graph_position = Vector2(1800, 7280)
+
+[sub_resource type="Resource" id="link_46_0"]
+script = ExtResource("link")
+target_id = 47
+
+[sub_resource type="Resource" id="node_46"]
+script = ExtResource("line")
+text = "colony.port.agreement"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_46_0")])
+id = 46
+graph_position = Vector2(2150, 7280)
+
+[sub_resource type="Resource" id="node_47"]
+script = ExtResource("exit")
+exit_name = "check_recorder"
+id = 47
+graph_position = Vector2(2500, 7280)
+
+[sub_resource type="Resource" id="link_48_0"]
+script = ExtResource("link")
+target_id = 49
+
+[sub_resource type="Resource" id="node_48"]
+script = ExtResource("line")
+text = "colony.port.origin"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_48_0")])
+id = 48
+graph_position = Vector2(1450, 7500)
+
+[sub_resource type="Resource" id="link_49_0"]
+script = ExtResource("link")
+target_id = 50
+
+[sub_resource type="Resource" id="node_49"]
+script = ExtResource("line")
+text = "colony.port.origin_advisor"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_49_0")])
+id = 49
+graph_position = Vector2(1800, 7500)
+
+[sub_resource type="Resource" id="link_50_0"]
+script = ExtResource("link")
+target_id = 51
+
+[sub_resource type="Resource" id="node_50"]
+script = ExtResource("line")
+text = "colony.port.agreement"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_50_0")])
+id = 50
+graph_position = Vector2(2150, 7500)
+
+[sub_resource type="Resource" id="node_51"]
+script = ExtResource("exit")
+exit_name = "check_origin"
+id = 51
+graph_position = Vector2(2500, 7500)
+
+[sub_resource type="Resource" id="link_52_0"]
+script = ExtResource("link")
+label = "colony.bolo.return.ask.sound"
+target_id = 54
+
+[sub_resource type="Resource" id="link_52_1"]
+script = ExtResource("link")
+label = "colony.bolo.return.ask.plate"
+target_id = 56
+
+[sub_resource type="Resource" id="node_52"]
+script = ExtResource("line")
+text = "colony.bolo.return.room"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_52_0"), SubResource("link_52_1")])
+id = 52
+graph_position = Vector2(400, 9080)
+
+[sub_resource type="Resource" id="link_53_0"]
+script = ExtResource("link")
+target_id = 52
+
+[sub_resource type="Resource" id="node_53"]
+script = ExtResource("entry")
+entry_name = "bolo_at_toppled_stones"
+exits = Array[ExtResource("link")]([SubResource("link_53_0")])
+id = 53
+graph_position = Vector2(50, 9080)
+
+[sub_resource type="Resource" id="link_54_0"]
+script = ExtResource("link")
+target_id = 55
+
+[sub_resource type="Resource" id="node_54"]
+script = ExtResource("line")
+text = "colony.bolo.return.sound"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_54_0")])
+id = 54
+graph_position = Vector2(750, 9080)
+
+[sub_resource type="Resource" id="node_55"]
+script = ExtResource("exit")
+exit_name = "heard_here"
+id = 55
+graph_position = Vector2(1100, 9080)
+
+[sub_resource type="Resource" id="link_56_0"]
+script = ExtResource("link")
+target_id = 57
+
+[sub_resource type="Resource" id="node_56"]
+script = ExtResource("line")
+text = "colony.bolo.return.plate"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_56_0")])
+id = 56
+graph_position = Vector2(750, 9300)
+
+[sub_resource type="Resource" id="node_57"]
+script = ExtResource("exit")
+exit_name = "copied_here"
+id = 57
+graph_position = Vector2(1100, 9300)
+
+[sub_resource type="Resource" id="link_58_0"]
+script = ExtResource("link")
+target_id = 59
+
+[sub_resource type="Resource" id="node_58"]
+script = ExtResource("line")
+text = "colony.surface.map"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_58_0")])
+id = 58
+graph_position = Vector2(400, 10880)
+
+[sub_resource type="Resource" id="link_59_0"]
+script = ExtResource("link")
+label = "bolo.surface.choice.accept"
+target_id = 61
+
+[sub_resource type="Resource" id="link_59_1"]
+script = ExtResource("link")
+label = "bolo.surface.choice.later"
+target_id = 64
+
+[sub_resource type="Resource" id="node_59"]
+script = ExtResource("line")
+text = "colony.surface.carts"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_59_0"), SubResource("link_59_1")])
+id = 59
+graph_position = Vector2(750, 10880)
+
+[sub_resource type="Resource" id="link_60_0"]
+script = ExtResource("link")
+target_id = 58
+
+[sub_resource type="Resource" id="node_60"]
+script = ExtResource("entry")
+entry_name = "bolo_surface_invitation"
+exits = Array[ExtResource("link")]([SubResource("link_60_0")])
+id = 60
+graph_position = Vector2(50, 10880)
+
+[sub_resource type="Resource" id="link_61_0"]
+script = ExtResource("link")
+target_id = 62
+
+[sub_resource type="Resource" id="node_61"]
+script = ExtResource("line")
+text = "colony.surface.accept"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_61_0")])
+id = 61
+graph_position = Vector2(1100, 10880)
+
+[sub_resource type="Resource" id="link_62_0"]
+script = ExtResource("link")
+target_id = 63
+
+[sub_resource type="Resource" id="node_62"]
+script = ExtResource("line")
+text = "colony.surface.accept_advisor"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_62_0")])
+id = 62
+graph_position = Vector2(1450, 10880)
+
+[sub_resource type="Resource" id="node_63"]
+script = ExtResource("exit")
+exit_name = "accepted"
+id = 63
+graph_position = Vector2(1800, 10880)
+
+[sub_resource type="Resource" id="link_64_0"]
+script = ExtResource("link")
+target_id = 65
+
+[sub_resource type="Resource" id="node_64"]
+script = ExtResource("line")
+text = "colony.surface.later"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_64_0")])
+id = 64
+graph_position = Vector2(1100, 11100)
+
+[sub_resource type="Resource" id="node_65"]
+script = ExtResource("exit")
+exit_name = "later"
+id = 65
+graph_position = Vector2(1450, 11100)
+
+[sub_resource type="Resource" id="link_66_0"]
+script = ExtResource("link")
+label = "colony.lunar.ask.pause"
+target_id = 70
+
+[sub_resource type="Resource" id="link_66_1"]
+script = ExtResource("link")
+label = "colony.lunar.ask.place"
+target_id = 72
+
+[sub_resource type="Resource" id="node_66"]
+script = ExtResource("line")
+text = "colony.lunar.pulse"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_66_0"), SubResource("link_66_1")])
+id = 66
+graph_position = Vector2(750, 12680)
+
+[sub_resource type="Resource" id="link_67_0"]
+script = ExtResource("link")
+target_id = 66
+
+[sub_resource type="Resource" id="node_67"]
+script = ExtResource("entry")
+entry_name = "bolo_lunar_signal"
+exits = Array[ExtResource("link")]([SubResource("link_67_0")])
+id = 67
+graph_position = Vector2(50, 12680)
+
+[sub_resource type="Resource" id="link_68_0"]
+script = ExtResource("link")
+target_id = 69
+
+[sub_resource type="Resource" id="node_68"]
+script = ExtResource("entry")
+entry_name = "bolo_lunar_signal_surveyed"
+exits = Array[ExtResource("link")]([SubResource("link_68_0")])
+id = 68
+graph_position = Vector2(50, 12880)
+
+[sub_resource type="Resource" id="link_69_0"]
+script = ExtResource("link")
+target_id = 66
+
+[sub_resource type="Resource" id="node_69"]
+script = ExtResource("line")
+text = "colony.lunar.map"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_69_0")])
+id = 69
+graph_position = Vector2(400, 12880)
+
+[sub_resource type="Resource" id="link_70_0"]
+script = ExtResource("link")
+target_id = 71
+
+[sub_resource type="Resource" id="node_70"]
+script = ExtResource("line")
+text = "colony.lunar.pause"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_70_0")])
+id = 70
+graph_position = Vector2(1100, 12680)
+
+[sub_resource type="Resource" id="node_71"]
+script = ExtResource("exit")
+exit_name = "compare_pause"
+id = 71
+graph_position = Vector2(1450, 12680)
+
+[sub_resource type="Resource" id="link_72_0"]
+script = ExtResource("link")
+target_id = 73
+
+[sub_resource type="Resource" id="node_72"]
+script = ExtResource("line")
+text = "colony.lunar.place"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_72_0")])
+id = 72
+graph_position = Vector2(1100, 12900)
+
+[sub_resource type="Resource" id="node_73"]
+script = ExtResource("exit")
+exit_name = "trace_location"
+id = 73
+graph_position = Vector2(1450, 12900)
+
+[sub_resource type="Resource" id="link_74_0"]
+script = ExtResource("link")
+target_id = 75
+
+[sub_resource type="Resource" id="node_74"]
+script = ExtResource("line")
+text = "colony.burkai.name"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_74_0")])
+id = 74
+graph_position = Vector2(750, 14480)
+
+[sub_resource type="Resource" id="link_75_0"]
+script = ExtResource("link")
+target_id = 76
+
+[sub_resource type="Resource" id="node_75"]
+script = ExtResource("line")
+text = "colony.burkai.trace"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_75_0")])
+id = 75
+graph_position = Vector2(1100, 14480)
+
+[sub_resource type="Resource" id="link_76_0"]
+script = ExtResource("link")
+target_id = 77
+
+[sub_resource type="Resource" id="node_76"]
+script = ExtResource("line")
+text = "colony.burkai.clock"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_76_0")])
+id = 76
+graph_position = Vector2(1450, 14480)
+
+[sub_resource type="Resource" id="link_77_0"]
+script = ExtResource("link")
+label = "colony.burkai.ask.record"
+target_id = 82
+
+[sub_resource type="Resource" id="link_77_1"]
+script = ExtResource("link")
+label = "colony.burkai.ask.limits"
+target_id = 86
+
+[sub_resource type="Resource" id="node_77"]
+script = ExtResource("line")
+text = "colony.burkai.pattern"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_77_0"), SubResource("link_77_1")])
+id = 77
+graph_position = Vector2(1800, 14480)
+
+[sub_resource type="Resource" id="link_78_0"]
+script = ExtResource("link")
+target_id = 79
+
+[sub_resource type="Resource" id="node_78"]
+script = ExtResource("entry")
+entry_name = "meet_burkai_quiet"
+exits = Array[ExtResource("link")]([SubResource("link_78_0")])
+id = 78
+graph_position = Vector2(50, 14480)
+
+[sub_resource type="Resource" id="link_79_0"]
+script = ExtResource("link")
+target_id = 74
+
+[sub_resource type="Resource" id="node_79"]
+script = ExtResource("line")
+text = "colony.burkai.quiet"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_79_0")])
+id = 79
+graph_position = Vector2(400, 14480)
+
+[sub_resource type="Resource" id="link_80_0"]
+script = ExtResource("link")
+target_id = 81
+
+[sub_resource type="Resource" id="node_80"]
+script = ExtResource("entry")
+entry_name = "meet_burkai_loud"
+exits = Array[ExtResource("link")]([SubResource("link_80_0")])
+id = 80
+graph_position = Vector2(50, 14680)
+
+[sub_resource type="Resource" id="link_81_0"]
+script = ExtResource("link")
+target_id = 74
+
+[sub_resource type="Resource" id="node_81"]
+script = ExtResource("line")
+text = "colony.burkai.loud"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_81_0")])
+id = 81
+graph_position = Vector2(400, 14680)
+
+[sub_resource type="Resource" id="link_82_0"]
+script = ExtResource("link")
+target_id = 83
+
+[sub_resource type="Resource" id="node_82"]
+script = ExtResource("line")
+text = "colony.burkai.record"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_82_0")])
+id = 82
+graph_position = Vector2(2150, 14480)
+
+[sub_resource type="Resource" id="link_83_0"]
+script = ExtResource("link")
+target_id = 84
+
+[sub_resource type="Resource" id="node_83"]
+script = ExtResource("line")
+text = "colony.burkai.record_advisor"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_83_0")])
+id = 83
+graph_position = Vector2(2500, 14480)
+
+[sub_resource type="Resource" id="link_84_0"]
+script = ExtResource("link")
+target_id = 85
+
+[sub_resource type="Resource" id="node_84"]
+script = ExtResource("line")
+text = "colony.burkai.keep"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_84_0")])
+id = 84
+graph_position = Vector2(2850, 14480)
+
+[sub_resource type="Resource" id="node_85"]
+script = ExtResource("exit")
+exit_name = "ask_own_record"
+id = 85
+graph_position = Vector2(3200, 14480)
+
+[sub_resource type="Resource" id="link_86_0"]
+script = ExtResource("link")
+target_id = 87
+
+[sub_resource type="Resource" id="node_86"]
+script = ExtResource("line")
+text = "colony.burkai.limits"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_86_0")])
+id = 86
+graph_position = Vector2(2150, 14700)
+
+[sub_resource type="Resource" id="link_87_0"]
+script = ExtResource("link")
+target_id = 88
+
+[sub_resource type="Resource" id="node_87"]
+script = ExtResource("line")
+text = "colony.burkai.limits_advisor"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_87_0")])
+id = 87
+graph_position = Vector2(2500, 14700)
+
+[sub_resource type="Resource" id="link_88_0"]
+script = ExtResource("link")
+target_id = 89
+
+[sub_resource type="Resource" id="node_88"]
+script = ExtResource("line")
+text = "colony.burkai.keep"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_88_0")])
+id = 88
+graph_position = Vector2(2850, 14700)
+
+[sub_resource type="Resource" id="node_89"]
+script = ExtResource("exit")
+exit_name = "ask_signal_limits"
+id = 89
+graph_position = Vector2(3200, 14700)
+
+[sub_resource type="Resource" id="link_90_0"]
+script = ExtResource("link")
+label = "colony.mission.ask.crew"
+target_id = 106
+
+[sub_resource type="Resource" id="link_90_1"]
+script = ExtResource("link")
+label = "colony.mission.ask.receiver"
+target_id = 108
+
+[sub_resource type="Resource" id="node_90"]
+script = ExtResource("line")
+text = "colony.mission.question"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_90_0"), SubResource("link_90_1")])
+id = 90
+graph_position = Vector2(1100, 16280)
+
+[sub_resource type="Resource" id="link_91_0"]
+script = ExtResource("link")
+target_id = 92
+
+[sub_resource type="Resource" id="node_91"]
+script = ExtResource("entry")
+entry_name = "mission_after_reveal_pending"
+exits = Array[ExtResource("link")]([SubResource("link_91_0")])
+id = 91
+graph_position = Vector2(50, 16280)
+
+[sub_resource type="Resource" id="link_92_0"]
+script = ExtResource("link")
+target_id = 90
+
+[sub_resource type="Resource" id="node_92"]
+script = ExtResource("line")
+text = "colony.mission.pending"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_92_0")])
+id = 92
+graph_position = Vector2(400, 16280)
+
+[sub_resource type="Resource" id="link_93_0"]
+script = ExtResource("link")
+target_id = 94
+
+[sub_resource type="Resource" id="node_93"]
+script = ExtResource("entry")
+entry_name = "mission_after_reveal_pending_compare"
+exits = Array[ExtResource("link")]([SubResource("link_93_0")])
+id = 93
+graph_position = Vector2(50, 16480)
+
+[sub_resource type="Resource" id="link_94_0"]
+script = ExtResource("link")
+target_id = 95
+
+[sub_resource type="Resource" id="node_94"]
+script = ExtResource("line")
+text = "colony.mission.compare"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_94_0")])
+id = 94
+graph_position = Vector2(400, 16480)
+
+[sub_resource type="Resource" id="link_95_0"]
+script = ExtResource("link")
+target_id = 90
+
+[sub_resource type="Resource" id="node_95"]
+script = ExtResource("line")
+text = "colony.mission.pending"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_95_0")])
+id = 95
+graph_position = Vector2(750, 16480)
+
+[sub_resource type="Resource" id="link_96_0"]
+script = ExtResource("link")
+target_id = 97
+
+[sub_resource type="Resource" id="node_96"]
+script = ExtResource("entry")
+entry_name = "mission_after_reveal_surface"
+exits = Array[ExtResource("link")]([SubResource("link_96_0")])
+id = 96
+graph_position = Vector2(50, 16680)
+
+[sub_resource type="Resource" id="link_97_0"]
+script = ExtResource("link")
+target_id = 90
+
+[sub_resource type="Resource" id="node_97"]
+script = ExtResource("line")
+text = "colony.mission.surface"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_97_0")])
+id = 97
+graph_position = Vector2(400, 16680)
+
+[sub_resource type="Resource" id="link_98_0"]
+script = ExtResource("link")
+target_id = 99
+
+[sub_resource type="Resource" id="node_98"]
+script = ExtResource("entry")
+entry_name = "mission_after_reveal_surface_compare"
+exits = Array[ExtResource("link")]([SubResource("link_98_0")])
+id = 98
+graph_position = Vector2(50, 16880)
+
+[sub_resource type="Resource" id="link_99_0"]
+script = ExtResource("link")
+target_id = 100
+
+[sub_resource type="Resource" id="node_99"]
+script = ExtResource("line")
+text = "colony.mission.compare"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_99_0")])
+id = 99
+graph_position = Vector2(400, 16880)
+
+[sub_resource type="Resource" id="link_100_0"]
+script = ExtResource("link")
+target_id = 90
+
+[sub_resource type="Resource" id="node_100"]
+script = ExtResource("line")
+text = "colony.mission.surface"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_100_0")])
+id = 100
+graph_position = Vector2(750, 16880)
+
+[sub_resource type="Resource" id="link_101_0"]
+script = ExtResource("link")
+target_id = 102
+
+[sub_resource type="Resource" id="node_101"]
+script = ExtResource("entry")
+entry_name = "mission_after_reveal_gas"
+exits = Array[ExtResource("link")]([SubResource("link_101_0")])
+id = 101
+graph_position = Vector2(50, 17080)
+
+[sub_resource type="Resource" id="link_102_0"]
+script = ExtResource("link")
+target_id = 90
+
+[sub_resource type="Resource" id="node_102"]
+script = ExtResource("line")
+text = "colony.mission.gas"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_102_0")])
+id = 102
+graph_position = Vector2(400, 17080)
+
+[sub_resource type="Resource" id="link_103_0"]
+script = ExtResource("link")
+target_id = 104
+
+[sub_resource type="Resource" id="node_103"]
+script = ExtResource("entry")
+entry_name = "mission_after_reveal_gas_compare"
+exits = Array[ExtResource("link")]([SubResource("link_103_0")])
+id = 103
+graph_position = Vector2(50, 17280)
+
+[sub_resource type="Resource" id="link_104_0"]
+script = ExtResource("link")
+target_id = 105
+
+[sub_resource type="Resource" id="node_104"]
+script = ExtResource("line")
+text = "colony.mission.compare"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_104_0")])
+id = 104
+graph_position = Vector2(400, 17280)
+
+[sub_resource type="Resource" id="link_105_0"]
+script = ExtResource("link")
+target_id = 90
+
+[sub_resource type="Resource" id="node_105"]
+script = ExtResource("line")
+text = "colony.mission.gas"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_105_0")])
+id = 105
+graph_position = Vector2(750, 17280)
+
+[sub_resource type="Resource" id="link_106_0"]
+script = ExtResource("link")
+target_id = 107
+
+[sub_resource type="Resource" id="node_106"]
+script = ExtResource("line")
+text = "colony.mission.crew"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_106_0")])
+id = 106
+graph_position = Vector2(1450, 16280)
+
+[sub_resource type="Resource" id="node_107"]
+script = ExtResource("exit")
+exit_name = "crew_first"
+id = 107
+graph_position = Vector2(1800, 16280)
+
+[sub_resource type="Resource" id="link_108_0"]
+script = ExtResource("link")
+target_id = 109
+
+[sub_resource type="Resource" id="node_108"]
+script = ExtResource("line")
+text = "colony.mission.receiver"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_108_0")])
+id = 108
+graph_position = Vector2(1450, 16500)
+
+[sub_resource type="Resource" id="node_109"]
+script = ExtResource("exit")
+exit_name = "receiver_first"
+id = 109
+graph_position = Vector2(1800, 16500)
+
+[sub_resource type="Resource" id="link_110_0"]
+script = ExtResource("link")
+label = "colony.brief.ask.land"
+target_id = 127
+
+[sub_resource type="Resource" id="link_110_1"]
+script = ExtResource("link")
+label = "colony.brief.ask.trace"
+target_id = 129
+
+[sub_resource type="Resource" id="node_110"]
+script = ExtResource("line")
+text = "colony.brief.intro"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_110_0"), SubResource("link_110_1")])
+id = 110
+graph_position = Vector2(1100, 18080)
+
+[sub_resource type="Resource" id="link_111_0"]
+script = ExtResource("link")
+target_id = 112
+
+[sub_resource type="Resource" id="node_111"]
+script = ExtResource("entry")
+entry_name = "expedition_briefing_raw"
+exits = Array[ExtResource("link")]([SubResource("link_111_0")])
+id = 111
+graph_position = Vector2(50, 18080)
+
+[sub_resource type="Resource" id="link_112_0"]
+script = ExtResource("link")
+target_id = 110
+
+[sub_resource type="Resource" id="node_112"]
+script = ExtResource("line")
+text = "colony.brief.raw"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_112_0")])
+id = 112
+graph_position = Vector2(400, 18080)
+
+[sub_resource type="Resource" id="link_113_0"]
+script = ExtResource("link")
+target_id = 114
+
+[sub_resource type="Resource" id="node_113"]
+script = ExtResource("entry")
+entry_name = "expedition_briefing_moon"
+exits = Array[ExtResource("link")]([SubResource("link_113_0")])
+id = 113
+graph_position = Vector2(50, 18280)
+
+[sub_resource type="Resource" id="link_114_0"]
+script = ExtResource("link")
+target_id = 110
+
+[sub_resource type="Resource" id="node_114"]
+script = ExtResource("line")
+text = "colony.brief.moon"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_114_0")])
+id = 114
+graph_position = Vector2(400, 18280)
+
+[sub_resource type="Resource" id="link_115_0"]
+script = ExtResource("link")
+target_id = 116
+
+[sub_resource type="Resource" id="node_115"]
+script = ExtResource("entry")
+entry_name = "expedition_briefing_raw_crew"
+exits = Array[ExtResource("link")]([SubResource("link_115_0")])
+id = 115
+graph_position = Vector2(50, 18480)
+
+[sub_resource type="Resource" id="link_116_0"]
+script = ExtResource("link")
+target_id = 117
+
+[sub_resource type="Resource" id="node_116"]
+script = ExtResource("line")
+text = "colony.brief.raw"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_116_0")])
+id = 116
+graph_position = Vector2(400, 18480)
+
+[sub_resource type="Resource" id="link_117_0"]
+script = ExtResource("link")
+target_id = 110
+
+[sub_resource type="Resource" id="node_117"]
+script = ExtResource("line")
+text = "colony.brief.crew_priority"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_117_0")])
+id = 117
+graph_position = Vector2(750, 18480)
+
+[sub_resource type="Resource" id="link_118_0"]
+script = ExtResource("link")
+target_id = 119
+
+[sub_resource type="Resource" id="node_118"]
+script = ExtResource("entry")
+entry_name = "expedition_briefing_moon_crew"
+exits = Array[ExtResource("link")]([SubResource("link_118_0")])
+id = 118
+graph_position = Vector2(50, 18680)
+
+[sub_resource type="Resource" id="link_119_0"]
+script = ExtResource("link")
+target_id = 120
+
+[sub_resource type="Resource" id="node_119"]
+script = ExtResource("line")
+text = "colony.brief.moon"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_119_0")])
+id = 119
+graph_position = Vector2(400, 18680)
+
+[sub_resource type="Resource" id="link_120_0"]
+script = ExtResource("link")
+target_id = 110
+
+[sub_resource type="Resource" id="node_120"]
+script = ExtResource("line")
+text = "colony.brief.crew_priority"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_120_0")])
+id = 120
+graph_position = Vector2(750, 18680)
+
+[sub_resource type="Resource" id="link_121_0"]
+script = ExtResource("link")
+target_id = 122
+
+[sub_resource type="Resource" id="node_121"]
+script = ExtResource("entry")
+entry_name = "expedition_briefing_raw_receiver"
+exits = Array[ExtResource("link")]([SubResource("link_121_0")])
+id = 121
+graph_position = Vector2(50, 18880)
+
+[sub_resource type="Resource" id="link_122_0"]
+script = ExtResource("link")
+target_id = 123
+
+[sub_resource type="Resource" id="node_122"]
+script = ExtResource("line")
+text = "colony.brief.raw"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_122_0")])
+id = 122
+graph_position = Vector2(400, 18880)
+
+[sub_resource type="Resource" id="link_123_0"]
+script = ExtResource("link")
+target_id = 110
+
+[sub_resource type="Resource" id="node_123"]
+script = ExtResource("line")
+text = "colony.brief.receiver_priority"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_123_0")])
+id = 123
+graph_position = Vector2(750, 18880)
+
+[sub_resource type="Resource" id="link_124_0"]
+script = ExtResource("link")
+target_id = 125
+
+[sub_resource type="Resource" id="node_124"]
+script = ExtResource("entry")
+entry_name = "expedition_briefing_moon_receiver"
+exits = Array[ExtResource("link")]([SubResource("link_124_0")])
+id = 124
+graph_position = Vector2(50, 19080)
+
+[sub_resource type="Resource" id="link_125_0"]
+script = ExtResource("link")
+target_id = 126
+
+[sub_resource type="Resource" id="node_125"]
+script = ExtResource("line")
+text = "colony.brief.moon"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_125_0")])
+id = 125
+graph_position = Vector2(400, 19080)
+
+[sub_resource type="Resource" id="link_126_0"]
+script = ExtResource("link")
+target_id = 110
+
+[sub_resource type="Resource" id="node_126"]
+script = ExtResource("line")
+text = "colony.brief.receiver_priority"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_126_0")])
+id = 126
+graph_position = Vector2(750, 19080)
+
+[sub_resource type="Resource" id="link_127_0"]
+script = ExtResource("link")
+target_id = 128
+
+[sub_resource type="Resource" id="node_127"]
+script = ExtResource("line")
+text = "colony.brief.land"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_127_0")])
+id = 127
+graph_position = Vector2(1450, 18080)
+
+[sub_resource type="Resource" id="node_128"]
+script = ExtResource("exit")
+exit_name = "survey_land"
+id = 128
+graph_position = Vector2(1800, 18080)
+
+[sub_resource type="Resource" id="link_129_0"]
+script = ExtResource("link")
+target_id = 130
+
+[sub_resource type="Resource" id="node_129"]
+script = ExtResource("line")
+text = "colony.brief.trace"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_129_0")])
+id = 129
+graph_position = Vector2(1450, 18300)
+
+[sub_resource type="Resource" id="node_130"]
+script = ExtResource("exit")
+exit_name = "keep_raw_trace"
+id = 130
+graph_position = Vector2(1800, 18300)
+
+[sub_resource type="Resource" id="link_131_0"]
+script = ExtResource("link")
+target_id = 132
+
+[sub_resource type="Resource" id="node_131"]
+script = ExtResource("line")
+text = "colony.arrival.voice"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_8")])
+exits = Array[ExtResource("link")]([SubResource("link_131_0")])
+id = 131
+graph_position = Vector2(750, 19880)
+
+[sub_resource type="Resource" id="link_132_0"]
+script = ExtResource("link")
+label = "colony.arrival.ask.bearing"
+target_id = 137
+
+[sub_resource type="Resource" id="link_132_1"]
+script = ExtResource("link")
+label = "colony.arrival.ask.channel"
+target_id = 139
+
+[sub_resource type="Resource" id="node_132"]
+script = ExtResource("line")
+text = "colony.arrival.question"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_132_0"), SubResource("link_132_1")])
+id = 132
+graph_position = Vector2(1100, 19880)
+
+[sub_resource type="Resource" id="link_133_0"]
+script = ExtResource("link")
+target_id = 134
+
+[sub_resource type="Resource" id="node_133"]
+script = ExtResource("entry")
+entry_name = "planetary_arrival_raw"
+exits = Array[ExtResource("link")]([SubResource("link_133_0")])
+id = 133
+graph_position = Vector2(50, 19880)
+
+[sub_resource type="Resource" id="link_134_0"]
+script = ExtResource("link")
+target_id = 131
+
+[sub_resource type="Resource" id="node_134"]
+script = ExtResource("line")
+text = "colony.arrival.raw"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_7")])
+exits = Array[ExtResource("link")]([SubResource("link_134_0")])
+id = 134
+graph_position = Vector2(400, 19880)
+
+[sub_resource type="Resource" id="link_135_0"]
+script = ExtResource("link")
+target_id = 136
+
+[sub_resource type="Resource" id="node_135"]
+script = ExtResource("entry")
+entry_name = "planetary_arrival_moon"
+exits = Array[ExtResource("link")]([SubResource("link_135_0")])
+id = 135
+graph_position = Vector2(50, 20080)
+
+[sub_resource type="Resource" id="link_136_0"]
+script = ExtResource("link")
+target_id = 131
+
+[sub_resource type="Resource" id="node_136"]
+script = ExtResource("line")
+text = "colony.arrival.moon"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_136_0")])
+id = 136
+graph_position = Vector2(400, 20080)
+
+[sub_resource type="Resource" id="link_137_0"]
+script = ExtResource("link")
+target_id = 138
+
+[sub_resource type="Resource" id="node_137"]
+script = ExtResource("line")
+text = "colony.arrival.bearing"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_137_0")])
+id = 137
+graph_position = Vector2(1450, 19880)
+
+[sub_resource type="Resource" id="node_138"]
+script = ExtResource("exit")
+exit_name = "trace_bearing"
+id = 138
+graph_position = Vector2(1800, 19880)
+
+[sub_resource type="Resource" id="link_139_0"]
+script = ExtResource("link")
+target_id = 140
+
+[sub_resource type="Resource" id="node_139"]
+script = ExtResource("line")
+text = "colony.arrival.channel"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_139_0")])
+id = 139
+graph_position = Vector2(1450, 20100)
+
+[sub_resource type="Resource" id="node_140"]
+script = ExtResource("exit")
+exit_name = "hold_channel"
+id = 140
+graph_position = Vector2(1800, 20100)
+
+[sub_resource type="Resource" id="link_141_0"]
+script = ExtResource("link")
+label = "colony.personal.ms50.ask.keep"
+target_id = 143
+
+[sub_resource type="Resource" id="link_141_1"]
+script = ExtResource("link")
+label = "colony.personal.ms50.ask.children"
+target_id = 145
+
+[sub_resource type="Resource" id="node_141"]
+script = ExtResource("line")
+text = "personal.mother_superior.50"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_141_0"), SubResource("link_141_1")])
+id = 141
+graph_position = Vector2(400, 21680)
+
+[sub_resource type="Resource" id="link_142_0"]
+script = ExtResource("link")
+target_id = 141
+
+[sub_resource type="Resource" id="node_142"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.50"
+exits = Array[ExtResource("link")]([SubResource("link_142_0")])
+id = 142
+graph_position = Vector2(50, 21680)
+
+[sub_resource type="Resource" id="link_143_0"]
+script = ExtResource("link")
+target_id = 144
+
+[sub_resource type="Resource" id="node_143"]
+script = ExtResource("line")
+text = "colony.personal.ms50.keep"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_143_0")])
+id = 143
+graph_position = Vector2(750, 21680)
+
+[sub_resource type="Resource" id="node_144"]
+script = ExtResource("exit")
+exit_name = "keep_paths"
+id = 144
+graph_position = Vector2(1100, 21680)
+
+[sub_resource type="Resource" id="link_145_0"]
+script = ExtResource("link")
+target_id = 146
+
+[sub_resource type="Resource" id="node_145"]
+script = ExtResource("line")
+text = "colony.personal.ms50.children"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_145_0")])
+id = 145
+graph_position = Vector2(750, 21900)
+
+[sub_resource type="Resource" id="node_146"]
+script = ExtResource("exit")
+exit_name = "ask_children"
+id = 146
+graph_position = Vector2(1100, 21900)
+
+[sub_resource type="Resource" id="link_147_0"]
+script = ExtResource("link")
+label = "colony.personal.ms250.ask.first"
+target_id = 149
+
+[sub_resource type="Resource" id="link_147_1"]
+script = ExtResource("link")
+label = "colony.personal.ms250.ask.today"
+target_id = 151
+
+[sub_resource type="Resource" id="node_147"]
+script = ExtResource("line")
+text = "personal.mother_superior.250"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_147_0"), SubResource("link_147_1")])
+id = 147
+graph_position = Vector2(400, 23480)
+
+[sub_resource type="Resource" id="link_148_0"]
+script = ExtResource("link")
+target_id = 147
+
+[sub_resource type="Resource" id="node_148"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.250"
+exits = Array[ExtResource("link")]([SubResource("link_148_0")])
+id = 148
+graph_position = Vector2(50, 23480)
+
+[sub_resource type="Resource" id="link_149_0"]
+script = ExtResource("link")
+target_id = 150
+
+[sub_resource type="Resource" id="node_149"]
+script = ExtResource("line")
+text = "colony.personal.ms250.first"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_149_0")])
+id = 149
+graph_position = Vector2(750, 23480)
+
+[sub_resource type="Resource" id="node_150"]
+script = ExtResource("exit")
+exit_name = "ask_first_report"
+id = 150
+graph_position = Vector2(1100, 23480)
+
+[sub_resource type="Resource" id="link_151_0"]
+script = ExtResource("link")
+target_id = 152
+
+[sub_resource type="Resource" id="node_151"]
+script = ExtResource("line")
+text = "colony.personal.ms250.today"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_151_0")])
+id = 151
+graph_position = Vector2(750, 23700)
+
+[sub_resource type="Resource" id="node_152"]
+script = ExtResource("exit")
+exit_name = "ask_today"
+id = 152
+graph_position = Vector2(1100, 23700)
+
+[sub_resource type="Resource" id="link_153_0"]
+script = ExtResource("link")
+label = "colony.personal.ms500.ask.pause"
+target_id = 155
+
+[sub_resource type="Resource" id="link_153_1"]
+script = ExtResource("link")
+label = "colony.personal.ms500.ask.people"
+target_id = 157
+
+[sub_resource type="Resource" id="node_153"]
+script = ExtResource("line")
+text = "personal.mother_superior.500"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_153_0"), SubResource("link_153_1")])
+id = 153
+graph_position = Vector2(400, 25280)
+
+[sub_resource type="Resource" id="link_154_0"]
+script = ExtResource("link")
+target_id = 153
+
+[sub_resource type="Resource" id="node_154"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.500"
+exits = Array[ExtResource("link")]([SubResource("link_154_0")])
+id = 154
+graph_position = Vector2(50, 25280)
+
+[sub_resource type="Resource" id="link_155_0"]
+script = ExtResource("link")
+target_id = 156
+
+[sub_resource type="Resource" id="node_155"]
+script = ExtResource("line")
+text = "colony.personal.ms500.pause"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_155_0")])
+id = 155
+graph_position = Vector2(750, 25280)
+
+[sub_resource type="Resource" id="node_156"]
+script = ExtResource("exit")
+exit_name = "remember_pause"
+id = 156
+graph_position = Vector2(1100, 25280)
+
+[sub_resource type="Resource" id="link_157_0"]
+script = ExtResource("link")
+target_id = 158
+
+[sub_resource type="Resource" id="node_157"]
+script = ExtResource("line")
+text = "colony.personal.ms500.people"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_157_0")])
+id = 157
+graph_position = Vector2(750, 25500)
+
+[sub_resource type="Resource" id="node_158"]
+script = ExtResource("exit")
+exit_name = "remember_people"
+id = 158
+graph_position = Vector2(1100, 25500)
+
+[sub_resource type="Resource" id="link_159_0"]
+script = ExtResource("link")
+label = "colony.personal.hf50.ask.totals"
+target_id = 161
+
+[sub_resource type="Resource" id="link_159_1"]
+script = ExtResource("link")
+label = "colony.personal.hf50.ask.gaps"
+target_id = 163
+
+[sub_resource type="Resource" id="node_159"]
+script = ExtResource("line")
+text = "personal.high_father.50"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_159_0"), SubResource("link_159_1")])
+id = 159
+graph_position = Vector2(400, 27080)
+
+[sub_resource type="Resource" id="link_160_0"]
+script = ExtResource("link")
+target_id = 159
+
+[sub_resource type="Resource" id="node_160"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.50"
+exits = Array[ExtResource("link")]([SubResource("link_160_0")])
+id = 160
+graph_position = Vector2(50, 27080)
+
+[sub_resource type="Resource" id="link_161_0"]
+script = ExtResource("link")
+target_id = 162
+
+[sub_resource type="Resource" id="node_161"]
+script = ExtResource("line")
+text = "colony.personal.hf50.totals"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_161_0")])
+id = 161
+graph_position = Vector2(750, 27080)
+
+[sub_resource type="Resource" id="node_162"]
+script = ExtResource("exit")
+exit_name = "read_totals"
+id = 162
+graph_position = Vector2(1100, 27080)
+
+[sub_resource type="Resource" id="link_163_0"]
+script = ExtResource("link")
+target_id = 164
+
+[sub_resource type="Resource" id="node_163"]
+script = ExtResource("line")
+text = "colony.personal.hf50.gaps"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_163_0")])
+id = 163
+graph_position = Vector2(750, 27300)
+
+[sub_resource type="Resource" id="node_164"]
+script = ExtResource("exit")
+exit_name = "read_gaps"
+id = 164
+graph_position = Vector2(1100, 27300)
+
+[sub_resource type="Resource" id="link_165_0"]
+script = ExtResource("link")
+label = "colony.personal.hf250.ask.lights"
+target_id = 167
+
+[sub_resource type="Resource" id="link_165_1"]
+script = ExtResource("link")
+label = "colony.personal.hf250.ask.sky"
+target_id = 169
+
+[sub_resource type="Resource" id="node_165"]
+script = ExtResource("line")
+text = "personal.high_father.250"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_165_0"), SubResource("link_165_1")])
+id = 165
+graph_position = Vector2(400, 28880)
+
+[sub_resource type="Resource" id="link_166_0"]
+script = ExtResource("link")
+target_id = 165
+
+[sub_resource type="Resource" id="node_166"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.250"
+exits = Array[ExtResource("link")]([SubResource("link_166_0")])
+id = 166
+graph_position = Vector2(50, 28880)
+
+[sub_resource type="Resource" id="link_167_0"]
+script = ExtResource("link")
+target_id = 168
+
+[sub_resource type="Resource" id="node_167"]
+script = ExtResource("line")
+text = "colony.personal.hf250.lights"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_167_0")])
+id = 167
+graph_position = Vector2(750, 28880)
+
+[sub_resource type="Resource" id="node_168"]
+script = ExtResource("exit")
+exit_name = "watch_lights"
+id = 168
+graph_position = Vector2(1100, 28880)
+
+[sub_resource type="Resource" id="link_169_0"]
+script = ExtResource("link")
+target_id = 170
+
+[sub_resource type="Resource" id="node_169"]
+script = ExtResource("line")
+text = "colony.personal.hf250.sky"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_169_0")])
+id = 169
+graph_position = Vector2(750, 29100)
+
+[sub_resource type="Resource" id="node_170"]
+script = ExtResource("exit")
+exit_name = "watch_sky"
+id = 170
+graph_position = Vector2(1100, 29100)
+
+[sub_resource type="Resource" id="link_171_0"]
+script = ExtResource("link")
+label = "colony.personal.hf500.ask.review"
+target_id = 173
+
+[sub_resource type="Resource" id="link_171_1"]
+script = ExtResource("link")
+label = "colony.personal.hf500.ask.name"
+target_id = 175
+
+[sub_resource type="Resource" id="node_171"]
+script = ExtResource("line")
+text = "personal.high_father.500"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_171_0"), SubResource("link_171_1")])
+id = 171
+graph_position = Vector2(400, 30680)
+
+[sub_resource type="Resource" id="link_172_0"]
+script = ExtResource("link")
+target_id = 171
+
+[sub_resource type="Resource" id="node_172"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.500"
+exits = Array[ExtResource("link")]([SubResource("link_172_0")])
+id = 172
+graph_position = Vector2(50, 30680)
+
+[sub_resource type="Resource" id="link_173_0"]
+script = ExtResource("link")
+target_id = 174
+
+[sub_resource type="Resource" id="node_173"]
+script = ExtResource("line")
+text = "colony.personal.hf500.review"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_173_0")])
+id = 173
+graph_position = Vector2(750, 30680)
+
+[sub_resource type="Resource" id="node_174"]
+script = ExtResource("exit")
+exit_name = "teach_review"
+id = 174
+graph_position = Vector2(1100, 30680)
+
+[sub_resource type="Resource" id="link_175_0"]
+script = ExtResource("link")
+target_id = 176
+
+[sub_resource type="Resource" id="node_175"]
+script = ExtResource("line")
+text = "colony.personal.hf500.name"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_175_0")])
+id = 175
+graph_position = Vector2(750, 30900)
+
+[sub_resource type="Resource" id="node_176"]
+script = ExtResource("exit")
+exit_name = "ask_her_name"
+id = 176
+graph_position = Vector2(1100, 30900)
+
+[sub_resource type="Resource" id="link_177_0"]
+script = ExtResource("link")
+label = "colony.personal.bolo50.ask.listen"
+target_id = 179
+
+[sub_resource type="Resource" id="link_177_1"]
+script = ExtResource("link")
+label = "colony.personal.bolo50.ask.shelf"
+target_id = 181
+
+[sub_resource type="Resource" id="node_177"]
+script = ExtResource("line")
+text = "personal.bolo.50"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_177_0"), SubResource("link_177_1")])
+id = 177
+graph_position = Vector2(400, 32480)
+
+[sub_resource type="Resource" id="link_178_0"]
+script = ExtResource("link")
+target_id = 177
+
+[sub_resource type="Resource" id="node_178"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.50"
+exits = Array[ExtResource("link")]([SubResource("link_178_0")])
+id = 178
+graph_position = Vector2(50, 32480)
+
+[sub_resource type="Resource" id="link_179_0"]
+script = ExtResource("link")
+target_id = 180
+
+[sub_resource type="Resource" id="node_179"]
+script = ExtResource("line")
+text = "colony.personal.bolo50.listen"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_179_0")])
+id = 179
+graph_position = Vector2(750, 32480)
+
+[sub_resource type="Resource" id="node_180"]
+script = ExtResource("exit")
+exit_name = "listen_again"
+id = 180
+graph_position = Vector2(1100, 32480)
+
+[sub_resource type="Resource" id="link_181_0"]
+script = ExtResource("link")
+target_id = 182
+
+[sub_resource type="Resource" id="node_181"]
+script = ExtResource("line")
+text = "colony.personal.bolo50.shelf"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_181_0")])
+id = 181
+graph_position = Vector2(750, 32700)
+
+[sub_resource type="Resource" id="node_182"]
+script = ExtResource("exit")
+exit_name = "ask_shelf"
+id = 182
+graph_position = Vector2(1100, 32700)
+
+[sub_resource type="Resource" id="link_183_0"]
+script = ExtResource("link")
+label = "colony.personal.bolo250.ask.mark"
+target_id = 185
+
+[sub_resource type="Resource" id="link_183_1"]
+script = ExtResource("link")
+label = "colony.personal.bolo250.ask.copy"
+target_id = 187
+
+[sub_resource type="Resource" id="node_183"]
+script = ExtResource("line")
+text = "personal.bolo.250"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_183_0"), SubResource("link_183_1")])
+id = 183
+graph_position = Vector2(400, 34280)
+
+[sub_resource type="Resource" id="link_184_0"]
+script = ExtResource("link")
+target_id = 183
+
+[sub_resource type="Resource" id="node_184"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.250"
+exits = Array[ExtResource("link")]([SubResource("link_184_0")])
+id = 184
+graph_position = Vector2(50, 34280)
+
+[sub_resource type="Resource" id="link_185_0"]
+script = ExtResource("link")
+target_id = 186
+
+[sub_resource type="Resource" id="node_185"]
+script = ExtResource("line")
+text = "colony.personal.bolo250.mark"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_185_0")])
+id = 185
+graph_position = Vector2(750, 34280)
+
+[sub_resource type="Resource" id="node_186"]
+script = ExtResource("exit")
+exit_name = "ask_wrong_mark"
+id = 186
+graph_position = Vector2(1100, 34280)
+
+[sub_resource type="Resource" id="link_187_0"]
+script = ExtResource("link")
+target_id = 188
+
+[sub_resource type="Resource" id="node_187"]
+script = ExtResource("line")
+text = "colony.personal.bolo250.copy"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_187_0")])
+id = 187
+graph_position = Vector2(750, 34500)
+
+[sub_resource type="Resource" id="node_188"]
+script = ExtResource("exit")
+exit_name = "ask_signed_copy"
+id = 188
+graph_position = Vector2(1100, 34500)
+
+[sub_resource type="Resource" id="link_189_0"]
+script = ExtResource("link")
+label = "colony.personal.bolo500.ask.leave"
+target_id = 191
+
+[sub_resource type="Resource" id="link_189_1"]
+script = ExtResource("link")
+label = "colony.personal.bolo500.ask.answer"
+target_id = 193
+
+[sub_resource type="Resource" id="node_189"]
+script = ExtResource("line")
+text = "personal.bolo.500"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_189_0"), SubResource("link_189_1")])
+id = 189
+graph_position = Vector2(400, 36080)
+
+[sub_resource type="Resource" id="link_190_0"]
+script = ExtResource("link")
+target_id = 189
+
+[sub_resource type="Resource" id="node_190"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.500"
+exits = Array[ExtResource("link")]([SubResource("link_190_0")])
+id = 190
+graph_position = Vector2(50, 36080)
+
+[sub_resource type="Resource" id="link_191_0"]
+script = ExtResource("link")
+target_id = 192
+
+[sub_resource type="Resource" id="node_191"]
+script = ExtResource("line")
+text = "colony.personal.bolo500.leave"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_191_0")])
+id = 191
+graph_position = Vector2(750, 36080)
+
+[sub_resource type="Resource" id="node_192"]
+script = ExtResource("exit")
+exit_name = "leave_record"
+id = 192
+graph_position = Vector2(1100, 36080)
+
+[sub_resource type="Resource" id="link_193_0"]
+script = ExtResource("link")
+target_id = 194
+
+[sub_resource type="Resource" id="node_193"]
+script = ExtResource("line")
+text = "colony.personal.bolo500.answer"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_193_0")])
+id = 193
+graph_position = Vector2(750, 36300)
+
+[sub_resource type="Resource" id="node_194"]
+script = ExtResource("exit")
+exit_name = "answer_record"
+id = 194
+graph_position = Vector2(1100, 36300)
+
+[sub_resource type="Resource" id="link_195_0"]
+script = ExtResource("link")
+label = "colony.personal.burkai50.ask.listen"
+target_id = 197
+
+[sub_resource type="Resource" id="link_195_1"]
+script = ExtResource("link")
+label = "colony.personal.burkai50.ask.clip"
+target_id = 199
+
+[sub_resource type="Resource" id="node_195"]
+script = ExtResource("line")
+text = "personal.burkai.50"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_195_0"), SubResource("link_195_1")])
+id = 195
+graph_position = Vector2(400, 37880)
+
+[sub_resource type="Resource" id="link_196_0"]
+script = ExtResource("link")
+target_id = 195
+
+[sub_resource type="Resource" id="node_196"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.50"
+exits = Array[ExtResource("link")]([SubResource("link_196_0")])
+id = 196
+graph_position = Vector2(50, 37880)
+
+[sub_resource type="Resource" id="link_197_0"]
+script = ExtResource("link")
+target_id = 198
+
+[sub_resource type="Resource" id="node_197"]
+script = ExtResource("line")
+text = "colony.personal.burkai50.listen"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_197_0")])
+id = 197
+graph_position = Vector2(750, 37880)
+
+[sub_resource type="Resource" id="node_198"]
+script = ExtResource("exit")
+exit_name = "listen_quiet"
+id = 198
+graph_position = Vector2(1100, 37880)
+
+[sub_resource type="Resource" id="link_199_0"]
+script = ExtResource("link")
+target_id = 200
+
+[sub_resource type="Resource" id="node_199"]
+script = ExtResource("line")
+text = "colony.personal.burkai50.clip"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_199_0")])
+id = 199
+graph_position = Vector2(750, 38100)
+
+[sub_resource type="Resource" id="node_200"]
+script = ExtResource("exit")
+exit_name = "clip_history"
+id = 200
+graph_position = Vector2(1100, 38100)
+
+[sub_resource type="Resource" id="link_201_0"]
+script = ExtResource("link")
+label = "colony.personal.burkai250.ask.sit"
+target_id = 203
+
+[sub_resource type="Resource" id="link_201_1"]
+script = ExtResource("link")
+label = "colony.personal.burkai250.ask.shadow"
+target_id = 205
+
+[sub_resource type="Resource" id="node_201"]
+script = ExtResource("line")
+text = "personal.burkai.250"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_201_0"), SubResource("link_201_1")])
+id = 201
+graph_position = Vector2(400, 39680)
+
+[sub_resource type="Resource" id="link_202_0"]
+script = ExtResource("link")
+target_id = 201
+
+[sub_resource type="Resource" id="node_202"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.250"
+exits = Array[ExtResource("link")]([SubResource("link_202_0")])
+id = 202
+graph_position = Vector2(50, 39680)
+
+[sub_resource type="Resource" id="link_203_0"]
+script = ExtResource("link")
+target_id = 204
+
+[sub_resource type="Resource" id="node_203"]
+script = ExtResource("line")
+text = "colony.personal.burkai250.sit"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_203_0")])
+id = 203
+graph_position = Vector2(750, 39680)
+
+[sub_resource type="Resource" id="node_204"]
+script = ExtResource("exit")
+exit_name = "sit_and_listen"
+id = 204
+graph_position = Vector2(1100, 39680)
+
+[sub_resource type="Resource" id="link_205_0"]
+script = ExtResource("link")
+target_id = 206
+
+[sub_resource type="Resource" id="node_205"]
+script = ExtResource("line")
+text = "colony.personal.burkai250.shadow"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_205_0")])
+id = 205
+graph_position = Vector2(750, 39900)
+
+[sub_resource type="Resource" id="node_206"]
+script = ExtResource("exit")
+exit_name = "ask_shadow"
+id = 206
+graph_position = Vector2(1100, 39900)
+
+[sub_resource type="Resource" id="link_207_0"]
+script = ExtResource("link")
+label = "colony.personal.burkai500.ask.stay"
+target_id = 209
+
+[sub_resource type="Resource" id="link_207_1"]
+script = ExtResource("link")
+label = "colony.personal.burkai500.ask.path"
+target_id = 211
+
+[sub_resource type="Resource" id="node_207"]
+script = ExtResource("line")
+text = "personal.burkai.500"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_207_0"), SubResource("link_207_1")])
+id = 207
+graph_position = Vector2(400, 41480)
+
+[sub_resource type="Resource" id="link_208_0"]
+script = ExtResource("link")
+target_id = 207
+
+[sub_resource type="Resource" id="node_208"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.500"
+exits = Array[ExtResource("link")]([SubResource("link_208_0")])
+id = 208
+graph_position = Vector2(50, 41480)
+
+[sub_resource type="Resource" id="link_209_0"]
+script = ExtResource("link")
+target_id = 210
+
+[sub_resource type="Resource" id="node_209"]
+script = ExtResource("line")
+text = "colony.personal.burkai500.stay"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_209_0")])
+id = 209
+graph_position = Vector2(750, 41480)
+
+[sub_resource type="Resource" id="node_210"]
+script = ExtResource("exit")
+exit_name = "stay_window"
+id = 210
+graph_position = Vector2(1100, 41480)
+
+[sub_resource type="Resource" id="link_211_0"]
+script = ExtResource("link")
+target_id = 212
+
+[sub_resource type="Resource" id="node_211"]
+script = ExtResource("line")
+text = "colony.personal.burkai500.path"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_211_0")])
+id = 211
+graph_position = Vector2(750, 41700)
+
+[sub_resource type="Resource" id="node_212"]
+script = ExtResource("exit")
+exit_name = "watch_path"
+id = 212
+graph_position = Vector2(1100, 41700)
+
+[sub_resource type="Resource" id="link_213_0"]
+script = ExtResource("link")
+target_id = 215
+
+[sub_resource type="Resource" id="node_213"]
+script = ExtResource("line")
+text = "personal.mother_superior.100"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_213_0")])
+id = 213
+graph_position = Vector2(400, 43280)
+
+[sub_resource type="Resource" id="link_214_0"]
+script = ExtResource("link")
+target_id = 213
+
+[sub_resource type="Resource" id="node_214"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.100"
+exits = Array[ExtResource("link")]([SubResource("link_214_0")])
+id = 214
+graph_position = Vector2(50, 43280)
+
+[sub_resource type="Resource" id="node_215"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 215
+graph_position = Vector2(750, 43280)
+
+[sub_resource type="Resource" id="link_216_0"]
+script = ExtResource("link")
+target_id = 218
+
+[sub_resource type="Resource" id="node_216"]
+script = ExtResource("line")
+text = "personal.mother_superior.150"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_216_0")])
+id = 216
+graph_position = Vector2(400, 45080)
+
+[sub_resource type="Resource" id="link_217_0"]
+script = ExtResource("link")
+target_id = 216
+
+[sub_resource type="Resource" id="node_217"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.150"
+exits = Array[ExtResource("link")]([SubResource("link_217_0")])
+id = 217
+graph_position = Vector2(50, 45080)
+
+[sub_resource type="Resource" id="node_218"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 218
+graph_position = Vector2(750, 45080)
+
+[sub_resource type="Resource" id="link_219_0"]
+script = ExtResource("link")
+target_id = 221
+
+[sub_resource type="Resource" id="node_219"]
+script = ExtResource("line")
+text = "personal.mother_superior.200"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_219_0")])
+id = 219
+graph_position = Vector2(400, 46880)
+
+[sub_resource type="Resource" id="link_220_0"]
+script = ExtResource("link")
+target_id = 219
+
+[sub_resource type="Resource" id="node_220"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.200"
+exits = Array[ExtResource("link")]([SubResource("link_220_0")])
+id = 220
+graph_position = Vector2(50, 46880)
+
+[sub_resource type="Resource" id="node_221"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 221
+graph_position = Vector2(750, 46880)
+
+[sub_resource type="Resource" id="link_222_0"]
+script = ExtResource("link")
+target_id = 224
+
+[sub_resource type="Resource" id="node_222"]
+script = ExtResource("line")
+text = "personal.mother_superior.300"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_222_0")])
+id = 222
+graph_position = Vector2(400, 48680)
+
+[sub_resource type="Resource" id="link_223_0"]
+script = ExtResource("link")
+target_id = 222
+
+[sub_resource type="Resource" id="node_223"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.300"
+exits = Array[ExtResource("link")]([SubResource("link_223_0")])
+id = 223
+graph_position = Vector2(50, 48680)
+
+[sub_resource type="Resource" id="node_224"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 224
+graph_position = Vector2(750, 48680)
+
+[sub_resource type="Resource" id="link_225_0"]
+script = ExtResource("link")
+target_id = 227
+
+[sub_resource type="Resource" id="node_225"]
+script = ExtResource("line")
+text = "personal.mother_superior.350"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_225_0")])
+id = 225
+graph_position = Vector2(400, 50480)
+
+[sub_resource type="Resource" id="link_226_0"]
+script = ExtResource("link")
+target_id = 225
+
+[sub_resource type="Resource" id="node_226"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.350"
+exits = Array[ExtResource("link")]([SubResource("link_226_0")])
+id = 226
+graph_position = Vector2(50, 50480)
+
+[sub_resource type="Resource" id="node_227"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 227
+graph_position = Vector2(750, 50480)
+
+[sub_resource type="Resource" id="link_228_0"]
+script = ExtResource("link")
+target_id = 230
+
+[sub_resource type="Resource" id="node_228"]
+script = ExtResource("line")
+text = "personal.mother_superior.400"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_228_0")])
+id = 228
+graph_position = Vector2(400, 52280)
+
+[sub_resource type="Resource" id="link_229_0"]
+script = ExtResource("link")
+target_id = 228
+
+[sub_resource type="Resource" id="node_229"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.400"
+exits = Array[ExtResource("link")]([SubResource("link_229_0")])
+id = 229
+graph_position = Vector2(50, 52280)
+
+[sub_resource type="Resource" id="node_230"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 230
+graph_position = Vector2(750, 52280)
+
+[sub_resource type="Resource" id="link_231_0"]
+script = ExtResource("link")
+target_id = 233
+
+[sub_resource type="Resource" id="node_231"]
+script = ExtResource("line")
+text = "personal.mother_superior.450"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_2")])
+exits = Array[ExtResource("link")]([SubResource("link_231_0")])
+id = 231
+graph_position = Vector2(400, 54080)
+
+[sub_resource type="Resource" id="link_232_0"]
+script = ExtResource("link")
+target_id = 231
+
+[sub_resource type="Resource" id="node_232"]
+script = ExtResource("entry")
+entry_name = "personal.mother_superior.450"
+exits = Array[ExtResource("link")]([SubResource("link_232_0")])
+id = 232
+graph_position = Vector2(50, 54080)
+
+[sub_resource type="Resource" id="node_233"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 233
+graph_position = Vector2(750, 54080)
+
+[sub_resource type="Resource" id="link_234_0"]
+script = ExtResource("link")
+target_id = 236
+
+[sub_resource type="Resource" id="node_234"]
+script = ExtResource("line")
+text = "personal.high_father.100"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_234_0")])
+id = 234
+graph_position = Vector2(400, 55880)
+
+[sub_resource type="Resource" id="link_235_0"]
+script = ExtResource("link")
+target_id = 234
+
+[sub_resource type="Resource" id="node_235"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.100"
+exits = Array[ExtResource("link")]([SubResource("link_235_0")])
+id = 235
+graph_position = Vector2(50, 55880)
+
+[sub_resource type="Resource" id="node_236"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 236
+graph_position = Vector2(750, 55880)
+
+[sub_resource type="Resource" id="link_237_0"]
+script = ExtResource("link")
+target_id = 239
+
+[sub_resource type="Resource" id="node_237"]
+script = ExtResource("line")
+text = "personal.high_father.150"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_237_0")])
+id = 237
+graph_position = Vector2(400, 57680)
+
+[sub_resource type="Resource" id="link_238_0"]
+script = ExtResource("link")
+target_id = 237
+
+[sub_resource type="Resource" id="node_238"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.150"
+exits = Array[ExtResource("link")]([SubResource("link_238_0")])
+id = 238
+graph_position = Vector2(50, 57680)
+
+[sub_resource type="Resource" id="node_239"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 239
+graph_position = Vector2(750, 57680)
+
+[sub_resource type="Resource" id="link_240_0"]
+script = ExtResource("link")
+target_id = 242
+
+[sub_resource type="Resource" id="node_240"]
+script = ExtResource("line")
+text = "personal.high_father.200"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_240_0")])
+id = 240
+graph_position = Vector2(400, 59480)
+
+[sub_resource type="Resource" id="link_241_0"]
+script = ExtResource("link")
+target_id = 240
+
+[sub_resource type="Resource" id="node_241"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.200"
+exits = Array[ExtResource("link")]([SubResource("link_241_0")])
+id = 241
+graph_position = Vector2(50, 59480)
+
+[sub_resource type="Resource" id="node_242"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 242
+graph_position = Vector2(750, 59480)
+
+[sub_resource type="Resource" id="link_243_0"]
+script = ExtResource("link")
+target_id = 245
+
+[sub_resource type="Resource" id="node_243"]
+script = ExtResource("line")
+text = "personal.high_father.300"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_243_0")])
+id = 243
+graph_position = Vector2(400, 61280)
+
+[sub_resource type="Resource" id="link_244_0"]
+script = ExtResource("link")
+target_id = 243
+
+[sub_resource type="Resource" id="node_244"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.300"
+exits = Array[ExtResource("link")]([SubResource("link_244_0")])
+id = 244
+graph_position = Vector2(50, 61280)
+
+[sub_resource type="Resource" id="node_245"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 245
+graph_position = Vector2(750, 61280)
+
+[sub_resource type="Resource" id="link_246_0"]
+script = ExtResource("link")
+target_id = 248
+
+[sub_resource type="Resource" id="node_246"]
+script = ExtResource("line")
+text = "personal.high_father.350"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_246_0")])
+id = 246
+graph_position = Vector2(400, 63080)
+
+[sub_resource type="Resource" id="link_247_0"]
+script = ExtResource("link")
+target_id = 246
+
+[sub_resource type="Resource" id="node_247"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.350"
+exits = Array[ExtResource("link")]([SubResource("link_247_0")])
+id = 247
+graph_position = Vector2(50, 63080)
+
+[sub_resource type="Resource" id="node_248"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 248
+graph_position = Vector2(750, 63080)
+
+[sub_resource type="Resource" id="link_249_0"]
+script = ExtResource("link")
+target_id = 251
+
+[sub_resource type="Resource" id="node_249"]
+script = ExtResource("line")
+text = "personal.high_father.400"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_249_0")])
+id = 249
+graph_position = Vector2(400, 64880)
+
+[sub_resource type="Resource" id="link_250_0"]
+script = ExtResource("link")
+target_id = 249
+
+[sub_resource type="Resource" id="node_250"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.400"
+exits = Array[ExtResource("link")]([SubResource("link_250_0")])
+id = 250
+graph_position = Vector2(50, 64880)
+
+[sub_resource type="Resource" id="node_251"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 251
+graph_position = Vector2(750, 64880)
+
+[sub_resource type="Resource" id="link_252_0"]
+script = ExtResource("link")
+target_id = 254
+
+[sub_resource type="Resource" id="node_252"]
+script = ExtResource("line")
+text = "personal.high_father.450"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_1")])
+exits = Array[ExtResource("link")]([SubResource("link_252_0")])
+id = 252
+graph_position = Vector2(400, 66680)
+
+[sub_resource type="Resource" id="link_253_0"]
+script = ExtResource("link")
+target_id = 252
+
+[sub_resource type="Resource" id="node_253"]
+script = ExtResource("entry")
+entry_name = "personal.high_father.450"
+exits = Array[ExtResource("link")]([SubResource("link_253_0")])
+id = 253
+graph_position = Vector2(50, 66680)
+
+[sub_resource type="Resource" id="node_254"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 254
+graph_position = Vector2(750, 66680)
+
+[sub_resource type="Resource" id="link_255_0"]
+script = ExtResource("link")
+target_id = 257
+
+[sub_resource type="Resource" id="node_255"]
+script = ExtResource("line")
+text = "personal.bolo.100"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_255_0")])
+id = 255
+graph_position = Vector2(400, 68480)
+
+[sub_resource type="Resource" id="link_256_0"]
+script = ExtResource("link")
+target_id = 255
+
+[sub_resource type="Resource" id="node_256"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.100"
+exits = Array[ExtResource("link")]([SubResource("link_256_0")])
+id = 256
+graph_position = Vector2(50, 68480)
+
+[sub_resource type="Resource" id="node_257"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 257
+graph_position = Vector2(750, 68480)
+
+[sub_resource type="Resource" id="link_258_0"]
+script = ExtResource("link")
+target_id = 260
+
+[sub_resource type="Resource" id="node_258"]
+script = ExtResource("line")
+text = "personal.bolo.150"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_258_0")])
+id = 258
+graph_position = Vector2(400, 70280)
+
+[sub_resource type="Resource" id="link_259_0"]
+script = ExtResource("link")
+target_id = 258
+
+[sub_resource type="Resource" id="node_259"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.150"
+exits = Array[ExtResource("link")]([SubResource("link_259_0")])
+id = 259
+graph_position = Vector2(50, 70280)
+
+[sub_resource type="Resource" id="node_260"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 260
+graph_position = Vector2(750, 70280)
+
+[sub_resource type="Resource" id="link_261_0"]
+script = ExtResource("link")
+target_id = 263
+
+[sub_resource type="Resource" id="node_261"]
+script = ExtResource("line")
+text = "personal.bolo.200"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_261_0")])
+id = 261
+graph_position = Vector2(400, 72080)
+
+[sub_resource type="Resource" id="link_262_0"]
+script = ExtResource("link")
+target_id = 261
+
+[sub_resource type="Resource" id="node_262"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.200"
+exits = Array[ExtResource("link")]([SubResource("link_262_0")])
+id = 262
+graph_position = Vector2(50, 72080)
+
+[sub_resource type="Resource" id="node_263"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 263
+graph_position = Vector2(750, 72080)
+
+[sub_resource type="Resource" id="link_264_0"]
+script = ExtResource("link")
+target_id = 266
+
+[sub_resource type="Resource" id="node_264"]
+script = ExtResource("line")
+text = "personal.bolo.300"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_264_0")])
+id = 264
+graph_position = Vector2(400, 73880)
+
+[sub_resource type="Resource" id="link_265_0"]
+script = ExtResource("link")
+target_id = 264
+
+[sub_resource type="Resource" id="node_265"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.300"
+exits = Array[ExtResource("link")]([SubResource("link_265_0")])
+id = 265
+graph_position = Vector2(50, 73880)
+
+[sub_resource type="Resource" id="node_266"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 266
+graph_position = Vector2(750, 73880)
+
+[sub_resource type="Resource" id="link_267_0"]
+script = ExtResource("link")
+target_id = 269
+
+[sub_resource type="Resource" id="node_267"]
+script = ExtResource("line")
+text = "personal.bolo.350"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_267_0")])
+id = 267
+graph_position = Vector2(400, 75680)
+
+[sub_resource type="Resource" id="link_268_0"]
+script = ExtResource("link")
+target_id = 267
+
+[sub_resource type="Resource" id="node_268"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.350"
+exits = Array[ExtResource("link")]([SubResource("link_268_0")])
+id = 268
+graph_position = Vector2(50, 75680)
+
+[sub_resource type="Resource" id="node_269"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 269
+graph_position = Vector2(750, 75680)
+
+[sub_resource type="Resource" id="link_270_0"]
+script = ExtResource("link")
+target_id = 272
+
+[sub_resource type="Resource" id="node_270"]
+script = ExtResource("line")
+text = "personal.bolo.400"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_270_0")])
+id = 270
+graph_position = Vector2(400, 77480)
+
+[sub_resource type="Resource" id="link_271_0"]
+script = ExtResource("link")
+target_id = 270
+
+[sub_resource type="Resource" id="node_271"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.400"
+exits = Array[ExtResource("link")]([SubResource("link_271_0")])
+id = 271
+graph_position = Vector2(50, 77480)
+
+[sub_resource type="Resource" id="node_272"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 272
+graph_position = Vector2(750, 77480)
+
+[sub_resource type="Resource" id="link_273_0"]
+script = ExtResource("link")
+target_id = 275
+
+[sub_resource type="Resource" id="node_273"]
+script = ExtResource("line")
+text = "personal.bolo.450"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_5")])
+exits = Array[ExtResource("link")]([SubResource("link_273_0")])
+id = 273
+graph_position = Vector2(400, 79280)
+
+[sub_resource type="Resource" id="link_274_0"]
+script = ExtResource("link")
+target_id = 273
+
+[sub_resource type="Resource" id="node_274"]
+script = ExtResource("entry")
+entry_name = "personal.bolo.450"
+exits = Array[ExtResource("link")]([SubResource("link_274_0")])
+id = 274
+graph_position = Vector2(50, 79280)
+
+[sub_resource type="Resource" id="node_275"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 275
+graph_position = Vector2(750, 79280)
+
+[sub_resource type="Resource" id="link_276_0"]
+script = ExtResource("link")
+target_id = 278
+
+[sub_resource type="Resource" id="node_276"]
+script = ExtResource("line")
+text = "personal.burkai.100"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_276_0")])
+id = 276
+graph_position = Vector2(400, 81080)
+
+[sub_resource type="Resource" id="link_277_0"]
+script = ExtResource("link")
+target_id = 276
+
+[sub_resource type="Resource" id="node_277"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.100"
+exits = Array[ExtResource("link")]([SubResource("link_277_0")])
+id = 277
+graph_position = Vector2(50, 81080)
+
+[sub_resource type="Resource" id="node_278"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 278
+graph_position = Vector2(750, 81080)
+
+[sub_resource type="Resource" id="link_279_0"]
+script = ExtResource("link")
+target_id = 281
+
+[sub_resource type="Resource" id="node_279"]
+script = ExtResource("line")
+text = "personal.burkai.150"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_279_0")])
+id = 279
+graph_position = Vector2(400, 82880)
+
+[sub_resource type="Resource" id="link_280_0"]
+script = ExtResource("link")
+target_id = 279
+
+[sub_resource type="Resource" id="node_280"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.150"
+exits = Array[ExtResource("link")]([SubResource("link_280_0")])
+id = 280
+graph_position = Vector2(50, 82880)
+
+[sub_resource type="Resource" id="node_281"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 281
+graph_position = Vector2(750, 82880)
+
+[sub_resource type="Resource" id="link_282_0"]
+script = ExtResource("link")
+target_id = 284
+
+[sub_resource type="Resource" id="node_282"]
+script = ExtResource("line")
+text = "personal.burkai.200"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_282_0")])
+id = 282
+graph_position = Vector2(400, 84680)
+
+[sub_resource type="Resource" id="link_283_0"]
+script = ExtResource("link")
+target_id = 282
+
+[sub_resource type="Resource" id="node_283"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.200"
+exits = Array[ExtResource("link")]([SubResource("link_283_0")])
+id = 283
+graph_position = Vector2(50, 84680)
+
+[sub_resource type="Resource" id="node_284"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 284
+graph_position = Vector2(750, 84680)
+
+[sub_resource type="Resource" id="link_285_0"]
+script = ExtResource("link")
+target_id = 287
+
+[sub_resource type="Resource" id="node_285"]
+script = ExtResource("line")
+text = "personal.burkai.300"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_285_0")])
+id = 285
+graph_position = Vector2(400, 86480)
+
+[sub_resource type="Resource" id="link_286_0"]
+script = ExtResource("link")
+target_id = 285
+
+[sub_resource type="Resource" id="node_286"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.300"
+exits = Array[ExtResource("link")]([SubResource("link_286_0")])
+id = 286
+graph_position = Vector2(50, 86480)
+
+[sub_resource type="Resource" id="node_287"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 287
+graph_position = Vector2(750, 86480)
+
+[sub_resource type="Resource" id="link_288_0"]
+script = ExtResource("link")
+target_id = 290
+
+[sub_resource type="Resource" id="node_288"]
+script = ExtResource("line")
+text = "personal.burkai.350"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_288_0")])
+id = 288
+graph_position = Vector2(400, 88280)
+
+[sub_resource type="Resource" id="link_289_0"]
+script = ExtResource("link")
+target_id = 288
+
+[sub_resource type="Resource" id="node_289"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.350"
+exits = Array[ExtResource("link")]([SubResource("link_289_0")])
+id = 289
+graph_position = Vector2(50, 88280)
+
+[sub_resource type="Resource" id="node_290"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 290
+graph_position = Vector2(750, 88280)
+
+[sub_resource type="Resource" id="link_291_0"]
+script = ExtResource("link")
+target_id = 293
+
+[sub_resource type="Resource" id="node_291"]
+script = ExtResource("line")
+text = "personal.burkai.400"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_291_0")])
+id = 291
+graph_position = Vector2(400, 90080)
+
+[sub_resource type="Resource" id="link_292_0"]
+script = ExtResource("link")
+target_id = 291
+
+[sub_resource type="Resource" id="node_292"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.400"
+exits = Array[ExtResource("link")]([SubResource("link_292_0")])
+id = 292
+graph_position = Vector2(50, 90080)
+
+[sub_resource type="Resource" id="node_293"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 293
+graph_position = Vector2(750, 90080)
+
+[sub_resource type="Resource" id="link_294_0"]
+script = ExtResource("link")
+target_id = 296
+
+[sub_resource type="Resource" id="node_294"]
+script = ExtResource("line")
+text = "personal.burkai.450"
+modifiers = Array[ExtResource("modifier")]([SubResource("speaker_6")])
+exits = Array[ExtResource("link")]([SubResource("link_294_0")])
+id = 294
+graph_position = Vector2(400, 91880)
+
+[sub_resource type="Resource" id="link_295_0"]
+script = ExtResource("link")
+target_id = 294
+
+[sub_resource type="Resource" id="node_295"]
+script = ExtResource("entry")
+entry_name = "personal.burkai.450"
+exits = Array[ExtResource("link")]([SubResource("link_295_0")])
+id = 295
+graph_position = Vector2(50, 91880)
+
+[sub_resource type="Resource" id="node_296"]
+script = ExtResource("exit")
+exit_name = "end"
+id = 296
+graph_position = Vector2(750, 91880)
+
+[resource]
+script = ExtResource("graph")
+graph_name = "Colony conversations"
+next_free_id = 297
+nodes = Array[ExtResource("node")]([SubResource("node_1"), SubResource("node_2"), SubResource("node_3"), SubResource("node_4"), SubResource("node_5"), SubResource("node_6"), SubResource("node_7"), SubResource("node_8"), SubResource("node_9"), SubResource("node_10"), SubResource("node_11"), SubResource("node_12"), SubResource("node_13"), SubResource("node_14"), SubResource("node_15"), SubResource("node_16"), SubResource("node_17"), SubResource("node_18"), SubResource("node_19"), SubResource("node_20"), SubResource("node_21"), SubResource("node_22"), SubResource("node_23"), SubResource("node_24"), SubResource("node_25"), SubResource("node_26"), SubResource("node_27"), SubResource("node_28"), SubResource("node_29"), SubResource("node_30"), SubResource("node_31"), SubResource("node_32"), SubResource("node_33"), SubResource("node_34"), SubResource("node_35"), SubResource("node_36"), SubResource("node_37"), SubResource("node_38"), SubResource("node_39"), SubResource("node_40"), SubResource("node_41"), SubResource("node_42"), SubResource("node_43"), SubResource("node_44"), SubResource("node_45"), SubResource("node_46"), SubResource("node_47"), SubResource("node_48"), SubResource("node_49"), SubResource("node_50"), SubResource("node_51"), SubResource("node_52"), SubResource("node_53"), SubResource("node_54"), SubResource("node_55"), SubResource("node_56"), SubResource("node_57"), SubResource("node_58"), SubResource("node_59"), SubResource("node_60"), SubResource("node_61"), SubResource("node_62"), SubResource("node_63"), SubResource("node_64"), SubResource("node_65"), SubResource("node_66"), SubResource("node_67"), SubResource("node_68"), SubResource("node_69"), SubResource("node_70"), SubResource("node_71"), SubResource("node_72"), SubResource("node_73"), SubResource("node_74"), SubResource("node_75"), SubResource("node_76"), SubResource("node_77"), SubResource("node_78"), SubResource("node_79"), SubResource("node_80"), SubResource("node_81"), SubResource("node_82"), SubResource("node_83"), SubResource("node_84"), SubResource("node_85"), SubResource("node_86"), SubResource("node_87"), SubResource("node_88"), SubResource("node_89"), SubResource("node_90"), SubResource("node_91"), SubResource("node_92"), SubResource("node_93"), SubResource("node_94"), SubResource("node_95"), SubResource("node_96"), SubResource("node_97"), SubResource("node_98"), SubResource("node_99"), SubResource("node_100"), SubResource("node_101"), SubResource("node_102"), SubResource("node_103"), SubResource("node_104"), SubResource("node_105"), SubResource("node_106"), SubResource("node_107"), SubResource("node_108"), SubResource("node_109"), SubResource("node_110"), SubResource("node_111"), SubResource("node_112"), SubResource("node_113"), SubResource("node_114"), SubResource("node_115"), SubResource("node_116"), SubResource("node_117"), SubResource("node_118"), SubResource("node_119"), SubResource("node_120"), SubResource("node_121"), SubResource("node_122"), SubResource("node_123"), SubResource("node_124"), SubResource("node_125"), SubResource("node_126"), SubResource("node_127"), SubResource("node_128"), SubResource("node_129"), SubResource("node_130"), SubResource("node_131"), SubResource("node_132"), SubResource("node_133"), SubResource("node_134"), SubResource("node_135"), SubResource("node_136"), SubResource("node_137"), SubResource("node_138"), SubResource("node_139"), SubResource("node_140"), SubResource("node_141"), SubResource("node_142"), SubResource("node_143"), SubResource("node_144"), SubResource("node_145"), SubResource("node_146"), SubResource("node_147"), SubResource("node_148"), SubResource("node_149"), SubResource("node_150"), SubResource("node_151"), SubResource("node_152"), SubResource("node_153"), SubResource("node_154"), SubResource("node_155"), SubResource("node_156"), SubResource("node_157"), SubResource("node_158"), SubResource("node_159"), SubResource("node_160"), SubResource("node_161"), SubResource("node_162"), SubResource("node_163"), SubResource("node_164"), SubResource("node_165"), SubResource("node_166"), SubResource("node_167"), SubResource("node_168"), SubResource("node_169"), SubResource("node_170"), SubResource("node_171"), SubResource("node_172"), SubResource("node_173"), SubResource("node_174"), SubResource("node_175"), SubResource("node_176"), SubResource("node_177"), SubResource("node_178"), SubResource("node_179"), SubResource("node_180"), SubResource("node_181"), SubResource("node_182"), SubResource("node_183"), SubResource("node_184"), SubResource("node_185"), SubResource("node_186"), SubResource("node_187"), SubResource("node_188"), SubResource("node_189"), SubResource("node_190"), SubResource("node_191"), SubResource("node_192"), SubResource("node_193"), SubResource("node_194"), SubResource("node_195"), SubResource("node_196"), SubResource("node_197"), SubResource("node_198"), SubResource("node_199"), SubResource("node_200"), SubResource("node_201"), SubResource("node_202"), SubResource("node_203"), SubResource("node_204"), SubResource("node_205"), SubResource("node_206"), SubResource("node_207"), SubResource("node_208"), SubResource("node_209"), SubResource("node_210"), SubResource("node_211"), SubResource("node_212"), SubResource("node_213"), SubResource("node_214"), SubResource("node_215"), SubResource("node_216"), SubResource("node_217"), SubResource("node_218"), SubResource("node_219"), SubResource("node_220"), SubResource("node_221"), SubResource("node_222"), SubResource("node_223"), SubResource("node_224"), SubResource("node_225"), SubResource("node_226"), SubResource("node_227"), SubResource("node_228"), SubResource("node_229"), SubResource("node_230"), SubResource("node_231"), SubResource("node_232"), SubResource("node_233"), SubResource("node_234"), SubResource("node_235"), SubResource("node_236"), SubResource("node_237"), SubResource("node_238"), SubResource("node_239"), SubResource("node_240"), SubResource("node_241"), SubResource("node_242"), SubResource("node_243"), SubResource("node_244"), SubResource("node_245"), SubResource("node_246"), SubResource("node_247"), SubResource("node_248"), SubResource("node_249"), SubResource("node_250"), SubResource("node_251"), SubResource("node_252"), SubResource("node_253"), SubResource("node_254"), SubResource("node_255"), SubResource("node_256"), SubResource("node_257"), SubResource("node_258"), SubResource("node_259"), SubResource("node_260"), SubResource("node_261"), SubResource("node_262"), SubResource("node_263"), SubResource("node_264"), SubResource("node_265"), SubResource("node_266"), SubResource("node_267"), SubResource("node_268"), SubResource("node_269"), SubResource("node_270"), SubResource("node_271"), SubResource("node_272"), SubResource("node_273"), SubResource("node_274"), SubResource("node_275"), SubResource("node_276"), SubResource("node_277"), SubResource("node_278"), SubResource("node_279"), SubResource("node_280"), SubResource("node_281"), SubResource("node_282"), SubResource("node_283"), SubResource("node_284"), SubResource("node_285"), SubResource("node_286"), SubResource("node_287"), SubResource("node_288"), SubResource("node_289"), SubResource("node_290"), SubResource("node_291"), SubResource("node_292"), SubResource("node_293"), SubResource("node_294"), SubResource("node_295"), SubResource("node_296")])
+default_occurrence = "course_landing"
+default_ending = "end"
+occurrences = Array[String](["course_landing", "course_landing_first_to_hear", "course_landing_last_advice", "archive_lazarus", "first_ruin_signal", "meet_bolo", "bolo_before_moon", "bolo_at_toppled_stones", "bolo_surface_invitation", "bolo_lunar_signal", "bolo_lunar_signal_surveyed", "meet_burkai_quiet", "meet_burkai_loud", "mission_after_reveal_pending", "mission_after_reveal_pending_compare", "mission_after_reveal_surface", "mission_after_reveal_surface_compare", "mission_after_reveal_gas", "mission_after_reveal_gas_compare", "expedition_briefing_raw", "expedition_briefing_moon", "expedition_briefing_raw_crew", "expedition_briefing_moon_crew", "expedition_briefing_raw_receiver", "expedition_briefing_moon_receiver", "planetary_arrival_raw", "planetary_arrival_moon", "personal.mother_superior.50", "personal.mother_superior.250", "personal.mother_superior.500", "personal.high_father.50", "personal.high_father.250", "personal.high_father.500", "personal.bolo.50", "personal.bolo.250", "personal.bolo.500", "personal.burkai.50", "personal.burkai.250", "personal.burkai.500", "personal.mother_superior.100", "personal.mother_superior.150", "personal.mother_superior.200", "personal.mother_superior.300", "personal.mother_superior.350", "personal.mother_superior.400", "personal.mother_superior.450", "personal.high_father.100", "personal.high_father.150", "personal.high_father.200", "personal.high_father.300", "personal.high_father.350", "personal.high_father.400", "personal.high_father.450", "personal.bolo.100", "personal.bolo.150", "personal.bolo.200", "personal.bolo.300", "personal.bolo.350", "personal.bolo.400", "personal.bolo.450", "personal.burkai.100", "personal.burkai.150", "personal.burkai.200", "personal.burkai.300", "personal.burkai.350", "personal.burkai.400", "personal.burkai.450"])
+endings = Array[String](["accepted", "answer_record", "ask_children", "ask_first_report", "ask_her_name", "ask_own_record", "ask_shadow", "ask_shelf", "ask_signal", "ask_signal_limits", "ask_signed_copy", "ask_today", "ask_tree", "ask_wrong_mark", "check_origin", "check_recorder", "clip_history", "compare_pause", "copied_here", "crew_first", "crew_list", "crew_manifest", "crew_protocol", "end", "heard_here", "hold_channel", "inspect_steps", "keep_paths", "keep_raw_trace", "later", "leave_record", "listen_again", "listen_quiet", "missing_route", "read_gaps", "read_totals", "receiver_first", "remember_pause", "remember_people", "return_route", "sit_and_listen", "stay_window", "survey_land", "teach_review", "trace_bearing", "trace_location", "watch_lights", "watch_path", "watch_sky"])
+talkers = Array[String](["High Father", "Mother Superior", "I-330 Archive", "Unknown Woman", "Bolo", "Burkai", "I-330 Flight Control", "Unknown Voice"])

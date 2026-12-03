@@ -692,6 +692,10 @@ func _show_excavation_tip() -> void:
 	if _hover_site.is_empty():
 		return
 	var site: ExcavationSiteDef = _hover_site["site"]
+	if ColonyTutorial.is_simulation():
+		TooltipManager.show_tip(site.display_name, Narrative.ui("dig.course_preview"))
+		TooltipManager.set_title_icon("explore")
+		return
 	var body: String
 	match Excavations.stage(site):
 		Excavations.Stage.IDLE:

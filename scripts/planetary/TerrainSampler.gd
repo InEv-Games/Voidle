@@ -116,6 +116,8 @@ static func _rocky_terrain(h: float, lat: float) -> Terrain:
 	return Terrain.MOUNTAINS
 
 static func _height(data: PlanetData, lon: float, lat: float) -> float:
+	if TutorialSites.is_course_world(data) and TerrainMap.has_map(data.seed):
+		return TerrainMap.value(data.seed, lon, lat) - data.sea_level
 	return PlanetNoise.height_class(lon, lat, data.seed, data.sea_level,
 		data.terrain_roughness, data.continent_scale)
 

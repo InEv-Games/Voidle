@@ -896,7 +896,7 @@ func _start_tut_node_pulse(node: Control) -> void:
 	if ColonyTutorial.is_simulation():
 		_tut_highlight_node = node
 	node.modulate = Color.WHITE
-	_tut_node_tween = create_tween().set_loops()
+	_tut_node_tween = get_tree().create_tween().bind_node(node).set_loops()
 	_tut_node_tween.tween_property(node, "modulate", Color(2.2, 2.0, 1.6, 1.0), 0.50)
 	_tut_node_tween.tween_property(node, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.50)
 
@@ -906,7 +906,7 @@ func _start_tut_panel_pulse(node: Control) -> void:
 		return
 	_tut_panel_node = node
 	node.modulate = Color.WHITE
-	_tut_panel_tween = create_tween().set_loops()
+	_tut_panel_tween = get_tree().create_tween().bind_node(node).set_loops()
 	_tut_panel_tween.tween_property(node, "modulate", Color(2.2, 2.0, 1.6, 1.0), 0.50)
 	_tut_panel_tween.tween_property(node, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.50)
 
@@ -3051,9 +3051,24 @@ func _maybe_require_first_city(from_button := false) -> void:
 			_reveal_panel()
 			_build_planet_overview(current_data)
 		return
-	if GameState.story_flags.has(ColonyTutorial.STARTER_PENDING) and not Narrative.has_played("opening_arrival"):
-		Narrative.play("opening_arrival", {"on_done": func(_exit: String) -> void: _maybe_require_first_city.call_deferred()})
-		return
+	if GameState.story_flags.has(ColonyTutorial.STARTER_PENDING):
+		var from_course := GameState.story_flags.has(ColonyTutorial.GRADUATED)
+		var opening := "course_landing" if from_course else "opening_arrival"
+		if not Narrative.has_played(opening):
+			if Narrative.is_pending(opening):
+				return
+			var options := {"on_done": func(_exit: String) -> void:
+				GameState.save()
+				_maybe_require_first_city.call_deferred()}
+			if from_course:
+				var reply := String(GameState.story_flags.get("course:lore:graduation", ""))
+				if reply in ["first_to_hear", "last_advice"]:
+					options["entry"] = opening + "_" + reply
+				options["tokens"] = {"world": current_data.planet_name}
+				if Narrative.play_colony_story(opening, options):
+					return
+			elif Narrative.play(opening, options):
+				return
 	# the opening comes first: the story, the advisor, the handover (playtest 07.11 J)
 	if GameState.onboarding_stage != "done" and not GameState.showcase_mode:
 		# the panel stays shut through the story; it opens once the City stands
@@ -3160,7 +3175,7 @@ func _refresh_colony_course() -> void:
 var _course_cam_step := ""
 var _course_cam_dir := Vector2.ZERO
 var _course_cam_moved := 0.0
-var _course_zoom_pass := 0
+var _course_zoomed_in := false
 class CourseShade extends Control:
 	var opening := Rect2()
 	var blocks := false
@@ -3314,7 +3329,7 @@ func _tick_course_camera() -> void:
 		_course_cam_step = step
 		_course_cam_dir = dir
 		_course_cam_moved = 0.0
-		_course_zoom_pass = 0
+		_course_zoomed_in = false
 		if step == "zoom":
 			_frame_zoom(ZOOM_MIN)
 	if step == "turn":
@@ -3325,11 +3340,9 @@ func _tick_course_camera() -> void:
 			ColonyTutorial.note("turn")
 	else:
 		var near := minf(pow(ZOOM_STEP, 4.0) * ZOOM_MIN, _zoom_max())
-		if _course_zoom_pass == 0 and _zoom_target >= near - 0.01:
-			_course_zoom_pass = 1
-		elif _course_zoom_pass == 1 and _zoom_target <= ZOOM_MIN + 0.01:
-			_course_zoom_pass = 2
-		elif _course_zoom_pass == 2 and _zoom >= near * 0.98 and _zoom_target >= near - 0.01:
+		if not _course_zoomed_in and _zoom >= near * 0.98 and _zoom_target >= near - 0.01:
+			_course_zoomed_in = true
+		elif _course_zoomed_in and _zoom <= ZOOM_MIN + 0.01 and _zoom_target <= ZOOM_MIN + 0.01:
 			ColonyTutorial.note("zoom")
 
 ## Closes the planet panel: at once (`snap`, nothing on screen yet) or sliding.
@@ -5125,7 +5138,11 @@ func _focus_course_excavation() -> bool:
 			_course_excavation_focused = true
 			_focus_on_site(rad_to_deg(float(site["lon"])), rad_to_deg(float(site["lat"])), 0.6)
 			return false
-	return true
+	return false
+
+func _aim_course_excavation() -> void:
+	if CursorManager.keys_mode and not _world_cursor_active:
+		_set_world_cursor(true)
 
 func _course_excavation_rect() -> Rect2:
 	var site_position: Vector2 = poi_layer.course_excavation_position(ColonyTutorial.FIRST_DIG)
@@ -5133,6 +5150,8 @@ func _course_excavation_rect() -> Rect2:
 
 func _on_excavation_clicked(id: String) -> void:
 	if ColonyTutorial.is_simulation():
+		if id == ColonyTutorial.FIRST_DIG and not Narrative.is_busy():
+			ColonyTutorial.note("excavation_intro")
 		return
 	StoryDialog.open(self, id)
 
@@ -5190,8 +5209,7 @@ func _update_aspect() -> void:
 	# glued to the container explicitly rather than trusting hidden-layout updates.
 	var cont := planet_renderer.get_parent() as Control
 	if cont != null and (planet_renderer.position != Vector2.ZERO or planet_renderer.size != cont.size):
-		planet_renderer.position = Vector2.ZERO
-		planet_renderer.size = cont.size
+		planet_renderer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var s := planet_renderer.size
 	if s.y <= 0.0:
 		return
@@ -6091,7 +6109,9 @@ func _rebuild_lens_bar() -> void:
 	_place_lens_bar()
 	if ColonyTutorial.is_simulation():
 		var step := ColonyTutorial.step()
-		var saved_lens := String(ColonyTutorial.LENSES.get(step, "")) if ColonyTutorial.lens_selected() else ""
+		var saved_lens := ""
+		if ColonyTutorial.lens_selected() and ColonyTutorial.host(current_data, step) == null:
+			saved_lens = String(ColonyTutorial.LENSES[step])
 		if step == "wind_lens_close" and not ColonyTutorial._noted(step):
 			saved_lens = "energy"
 		if not saved_lens.is_empty() and _role != saved_lens:
@@ -6869,6 +6889,9 @@ func _is_over_planet_area(global_pos: Vector2) -> bool:
 		or not hovered.get_global_rect().has_point(global_pos)
 
 func _can_hover_excavation(at: Vector2) -> bool:
+	if ColonyTutorial.is_simulation() and (ColonyTutorial.step() != "excavation_intro" \
+			or not ColonyTutorial.acknowledged() or ColonyTutorial._noted("excavation_intro")):
+		return false
 	return not _switching_body and not SkillTreeView.is_open and not TradePanel.covers(at) \
 		and not StoryDialog.is_open(get_tree()) and not Narrative.is_busy() \
 		and _is_over_planet_area(at)
@@ -7104,7 +7127,7 @@ func _begin_district_placement(def: DistrictDef, parent: POIData = null) -> void
 	else:
 		_suggest_guide_site(def, parent)
 	_show_place_hint(def)
-	# show where this district type thrives; the lens the player had comes back after
+	# Show where this district type thrives and remember the lens for cancellation.
 	var lens := _placement_lens(def)
 	if lens != "" and GameState.is_scanned(current_data.seed) and _role != lens:
 		_role_before_place = _role
@@ -7150,10 +7173,12 @@ static func _placement_lens(def: DistrictDef) -> String:
 ## Lens active before placement switched it, or "-" when placement didn't.
 var _role_before_place := "-"
 
-func _end_district_placement() -> void:
+func _end_district_placement(placed := false) -> void:
 	_hover_cell = ""   # the next placing draws its card at once
 	_road_cache.clear()   # roads change once something is placed
-	if ColonyTutorial.is_simulation() and _placing_def != null:
+	var close_lens := _placing_def != null and (ColonyTutorial.is_simulation() \
+		or (placed and not _role.is_empty() and _role == _placement_lens(_placing_def)))
+	if close_lens:
 		_set_role("")
 		_role_before_place = "-"
 	elif _role_before_place != "-":
@@ -8028,7 +8053,7 @@ func _try_place_district(global_pos: Vector2) -> void:
 		_prompt_city_name(def, site, cost)
 		return
 	Economy.pay(full)
-	_end_district_placement()
+	_end_district_placement(true)
 	_spawn_district(current_data, def.suggest_name(current_data, parent_label), def, site, parent_label)
 
 ## Modal "Name your city" box; founding happens on confirm.
@@ -9333,8 +9358,6 @@ func _on_district_clicked(index: int, _data: Dictionary) -> void:
 		ColonyTutorial.note_city_panel()
 		ColonyTutorial.note("city_marker")
 		ColonyTutorial.note("city_need")
-		if ColonyTutorial.is_simulation() and ColonyTutorial.lens_selected():
-			_set_role(String(ColonyTutorial.LENSES[ColonyTutorial.step()]))
 		_build_city_panel(poi, current_data)
 		if ColonyTutorial.is_simulation():
 			_rebuild_lens_bar()
@@ -9828,8 +9851,6 @@ func _on_building_constructed(planet_seed: int, key: String, _building_id: Strin
 		match _building_id:
 			"survey_office", "archaeology_bureau":
 				_refresh_colony_course.call_deferred()
-			"communications_station":
-				NewsFeed.post_story("first_surface_transmission")
 			"government_building":
 				_choose_tutorial_advisor.call_deferred()
 

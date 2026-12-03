@@ -194,8 +194,9 @@ func _track_stock(id: String) -> void:
 		tw.tween_interval(0.3)   # the "+x" shows first, then the value counts up
 		tw.tween_method(func(v: float) -> void:
 			_shown[id] = v
-			if is_instance_valid(lbl):
-				_set_value(lbl, _stock_text(id, v)),
+			var current_label: Label = _res_lbls.get(id)
+			if is_instance_valid(current_label):
+				_set_value(current_label, _stock_text(id, v)),
 			float(_shown[id]), actual, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	elif actual < target - 0.0001:
 		var tw2: Tween = _gain_tw.get(id)

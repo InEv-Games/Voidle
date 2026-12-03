@@ -4,12 +4,14 @@ extends RefCounted
 # New colonies use this course. The old Guide still reads older saves.
 const FLAG := "colony_tutorial"
 const SIMULATION := "course:simulation"
+const GRADUATED := "course:graduated"
 const STARTER_PENDING := "colony:starter_pending"
 const STARTER_ADVISOR := "colony:starter_advisor"
 const START_RULES := "colony_start_rules"
 const PLACEMENT_ASSIST := "course:placement_assist"
 const BUILD_TARIFF_FLAG := "course:shared_building_tariff"
 const STEP_ID := "course:step_id"
+const LORE_GRAPH: VSMData = preload("res://resources/stories/i330_tutorial.tres")
 const LEGACY_ENERGY_INDEX := 20
 const FIRST_DIG := "vesyn_toppled_stones"
 const FERRITE_SALE := 50.0
@@ -230,7 +232,7 @@ static func _district_briefing_lines(id: String, part: String) -> Array:
 	var branch := "assisted" if placement_assisted() else "unassisted"
 	if id == "commercial" and part == "lens":
 		branch = "commercial"
-	return Narrative.scene_lines("simulation_district_" + part, [branch], tokens)
+	return _course_lines("simulation_district_" + part, [branch], tokens)
 
 static func brief_district_placement(place: Callable) -> void:
 	var id := step()
@@ -568,11 +570,11 @@ static func tick(view: Node) -> void:
 	var pp := GameState.get_planet(pd.seed)
 	var id := step()
 	var building := _building_for_step(pd, id)
-	if is_simulation() and id == "excavation_intro" and not acknowledged() \
+	if is_simulation() and id == "excavation_intro" and not _noted(id) \
 			and not bool(view.call("_focus_course_excavation")):
 		return
 	if id == "turn" and not acknowledged() and not is_simulation() and not Narrative.has_played("opening_arrival"):
-		var opening := Narrative.scene_lines("opening_arrival")
+		var opening: Array = Narrative.scene_lines("opening_arrival")
 		if not opening.is_empty():
 			Narrative.play("opening_arrival", {"id": "opening_arrival", "lines": opening, "pause": false})
 			return
@@ -602,8 +604,6 @@ static func tick(view: Node) -> void:
 		if already_built or _done(pd, pp, id):
 			if not is_simulation() and id == "mining" and SkillTreeView.is_open:
 				return
-			if id == "comms":
-				NewsFeed.post_story("first_surface_transmission")
 			if id == "bolo":
 				for event: String in ["city_founded", "building_completed", "research_completed", "excavation_ready"]:
 					GameState.story_flags["bark:" + event] = true
@@ -633,7 +633,7 @@ static func tick(view: Node) -> void:
 		lines = [["", id.replace("_", " ").capitalize()]]
 	var short := _missing(_cost(pd, pp, id))
 	if not is_simulation() and not short.is_empty():
-		var supplies := Narrative.scene_lines("tutorial_supplies", [_supply_branch(id)])
+		var supplies := _course_lines("tutorial_supplies", [_supply_branch(id)])
 		if not supplies.is_empty():
 			supplies[0][1] += "\n" + Narrative.amounts_text(short)
 			lines.append_array(supplies)
@@ -670,10 +670,12 @@ static func _advance_simulation(view: Node, pd: PlanetData, pp: PlanetProgress, 
 	if id in ["capital_need", "city_need", "residential_need", "remove_need", "energy_need", "city_marker", "capital_marker"] \
 			and not bool(view.call("_course_panel_read", id)):
 		return
+	if _play_course_story(id):
+		return
 	var next_id: String = SIM_STEPS[index() + 1]
 	if next_id == "wind_lens_open" and _grid_building(pd) != "wind_turbine":
 		next_id = "turbine"
-	var lines := [] if id in ["city", "factory"] else Narrative.scene_lines("tutorial_done_" + id)
+	var lines := _simulation_result_lines(pd, pp, id)
 	var gives_instruction := lines.is_empty() and not _missing(_cost(pd, pp, next_id)).is_empty()
 	if gives_instruction:
 		lines = _dialogue_lines(pd, pp, next_id)
@@ -693,24 +695,64 @@ static func _advance_simulation(view: Node, pd: PlanetData, pp: PlanetProgress, 
 		"continue_reward": func() -> Dictionary: return _missing(_cost(pd, pp, next_id)),
 		"on_done": advance})
 
+static func _simulation_result_lines(pd: PlanetData, pp: PlanetProgress, id: String) -> Array:
+	if id in ["city", "factory"]:
+		return []
+	if id == "advisor":
+		return Narrative.scene_lines("advisor_appointment", [GameState.active_advisor])
+	var branches: Array = []
+	var tokens := {}
+	match id:
+		"solar", "solar_fill", "turbine":
+			var power := ProductionManager.get_global_energy_split()
+			branches.append(_grid_branch(power))
+			tokens["energy_margin"] = Economy.fmt(absf(power.x - power.y))
+		"housing_fill":
+			var free_workers := Economy.free_population(pd, pp)
+			branches.append("housing_short" if free_workers < 0 else "housing_covered")
+			tokens["worker_gap"] = Economy.fmt(absf(free_workers))
+	return _course_lines("tutorial_done_" + id, branches, tokens)
+
+static func _grid_branch(power: Vector2) -> String:
+	return "grid_deficit" if power.y > power.x + 0.001 else "grid_covered"
+
+static func _play_course_story(step_id: String) -> bool:
+	if not LORE_GRAPH.occurrences.has(step_id):
+		return false
+	var scene_id := "course:lore:" + step_id
+	if Narrative.has_played(scene_id):
+		return false
+	if Narrative.is_pending(scene_id):
+		return true
+	return Narrative.play(scene_id, {"graph": LORE_GRAPH, "entry": step_id, "advisor": _course_advisor(),
+		"on_done": func(ending: String) -> void:
+			GameState.story_flags[scene_id] = ending
+			GameState.save()})
+
+static func _course_advisor() -> String:
+	var advisor := GameState.active_advisor
+	return advisor if reached("advisor") and advisor in AdvisorChoice.IDS else ""
+
+static func _course_lines(scene: String, branches: Array = [], tokens: Dictionary = {}) -> Array:
+	return Narrative.scene_lines(scene, branches, tokens, "", _course_advisor())
+
 static func _dialogue_lines(pd: PlanetData, pp: PlanetProgress, id: String) -> Array:
 	var branches: Array = []
 	var tokens := {}
 	match id:
 		"turn", "zoom", "survey", "capital_2", "city_2", "energy_2", "trade", "factory", "city", "mining", "buy", "bureau":
 			if is_simulation():
-				var simulation_lines := Narrative.scene_lines("simulation_" + id)
+				var simulation_lines := _course_lines("simulation_" + id)
 				if not simulation_lines.is_empty():
 					return simulation_lines
 			if id == "city":
 				branches.append("assisted" if placement_assisted() else "unassisted")
 		"inbox", "bolo":
 			branches.append("mother_superior" if GameState.active_advisor == "mother_superior" else "high_father")
-		"housing_fill":
+		"housing_fill", "market_pop_read":
 			branches.append("housing_short" if Economy.free_population(pd, pp) < 0 else "housing_covered")
 		"energy", "solar_fill":
-			var power := ProductionManager.get_global_energy_split()
-			branches.append("grid_deficit" if power.y > power.x + 0.001 else "grid_covered")
+			branches.append(_grid_branch(ProductionManager.get_global_energy_split()))
 		"wind", "turbine":
 			branches.append(_grid_building(pd))
 		"overflow":
@@ -721,24 +763,24 @@ static func _dialogue_lines(pd: PlanetData, pp: PlanetProgress, id: String) -> A
 		"sell":
 			tokens["ferrite_sale"] = Economy.fmt(ferrite_sale())
 			if is_simulation():
-				return Narrative.scene_lines("simulation_sell", [], tokens)
+				return _course_lines("simulation_sell", [], tokens)
 	if id == "buy" and Trade.room("goods") < 1.0:
 		branches.append("goods_full")
 	if is_simulation() and id == "first_goods":
-		return Narrative.scene_lines("simulation_first_goods", [], tokens)
+		var batch := "batch_ready" if Trade.stock("goods") >= 1.0 else "batch_pending"
+		return _course_lines("simulation_first_goods", [batch], tokens)
 	if is_simulation() and id == "wind":
-		var power := ProductionManager.get_global_energy_split()
-		var grid := "grid_deficit" if power.y > power.x + 0.001 else "grid_covered"
-		var wind_lines := Narrative.scene_lines("simulation_grid_revisit", [grid])
-		wind_lines.append_array(Narrative.scene_lines("tutorial_wind", branches))
+		var grid := _grid_branch(ProductionManager.get_global_energy_split())
+		var wind_lines := _course_lines("simulation_grid_revisit", [grid])
+		wind_lines.append_array(_course_lines("tutorial_wind", branches))
 		return wind_lines
 	if is_simulation() and LENSES.has(id):
-		var simulation_lines := Narrative.scene_lines("simulation_" + id, branches)
+		var simulation_lines := _course_lines("simulation_" + id, branches)
 		if not simulation_lines.is_empty():
 			return simulation_lines
-	var lines := Narrative.scene_lines("tutorial_" + id, branches, tokens)
+	var lines := _course_lines("tutorial_" + id, branches, tokens)
 	if is_simulation() and id == "housing_fill":
-		var intro := Narrative.scene_lines("tutorial_inbox", [GameState.active_advisor])
+		var intro: Array = Narrative.scene_lines("tutorial_inbox", [GameState.active_advisor])
 		intro.append_array(lines)
 		return intro
 	return lines
@@ -761,7 +803,7 @@ static func _play_completion_line(id: String) -> void:
 		"bolo":
 			scene = "tutorial_bolo_handover"
 	if not scene.is_empty():
-		var lines := Narrative.scene_lines(scene, branches)
+		var lines := _course_lines(scene, branches)
 		if not lines.is_empty():
 			Narrative.play(scene, {"id": "course:completed:" + id, "lines": lines})
 
@@ -802,7 +844,8 @@ static func _open_action(view: Node, id: String) -> void:
 		"scan": view.call("_open_course_scan")
 		"cradle": view.call("_open_course_cradle")
 		"city": view.call("_maybe_require_first_city")
-		"excavation_intro", "graduation": note(id)
+		"excavation_intro": view.call("_aim_course_excavation")
+		"graduation": note(id)
 		"manual": view.call("_open_course_manual")
 		"advisor":
 			if not is_simulation():

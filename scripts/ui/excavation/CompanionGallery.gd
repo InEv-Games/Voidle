@@ -252,9 +252,7 @@ func _hear_personal_scene() -> void:
 	var advisor := CompanionDef.find(_picked)
 	if id.is_empty() or advisor == null:
 		return
-	var line := Narrative.csv_text(Narrative.SCENES_CSV, id)
-	if line.is_empty() or not Narrative.play("personal", {"id": id, "now": true,
-		"lines": [[advisor.display_name, line]], "on_done": func(_exit: String) -> void: GameState.save()}):
+	if not Narrative.play_colony_story(id, {"now": true, "advisor": ""}):
 		return
 	AudioManager.play("click")
 	on_closed = Callable()

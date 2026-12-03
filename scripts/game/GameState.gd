@@ -740,11 +740,25 @@ func finish_tutorial_simulation() -> void:
 	var view := get_tree().current_scene
 	if is_instance_valid(view):
 		view.set_process(false)
+	var advisor := active_advisor
+	var course_log := narrative_log.duplicate(true)
+	var course_choices := {}
+	for id: String in story_flags:
+		if id.begins_with("course:lore:"):
+			course_choices[id] = story_flags[id]
 	pending_setup = (story_flags[ColonyTutorial.SIMULATION] as Dictionary).duplicate(true)
 	pending_setup["play_tutorial"] = false
 	SettingsManager.tutorial_ever_done = true
 	SettingsManager.save_settings()
 	delete_save(false)
+	story_flags[ColonyTutorial.GRADUATED] = true
+	narrative_log = course_log
+	for id: String in course_choices:
+		story_flags[id] = course_choices[id]
+		completed_scenes[id] = true
+	if advisor in AdvisorChoice.IDS:
+		unlocked_advisors.assign(AdvisorChoice.IDS)
+		appoint_advisor(advisor)
 	save()
 	SceneTransition.go("res://scenes/planetary/PlanetaryView.tscn", get_home_planet(), true)
 
@@ -753,14 +767,15 @@ func complete_colony_starter(pp: PlanetProgress, city: POIData) -> void:
 			or not story_flags.has(ColonyTutorial.STARTER_PENDING):
 		return
 	story_flags.erase(ColonyTutorial.STARTER_PENDING)
-	story_flags[ColonyTutorial.STARTER_ADVISOR] = true
+	if active_advisor.is_empty():
+		story_flags[ColonyTutorial.STARTER_ADVISOR] = true
 	pp.district_levels[city.label] = 2
 	for id: String in ["survey_office", "communications_station", "government_building"]:
 		pp.buildings.append({"district_id": city.label, "building_id": id, "amount": 1,
 			"constructing": false, "uid": str(randi()), "paid": 0.0, "paid_mats": {}})
 	for id: String in ["start_production", "trade_access", "civilization_studies"]:
 		SkillTree.grant(id)
-	NewsFeed.post_story("first_surface_transmission")
+	NewsFeed.post_first_surface_transmission()
 	Economy.invalidate_caps()
 	save()
 

@@ -17,8 +17,6 @@ uniform float continent_scale   = 1.0;
 uniform float continentality    = 0.0;
 uniform int   mode              = 0;
 
-#include "res://shaders/tutorial_surface.gdshaderinc"
-
 vec3 hash3(vec3 p) {
 	float s = float(seed) * 0.001;
 	p = vec3(dot(p, vec3(127.1+s,311.7,74.7)),
@@ -54,6 +52,8 @@ float rocky_height(vec3 rn) {
 	}
 	return h;
 }
+
+#include "res://shaders/tutorial_surface.gdshaderinc"
 
 void fragment() {
 	float lon = UV.x * TAU;

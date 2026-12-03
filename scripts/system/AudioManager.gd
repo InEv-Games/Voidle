@@ -8,12 +8,12 @@ extends Node
 const LEGACY := {
 	"hover": &"ui/hover", "click": &"ui/click", "error": &"ui/denied",   # one "no" sound
 	"skill_buy": &"ui/skill_buy", "level_up": &"sfx/upgrade_start", "survey": &"sfx/scan",
-	"clink": &"ui/clink", "poi_hover": &"ui/poi_hover", "district_hover": &"ui/district_hover",
-	"poi_ping": &"ui/poi_ping", "poi_select": &"ui/poi_select", "cash": &"sfx/income",
-	"achievement": &"ui/achievement", "tick": &"ui/tick",
+	"clink": &"ui/clink", "poi_hover": &"ui/poi_hover", "district_hover": &"ui/hover",
+	"poi_ping": &"ui/hover", "poi_select": &"ui/click", "cash": &"sfx/income",
+	"achievement": &"ui/achievement", "tick": &"ui/blink",
 	"ui_click": &"ui/click",   # was silent before: no sound had this key
 	"denied": &"ui/denied",
-	"construct": &"sfx/construct", "rocket": &"sfx/rocket", "building_done": &"sfx/building_done",
+	"construct": &"sfx/upgrade_start", "rocket": &"sfx/rocket", "building_done": &"sfx/construction_done",
 	"terrain_earth": &"sfx/terrain_earth", "terrain_water": &"sfx/terrain_water",
 	"terrain_sand": &"sfx/terrain_sand", "terrain_ice": &"sfx/terrain_ice",
 	"terrain_fire": &"sfx/terrain_fire", "terrain_dust": &"sfx/terrain_dust",

@@ -26,6 +26,8 @@ const SEPARATOR := "     //     "
 const BUILD_BATCH_SEC := 6.0
 ## Most events kept waiting (older ones drop).
 const MAX_QUEUE := 12
+const FIRST_TRANSMISSION := "first_surface_transmission"
+const FIRST_TRANSMISSION_FLAG := "news:" + FIRST_TRANSMISSION
 
 
 ## Waiting items: { text, kind, title, detail, loc } — `detail` (important
@@ -95,6 +97,14 @@ func post_story(event_id: String, tokens: Dictionary = {}, detail := "", title :
 		headline if title.is_empty() else title, loc)
 	return true
 
+func post_first_surface_transmission() -> void:
+	if GameState.story_flags.has(FIRST_TRANSMISSION_FLAG) or not post_story(FIRST_TRANSMISSION):
+		return
+	GameState.story_flags[FIRST_TRANSMISSION_FLAG] = true
+	var transmission: Dictionary = _queue.pop_back()
+	_queue.push_front(transmission)
+	_fade_in_sec = 0.0
+
 func post_planet_level(planet_seed: int, level: int) -> void:
 	var pd := GameState.get_planet_data(planet_seed)
 	var pname := pd.planet_name if pd else Narrative.ui("world.new")
@@ -118,6 +128,9 @@ func _connect_sources() -> void:
 			post_story("district_founded", {"district": def.display_name, "world": pd.planet_name},
 				def.description, def.display_name, false, {"seed": seed_val, "label": newest}))
 	ProductionManager.building_constructed.connect(func(seed_val: int, key: String, bid: String) -> void:
+		if bid == "communications_station" and seed_val == GameState.home_planet_seed \
+				and ColonyTutorial.uses_start_rules():
+			post_first_surface_transmission()
 		var k := "%d|%s" % [seed_val, bid]
 		_build_batch[k] = int(_build_batch.get(k, 0)) + 1
 		var parts := key.split(":")   # "seed:district:uid"
@@ -336,8 +349,9 @@ func _process(delta: float) -> void:
 		_batch_left -= delta
 		if _batch_left <= 0.0:
 			_flush_build_batch()
-	var on := HUDManager.visible and GameState.home_planet_seed >= 0 and not get_tree().paused \
-		and ColonyTutorial.reached("energy") and ColonyTutorial.facility_ready("communications_station")
+	var on := HUDManager.visible and GameState.home_planet_seed >= 0 \
+		and (not get_tree().paused or Narrative.is_main_scene()) \
+		and ColonyTutorial.facility_ready("communications_station")
 	if not on:
 		browsing = false
 		_kb_label = null
@@ -349,11 +363,14 @@ func _process(delta: float) -> void:
 			if n is CanvasItem:
 				(n as CanvasItem).visible = false
 		return
+	if browsing and Narrative.owns_keys():
+		_set_browsing(false, false)
 	_ensure_bar()
 	_bar.visible = true
 	if _fade_in_sec > 0.0:
 		_bar.modulate.a = 0.0
-		_bar.create_tween().tween_property(_bar, "modulate:a", 1.0, _fade_in_sec) \
+		var fade := _bar.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		fade.tween_property(_bar, "modulate:a", 1.0, _fade_in_sec) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		_fade_in_sec = 0.0
 	_tick_ticker(delta)
@@ -378,7 +395,7 @@ func _process(delta: float) -> void:
 		gone.queue_free()
 	# keep the crawl full: the next item starts where the last one ends
 	var end := 0.0 if _labels.is_empty() else _labels[-1].position.x + _shown_width(_labels[-1])
-	if _labels.is_empty():
+	if _labels.is_empty() and _queue.is_empty():
 		end = width
 	var guard := 0
 	while end < width + 40.0 and guard < 4:
@@ -589,19 +606,20 @@ func start_browsing() -> void:
 	if _bar != null and is_instance_valid(_bar) and _bar.visible and not _labels.is_empty():
 		_set_browsing(true)
 
-func _set_browsing(on: bool) -> void:
-	if on == browsing:
+func _set_browsing(on: bool, play_sound := true) -> void:
+	if on == browsing or (on and Narrative.owns_keys()):
 		return
 	browsing = on
 	_kb_label = _first_shown() if on else null
 	if not on:
 		_clear_hover()
 		TooltipManager.set_focus_anchor(null)
-	AudioManager.play("click")
+	if play_sound:
+		AudioManager.play("click")
 
 ## While browsing, the crawl's keys come first (before the view's own).
 func _input(event: InputEvent) -> void:
-	if not browsing:
+	if not browsing or Narrative.owns_keys():
 		return
 	var jb := event as InputEventJoypadButton   # the pad: D-pad ← / →, A goes, B ends
 	if jb != null and jb.pressed:

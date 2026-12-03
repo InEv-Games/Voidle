@@ -103,6 +103,9 @@ log.personal,Personal conversation,Kişisel konuşma
 log.colony_event,Colony event,Koloni olayı
 dig.follow_tutorial,Follow the current tutorial step,Öğreticideki mevcut adımı tamamla
 dig.already_started,Already started,Kazı zaten başladı
+dig.course_preview,The survey crew spotted steps beneath a fallen slab. Select this marker when you are ready to leave the simulation.,Etüt ekibi devrilmiş bir taşın altında basamaklar gördü. Simülasyondan çıkmaya hazır olduğunda bu işareti seç.
+story.mission_after_reveal.title,After the Rim Echo,Kraterdeki Yankıdan Sonra
+story.mission_after_reveal.body,Talk through what the discovery means for the next expedition.,Bulgunun sıradaki sefer için ne anlama geldiğini konuş.
 new_game.civilization,CIVILIZATION TYPE,MEDENİYET TİPİ
 new_game.world,START WORLD,BAŞLANGIÇ DÜNYASI
 new_game.setup,COLONY SETUP,KOLONİ KURULUMU

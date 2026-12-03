@@ -1,0 +1,477 @@
+[gd_resource type="Resource" script_class="VSMData" format=3]
+
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_exit_link.gd" id="link"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_node_modifier.gd" id="modifier"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_entry_node_data.gd" id="entry"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_dialogue_node_data.gd" id="line"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_exit_node_data.gd" id="exit"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_talker_modifier.gd" id="talker"]
+[ext_resource type="Script" path="res://addons/VSM/data/vsm_data.gd" id="graph"]
+
+[sub_resource type="Resource" id="high_father"]
+script = ExtResource("talker")
+talker = "High Father"
+
+[sub_resource type="Resource" id="mother_superior"]
+script = ExtResource("talker")
+talker = "Mother Superior"
+
+[sub_resource type="Resource" id="link_1_2"]
+script = ExtResource("link")
+target_id = 2
+
+[sub_resource type="Resource" id="node_1"]
+script = ExtResource("entry")
+entry_name = "scan"
+exits = Array[ExtResource("link")]([SubResource("link_1_2")])
+id = 1
+graph_position = Vector2(80, 80)
+
+[sub_resource type="Resource" id="link_2_3"]
+script = ExtResource("link")
+label = "course.lore.scan.ask.destination"
+target_id = 3
+
+[sub_resource type="Resource" id="link_2_6"]
+script = ExtResource("link")
+label = "course.lore.scan.ask.course_change"
+target_id = 6
+
+[sub_resource type="Resource" id="node_2"]
+script = ExtResource("line")
+text = "course.lore.scan.intro.1"
+exits = Array[ExtResource("link")]([SubResource("link_2_3"), SubResource("link_2_6")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 2
+graph_position = Vector2(420, 80)
+
+[sub_resource type="Resource" id="link_3_4"]
+script = ExtResource("link")
+target_id = 4
+
+[sub_resource type="Resource" id="node_3"]
+script = ExtResource("line")
+text = "course.lore.scan.reply.destination.1"
+exits = Array[ExtResource("link")]([SubResource("link_3_4")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 3
+graph_position = Vector2(775, 80)
+
+[sub_resource type="Resource" id="link_4_5"]
+script = ExtResource("link")
+target_id = 5
+
+[sub_resource type="Resource" id="node_4"]
+script = ExtResource("line")
+text = "course.lore.scan.reply.destination.2"
+exits = Array[ExtResource("link")]([SubResource("link_4_5")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 4
+graph_position = Vector2(1130, 80)
+
+[sub_resource type="Resource" id="node_5"]
+script = ExtResource("exit")
+exit_name = "destination"
+id = 5
+graph_position = Vector2(1485, 80)
+
+[sub_resource type="Resource" id="link_6_7"]
+script = ExtResource("link")
+target_id = 7
+
+[sub_resource type="Resource" id="node_6"]
+script = ExtResource("line")
+text = "course.lore.scan.reply.course_change.1"
+exits = Array[ExtResource("link")]([SubResource("link_6_7")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 6
+graph_position = Vector2(775, 320)
+
+[sub_resource type="Resource" id="link_7_8"]
+script = ExtResource("link")
+target_id = 8
+
+[sub_resource type="Resource" id="node_7"]
+script = ExtResource("line")
+text = "course.lore.scan.reply.course_change.2"
+exits = Array[ExtResource("link")]([SubResource("link_7_8")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 7
+graph_position = Vector2(1130, 320)
+
+[sub_resource type="Resource" id="node_8"]
+script = ExtResource("exit")
+exit_name = "course_change"
+id = 8
+graph_position = Vector2(1485, 320)
+
+[sub_resource type="Resource" id="link_9_10"]
+script = ExtResource("link")
+target_id = 10
+
+[sub_resource type="Resource" id="node_9"]
+script = ExtResource("entry")
+entry_name = "comms"
+exits = Array[ExtResource("link")]([SubResource("link_9_10")])
+id = 9
+graph_position = Vector2(80, 740)
+
+[sub_resource type="Resource" id="link_10_11"]
+script = ExtResource("link")
+target_id = 11
+
+[sub_resource type="Resource" id="node_10"]
+script = ExtResource("line")
+text = "course.lore.comms.intro.1"
+exits = Array[ExtResource("link")]([SubResource("link_10_11")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 10
+graph_position = Vector2(420, 740)
+
+[sub_resource type="Resource" id="link_11_12"]
+script = ExtResource("link")
+label = "course.lore.comms.ask.last_call"
+target_id = 12
+
+[sub_resource type="Resource" id="link_11_14"]
+script = ExtResource("link")
+label = "course.lore.comms.ask.power_choice"
+target_id = 14
+
+[sub_resource type="Resource" id="node_11"]
+script = ExtResource("line")
+text = "course.lore.comms.intro.2"
+exits = Array[ExtResource("link")]([SubResource("link_11_12"), SubResource("link_11_14")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 11
+graph_position = Vector2(775, 740)
+
+[sub_resource type="Resource" id="link_12_13"]
+script = ExtResource("link")
+target_id = 13
+
+[sub_resource type="Resource" id="node_12"]
+script = ExtResource("line")
+text = "course.lore.comms.reply.last_call.1"
+exits = Array[ExtResource("link")]([SubResource("link_12_13")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 12
+graph_position = Vector2(1130, 740)
+
+[sub_resource type="Resource" id="node_13"]
+script = ExtResource("exit")
+exit_name = "last_call"
+id = 13
+graph_position = Vector2(1485, 740)
+
+[sub_resource type="Resource" id="link_14_15"]
+script = ExtResource("link")
+target_id = 15
+
+[sub_resource type="Resource" id="node_14"]
+script = ExtResource("line")
+text = "course.lore.comms.reply.power_choice.1"
+exits = Array[ExtResource("link")]([SubResource("link_14_15")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 14
+graph_position = Vector2(1130, 980)
+
+[sub_resource type="Resource" id="node_15"]
+script = ExtResource("exit")
+exit_name = "power_choice"
+id = 15
+graph_position = Vector2(1485, 980)
+
+[sub_resource type="Resource" id="link_16_17"]
+script = ExtResource("link")
+target_id = 17
+
+[sub_resource type="Resource" id="node_16"]
+script = ExtResource("entry")
+entry_name = "solar"
+exits = Array[ExtResource("link")]([SubResource("link_16_17")])
+id = 16
+graph_position = Vector2(80, 1400)
+
+[sub_resource type="Resource" id="link_17_18"]
+script = ExtResource("link")
+target_id = 18
+
+[sub_resource type="Resource" id="node_17"]
+script = ExtResource("line")
+text = "course.lore.solar.intro.1"
+exits = Array[ExtResource("link")]([SubResource("link_17_18")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 17
+graph_position = Vector2(420, 1400)
+
+[sub_resource type="Resource" id="link_18_19"]
+script = ExtResource("link")
+label = "course.lore.solar.ask.school_friend"
+target_id = 19
+
+[sub_resource type="Resource" id="link_18_21"]
+script = ExtResource("link")
+label = "course.lore.solar.ask.school_model"
+target_id = 21
+
+[sub_resource type="Resource" id="node_18"]
+script = ExtResource("line")
+text = "course.lore.solar.intro.2"
+exits = Array[ExtResource("link")]([SubResource("link_18_19"), SubResource("link_18_21")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 18
+graph_position = Vector2(775, 1400)
+
+[sub_resource type="Resource" id="link_19_20"]
+script = ExtResource("link")
+target_id = 20
+
+[sub_resource type="Resource" id="node_19"]
+script = ExtResource("line")
+text = "course.lore.solar.reply.school_friend.1"
+exits = Array[ExtResource("link")]([SubResource("link_19_20")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 19
+graph_position = Vector2(1130, 1400)
+
+[sub_resource type="Resource" id="node_20"]
+script = ExtResource("exit")
+exit_name = "school_friend"
+id = 20
+graph_position = Vector2(1485, 1400)
+
+[sub_resource type="Resource" id="link_21_22"]
+script = ExtResource("link")
+target_id = 22
+
+[sub_resource type="Resource" id="node_21"]
+script = ExtResource("line")
+text = "course.lore.solar.reply.school_model.1"
+exits = Array[ExtResource("link")]([SubResource("link_21_22")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 21
+graph_position = Vector2(1130, 1640)
+
+[sub_resource type="Resource" id="node_22"]
+script = ExtResource("exit")
+exit_name = "school_model"
+id = 22
+graph_position = Vector2(1485, 1640)
+
+[sub_resource type="Resource" id="link_23_24"]
+script = ExtResource("link")
+target_id = 24
+
+[sub_resource type="Resource" id="node_23"]
+script = ExtResource("entry")
+entry_name = "government"
+exits = Array[ExtResource("link")]([SubResource("link_23_24")])
+id = 23
+graph_position = Vector2(80, 2060)
+
+[sub_resource type="Resource" id="link_24_25"]
+script = ExtResource("link")
+target_id = 25
+
+[sub_resource type="Resource" id="node_24"]
+script = ExtResource("line")
+text = "course.lore.government.intro.1"
+exits = Array[ExtResource("link")]([SubResource("link_24_25")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 24
+graph_position = Vector2(420, 2060)
+
+[sub_resource type="Resource" id="link_25_26"]
+script = ExtResource("link")
+label = "course.lore.government.ask.chosen"
+target_id = 26
+
+[sub_resource type="Resource" id="link_25_28"]
+script = ExtResource("link")
+label = "course.lore.government.ask.parents"
+target_id = 28
+
+[sub_resource type="Resource" id="node_25"]
+script = ExtResource("line")
+text = "course.lore.government.intro.2"
+exits = Array[ExtResource("link")]([SubResource("link_25_26"), SubResource("link_25_28")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 25
+graph_position = Vector2(775, 2060)
+
+[sub_resource type="Resource" id="link_26_27"]
+script = ExtResource("link")
+target_id = 27
+
+[sub_resource type="Resource" id="node_26"]
+script = ExtResource("line")
+text = "course.lore.government.reply.chosen.1"
+exits = Array[ExtResource("link")]([SubResource("link_26_27")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 26
+graph_position = Vector2(1130, 2060)
+
+[sub_resource type="Resource" id="node_27"]
+script = ExtResource("exit")
+exit_name = "chosen"
+id = 27
+graph_position = Vector2(1485, 2060)
+
+[sub_resource type="Resource" id="link_28_29"]
+script = ExtResource("link")
+target_id = 29
+
+[sub_resource type="Resource" id="node_28"]
+script = ExtResource("line")
+text = "course.lore.government.reply.parents.1"
+exits = Array[ExtResource("link")]([SubResource("link_28_29")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 28
+graph_position = Vector2(1130, 2300)
+
+[sub_resource type="Resource" id="node_29"]
+script = ExtResource("exit")
+exit_name = "parents"
+id = 29
+graph_position = Vector2(1485, 2300)
+
+[sub_resource type="Resource" id="link_30_31"]
+script = ExtResource("link")
+target_id = 31
+
+[sub_resource type="Resource" id="node_30"]
+script = ExtResource("entry")
+entry_name = "first_goods"
+exits = Array[ExtResource("link")]([SubResource("link_30_31")])
+id = 30
+graph_position = Vector2(80, 2720)
+
+[sub_resource type="Resource" id="link_31_32"]
+script = ExtResource("link")
+label = "course.lore.first_goods.ask.three_generations"
+target_id = 32
+
+[sub_resource type="Resource" id="link_31_34"]
+script = ExtResource("link")
+label = "course.lore.first_goods.ask.first_generation"
+target_id = 34
+
+[sub_resource type="Resource" id="node_31"]
+script = ExtResource("line")
+text = "course.lore.first_goods.intro.1"
+exits = Array[ExtResource("link")]([SubResource("link_31_32"), SubResource("link_31_34")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 31
+graph_position = Vector2(420, 2720)
+
+[sub_resource type="Resource" id="link_32_33"]
+script = ExtResource("link")
+target_id = 33
+
+[sub_resource type="Resource" id="node_32"]
+script = ExtResource("line")
+text = "course.lore.first_goods.reply.three_generations.1"
+exits = Array[ExtResource("link")]([SubResource("link_32_33")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 32
+graph_position = Vector2(775, 2720)
+
+[sub_resource type="Resource" id="node_33"]
+script = ExtResource("exit")
+exit_name = "three_generations"
+id = 33
+graph_position = Vector2(1130, 2720)
+
+[sub_resource type="Resource" id="link_34_35"]
+script = ExtResource("link")
+target_id = 35
+
+[sub_resource type="Resource" id="node_34"]
+script = ExtResource("line")
+text = "course.lore.first_goods.reply.first_generation.1"
+exits = Array[ExtResource("link")]([SubResource("link_34_35")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 34
+graph_position = Vector2(775, 2960)
+
+[sub_resource type="Resource" id="node_35"]
+script = ExtResource("exit")
+exit_name = "first_generation"
+id = 35
+graph_position = Vector2(1130, 2960)
+
+[sub_resource type="Resource" id="link_36_37"]
+script = ExtResource("link")
+target_id = 37
+
+[sub_resource type="Resource" id="node_36"]
+script = ExtResource("entry")
+entry_name = "graduation"
+exits = Array[ExtResource("link")]([SubResource("link_36_37")])
+id = 36
+graph_position = Vector2(80, 3380)
+
+[sub_resource type="Resource" id="link_37_38"]
+script = ExtResource("link")
+label = "course.lore.graduation.ask.first_to_hear"
+target_id = 38
+
+[sub_resource type="Resource" id="link_37_40"]
+script = ExtResource("link")
+label = "course.lore.graduation.ask.last_advice"
+target_id = 40
+
+[sub_resource type="Resource" id="node_37"]
+script = ExtResource("line")
+text = "course.lore.graduation.intro.1"
+exits = Array[ExtResource("link")]([SubResource("link_37_38"), SubResource("link_37_40")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 37
+graph_position = Vector2(420, 3380)
+
+[sub_resource type="Resource" id="link_38_39"]
+script = ExtResource("link")
+target_id = 39
+
+[sub_resource type="Resource" id="node_38"]
+script = ExtResource("line")
+text = "course.lore.graduation.reply.first_to_hear.1"
+exits = Array[ExtResource("link")]([SubResource("link_38_39")])
+modifiers = Array[ExtResource("modifier")]([SubResource("mother_superior")])
+id = 38
+graph_position = Vector2(775, 3380)
+
+[sub_resource type="Resource" id="node_39"]
+script = ExtResource("exit")
+exit_name = "first_to_hear"
+id = 39
+graph_position = Vector2(1130, 3380)
+
+[sub_resource type="Resource" id="link_40_41"]
+script = ExtResource("link")
+target_id = 41
+
+[sub_resource type="Resource" id="node_40"]
+script = ExtResource("line")
+text = "course.lore.graduation.reply.last_advice.1"
+exits = Array[ExtResource("link")]([SubResource("link_40_41")])
+modifiers = Array[ExtResource("modifier")]([SubResource("high_father")])
+id = 40
+graph_position = Vector2(775, 3620)
+
+[sub_resource type="Resource" id="node_41"]
+script = ExtResource("exit")
+exit_name = "last_advice"
+id = 41
+graph_position = Vector2(1130, 3620)
+
+[resource]
+script = ExtResource("graph")
+graph_name = "I-330 Tutorial"
+next_free_id = 42
+nodes = Array[ExtResource("node")]([SubResource("node_1"), SubResource("node_2"), SubResource("node_3"), SubResource("node_4"), SubResource("node_5"), SubResource("node_6"), SubResource("node_7"), SubResource("node_8"), SubResource("node_9"), SubResource("node_10"), SubResource("node_11"), SubResource("node_12"), SubResource("node_13"), SubResource("node_14"), SubResource("node_15"), SubResource("node_16"), SubResource("node_17"), SubResource("node_18"), SubResource("node_19"), SubResource("node_20"), SubResource("node_21"), SubResource("node_22"), SubResource("node_23"), SubResource("node_24"), SubResource("node_25"), SubResource("node_26"), SubResource("node_27"), SubResource("node_28"), SubResource("node_29"), SubResource("node_30"), SubResource("node_31"), SubResource("node_32"), SubResource("node_33"), SubResource("node_34"), SubResource("node_35"), SubResource("node_36"), SubResource("node_37"), SubResource("node_38"), SubResource("node_39"), SubResource("node_40"), SubResource("node_41")])
+occurrences = Array[String](["scan","comms","solar","government","first_goods","graduation"])
+endings = Array[String](["destination","course_change","last_call","power_choice","school_friend","school_model","chosen","parents","three_generations","first_generation","first_to_hear","last_advice"])
+talkers = Array[String](["High Father","Mother Superior"])

@@ -816,7 +816,7 @@ func _apply_tutorial_skill_overlay() -> void:
 		var card: PanelContainer = _ui_nodes[nid]
 		if not is_instance_valid(card): continue
 		if nid == target_id:
-			var tw := create_tween().set_loops()
+			var tw := card.create_tween().set_loops()
 			tw.tween_property(card, "modulate", Color(1.6, 1.55, 0.7, 1.0), 0.55)
 			tw.tween_property(card, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.55)
 

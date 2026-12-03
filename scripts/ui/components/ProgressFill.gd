@@ -50,11 +50,8 @@ func _enter_tree() -> void:
 	_cover_host.call_deferred()
 
 func _cover_host() -> void:
-	var host := get_parent() as Control
-	if host == null:
-		return
-	position = Vector2.ZERO
-	size = host.size
+	if get_parent() is Control:
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func _process(_delta: float) -> void:
 	if source.is_valid():

@@ -881,15 +881,18 @@ func play_side_story(which: String) -> void:
 	if which == "briefing":
 		Excavations.read_briefing()
 		return
+	if which == "mission_after_reveal":
+		Excavations.mission_after_reveal()
+		return
 	if which == "record":
-		Narrative.play("archive_lazarus", {"now": true})
-		Inbox.remove("story:record")
+		Narrative.play_colony_story("archive_lazarus", {"now": true,
+			"on_done": func(_exit: String) -> void: Inbox.remove("story:record")})
 	elif which == "ruin":
-		Inbox.remove("story:ruin")
 		var site_open := func(_exit: String) -> void:
+			Inbox.remove("story:ruin")
 			var host := get_tree().current_scene
 			if host != null:
 				StoryDialog.open(host, FIRST_RUIN)
-		if not Narrative.play("first_ruin_signal", {"now": true, "on_done": site_open,
-				"lines": [["", _line_text("first_ruin_signal")]]}):
+		if not Narrative.is_pending("first_ruin_signal") and not Narrative.play_colony_story("first_ruin_signal",
+				{"now": true, "on_done": site_open}):
 			site_open.call("")   # heard already: straight to the site

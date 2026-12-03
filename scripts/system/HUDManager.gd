@@ -1052,7 +1052,7 @@ func _on_tut_highlight(target: String) -> void:
 	var btn := _visible_skill_btn()
 	if target != "skill_tree_btn" or btn == null: return
 	if is_instance_valid(_skill_btn_tween): _skill_btn_tween.kill()
-	_skill_btn_tween = create_tween().set_loops()
+	_skill_btn_tween = btn.create_tween().set_loops()
 	_skill_btn_tween.tween_property(btn, "modulate", Color(1.6, 1.5, 0.6, 1.0), 0.5)
 	_skill_btn_tween.tween_property(btn, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.5)
 

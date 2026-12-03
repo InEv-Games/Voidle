@@ -330,7 +330,7 @@ static func finish(s: ExcavationSiteDef, blackboard: Dictionary) -> Dictionary:
 const FIRST_RUIN := "vesyn_toppled_stones"
 
 ## After The Toppled Stones: the woman at the foot of the stairs (meet_bolo),
-## or, met already at the Spaceport, her one line about this room. Plays once
+## or, met already at the Spaceport, her return to the chamber. Plays once
 ## the excavation card is closed (Narrative waits for it).
 static func _after_story(s: ExcavationSiteDef) -> void:
 	if bolo_invitation_ready() and not GameState.story_flags.has("bolo_invitation_told"):
@@ -343,7 +343,7 @@ static func _after_story(s: ExcavationSiteDef) -> void:
 	if GameState.bolo_intro_route == "":
 		play_bolo_excavation()
 	else:
-		Narrative.play("bolo_at_toppled_stones")
+		Narrative.play_colony_story("bolo_at_toppled_stones")
 
 static func play_bolo_excavation() -> void:
 	_play_bolo_intro(false, Callable())
@@ -353,34 +353,12 @@ static func play_bolo_spaceport(continue_lander: Callable) -> void:
 
 static func _play_bolo_intro(at_port: bool, continuation: Callable) -> void:
 	var entry := "bolo_before_moon" if at_port else "meet_bolo"
-	var phase := "prepare_lander_before_meeting_bolo" if at_port else "toppled_stones_result_closed"
 	var route := "spaceport" if at_port else "excavation"
-	var lines := Narrative.scene_lines(entry, [], {}, phase)
-	var opts := {"id": entry, "now": at_port,
+	Narrative.play_colony_story(entry, {"now": at_port,
 		"on_done": func(_exit: String) -> void:
 			met_bolo(route)
 			if continuation.is_valid():
-				continuation.call()
-			GameState.save()}
-	if not lines.is_empty():
-		opts["lines"] = lines
-		opts["choices"] = func() -> Array:
-			if at_port:
-				return _bolo_share_choice("bolo.spaceport.accept")
-			return [
-				{"id": "ask_signal", "label": Narrative.csv_text(Narrative.SCENES_CSV, "bolo.excavation.ask_signal")},
-				{"id": "ask_tree", "label": Narrative.csv_text(Narrative.SCENES_CSV, "bolo.excavation.ask_tree")}]
-		opts["on_answer"] = func(answer: String) -> Dictionary:
-			if answer == "share_logs":
-				return {"lines": Narrative.scene_lines(entry, [], {}, entry + ":close")}
-			var reply := Narrative.scene_lines(entry, [answer], {}, entry + ":reply")
-			reply.append_array(Narrative.scene_lines(entry, [], {}, entry + ":rejoin"))
-			return {"lines": reply, "choices": func() -> Array: return _bolo_share_choice("bolo.excavation.accept")}
-	Narrative.play(entry, opts)
-
-static func _bolo_share_choice(line_id: String) -> Array:
-	return [{"id": "share_logs", "label": Narrative.csv_text(Narrative.SCENES_CSV, line_id),
-		"tip": Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.bolo.share_raw_logs")}]
+				continuation.call()})
 
 ## Bolo is met (at the dig or at the Spaceport): she joins the Companions and
 ## the Moon's signal is known.
@@ -392,7 +370,6 @@ static func met_bolo(route: String) -> void:
 
 ## Plays Bolo's people's offer (from Companions). Accepted: they come up and
 ## the home world houses GameState.BOLO_PEOPLE more; "later" leaves it open.
-## What meeting Bolo does, for her scene's answers' tips (Narrative "outcomes").
 static func hear_bolo_invitation() -> void:
 	if not bolo_invitation_ready():
 		return
@@ -400,26 +377,19 @@ static func hear_bolo_invitation() -> void:
 	var pd := GameState.get_planet_data(GameState.home_planet_seed)
 	var tokens := {"planet": pd.planet_name if pd != null else Narrative.ui("world.home"),
 		"population_capacity": Economy.fmt(float(GameState.BOLO_PEOPLE))}
-	Narrative.play(scene, {"id": scene, "once": false, "now": true,
-		"lines": Narrative.scene_lines(scene, [], {}, scene + ":briefing"),
-		"choices": func() -> Array:
-			return [{"id": "accepted", "label": Narrative.csv_text(Narrative.SCENES_CSV, "bolo.surface.choice.accept"),
-				"tip": Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.bolo.surface.accept", tokens)},
-				{"id": "later", "label": Narrative.csv_text(Narrative.SCENES_CSV, "bolo.surface.choice.later"),
-				"tip": Narrative.csv_text(Narrative.TOOLTIPS_CSV, "tooltip.bolo.surface.later")}],
-		"on_answer": func(answer: String) -> Dictionary:
-			return {"lines": Narrative.scene_lines(scene, [answer], {}, scene + ":result"), "exit": answer},
+	Narrative.play_colony_story(scene, {"once": false, "now": true, "tokens": tokens,
+		"choice_tips": {"bolo.surface.choice.accept": "tooltip.bolo.surface.accept",
+			"bolo.surface.choice.later": "tooltip.bolo.surface.later"},
 		"on_done": func(exit_name: String) -> void:
 			if exit_name != "accepted" or GameState.bolo_people_joined:
 				return
 			GameState.bolo_people_joined = true
 			Economy.invalidate_bonus_cache()
 			Inbox.remove("story:bolo")
-			NewsFeed.post_story("bolo_surface_arrival", {}, "", "", true)
-			GameState.save()})
+			NewsFeed.post_story("bolo_surface_arrival", {}, "", "", true)})
 
 # ── The Moon's signal, Burkai and the first planet (SCENES.md; B13) ────────
-# Lines in resources/narrative/story_scenes.csv (Narrative.scene_lines).
+# Scene structure in colony_story.tres, localized lines in story_scenes.csv.
 const RIM_ECHO := "moon_rim_echo"
 
 ## After Bolo is met: her one talk about the Moon's signal waits in the
@@ -428,9 +398,8 @@ static func lunar_signal_open() -> bool:
 	return GameState.story_flags.has("bolo_lunar_signal") and not Narrative.has_played("bolo_lunar_signal")
 
 static func hear_lunar_signal() -> void:
-	var branches := ["surface_surveyed"] if is_done("vesyn_pale_line") else []
-	Narrative.play("bolo_lunar_signal", {"id": "bolo_lunar_signal", "now": true,
-		"lines": Narrative.scene_lines("bolo_lunar_signal", branches),
+	var entry := "bolo_lunar_signal_surveyed" if is_done("vesyn_pale_line") else "bolo_lunar_signal"
+	Narrative.play_colony_story("bolo_lunar_signal", {"entry": entry, "now": true,
 		"on_done": func(_exit: String) -> void:
 			var moon := GameState.home_moon()   # the crater, when the Moon can be reached
 			if moon != null and GameState.get_planet(moon.seed) != null and GameState.get_planet(moon.seed).is_colonized:
@@ -441,7 +410,7 @@ static func hear_lunar_signal() -> void:
 ## At its end Burkai joins and the immortality is known; the mission talk follows.
 static func meet_burkai() -> void:
 	var how := "loud" if GameState.story_flags.has("moon_loud") else "quiet"
-	Narrative.play("meet_burkai", {"id": "meet_burkai", "lines": Narrative.scene_lines("meet_burkai", [how]),
+	Narrative.play_colony_story("meet_burkai", {"entry": "meet_burkai_" + how,
 		"on_done": func(_exit: String) -> void:
 			GameState.story_flags["immortality_revealed"] = true
 			GameState.unlock_advisor("burkai")
@@ -451,18 +420,17 @@ static func meet_burkai() -> void:
 ## depend on where the rocket is (not arrived / a world with a surface / a gas
 ## giant); Bolo's comparison comes first if the arrival scene went without it.
 static func mission_after_reveal() -> void:
-	var br: Array = []
-	var lines: Array = []
-	if GameState.story_flags.get("arrival_branch", "") == "raw" and not GameState.story_flags.has("arrival_signal_comparison"):
-		lines = Narrative.scene_lines("planetary_arrival", ["moon"], {}, "arrival_signal_comparison")
-		GameState.story_flags["arrival_signal_comparison"] = true
-	if GameState.expedition_state("rocket") != "arrived":
-		br.append("pending")
-	else:
+	var branch := "pending"
+	if GameState.expedition_state("rocket") == "arrived":
 		var tpd := GameState.get_planet_data(int(GameState.expedition("rocket").get("target_seed", -1)))
-		br.append("gas" if tpd != null and tpd.planet_type == PlanetData.Type.GAS_GIANT else "surface")
-	lines.append_array(Narrative.scene_lines("mission_after_reveal", br))
-	Narrative.play("mission_after_reveal", {"lines": lines})
+		branch = "gas" if tpd != null and tpd.planet_type == PlanetData.Type.GAS_GIANT else "surface"
+	var needs_comparison: bool = String(GameState.story_flags.get("arrival_branch", "")) == "raw" \
+		and not GameState.story_flags.has("arrival_signal_comparison")
+	var entry := "mission_after_reveal_%s%s" % [branch, "_compare" if needs_comparison else ""]
+	Narrative.play_colony_story("mission_after_reveal", {"entry": entry,
+		"on_done": func(_exit: String) -> void:
+			if needs_comparison:
+				GameState.story_flags["arrival_signal_comparison"] = true})
 
 ## After Advanced Planetary Rocket, until the rocket leaves: an optional read
 ## in the notifications (STORY).
@@ -474,8 +442,10 @@ static func briefing_open() -> bool:
 
 static func read_briefing() -> void:
 	var br := "moon" if GameState.story_flags.has("immortality_revealed") else "raw"
-	Narrative.play("expedition_briefing", {"id": "expedition_briefing", "now": true,
-		"lines": Narrative.scene_lines("expedition_briefing", [br])})
+	match String(GameState.story_flags.get("story:choice:mission_after_reveal", "")):
+		"crew_first": br += "_crew"
+		"receiver_first": br += "_receiver"
+	Narrative.play_colony_story("expedition_briefing", {"entry": "expedition_briefing_" + br, "now": true})
 
 ## The rocket has reached its world: the arrival scene, then `after` (the
 ## demo's end card). Its branch is kept (a reload replays the same one).
@@ -486,11 +456,13 @@ static func play_arrival(after: Callable) -> void:
 	if not GameState.story_flags.has("arrival_branch"):
 		GameState.story_flags["arrival_branch"] = "moon" if GameState.story_flags.has("immortality_revealed") else "raw"
 	var br := String(GameState.story_flags["arrival_branch"])
-	if br == "moon":
-		GameState.story_flags["arrival_signal_comparison"] = true
-	if not Narrative.play("planetary_arrival", {"id": "planetary_arrival", "pause": false,
-			"lines": Narrative.scene_lines("planetary_arrival", [br]),
-			"on_done": func(_exit: String) -> void: after.call()}):
+	if Narrative.is_pending("planetary_arrival"):
+		return
+	if not Narrative.play_colony_story("planetary_arrival", {"entry": "planetary_arrival_" + br, "pause": false,
+			"on_done": func(_exit: String) -> void:
+				if br == "moon":
+					GameState.story_flags["arrival_signal_comparison"] = true
+				after.call()}):
 		after.call()
 
 ## All five of the home world's digs are done and Bolo is met: her people's

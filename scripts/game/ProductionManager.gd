@@ -420,6 +420,8 @@ func _tick_all(delta: float) -> void:
 		if not completed_buildings.is_empty():
 			Location.invalidate(planet_seed)
 			_invalidate_income(planet_seed)
+			# The tutorial reads this frame's grid as soon as the last building finishes.
+			_calc_global_energy()
 		for c in completed_buildings:
 			var c_def := BuildingDef.find(String(c.bid))
 			if c_def != null and c_def.outputs.has(Economy.RAW):
@@ -1149,7 +1151,7 @@ func districts_energy(pp: PlanetProgress) -> float:
 	return e
 
 ## Computes global energy balance and ratio across ALL colonized planets.
-## Called once per frame before _tick_all.
+## Called before the production tick and after building completion or manual toggles.
 func _calc_global_energy() -> void:
 	var total_prod := 0.0
 	var total_demand := 0.0
