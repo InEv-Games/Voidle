@@ -5,13 +5,13 @@
 [resource]
 script = ExtResource("1_cfg")
 profile_name = "current"
-credits_income_mult = 1.0
-science_income_mult = 1.0
-energy_income_mult = 1.0
-population_capacity_mult = 1.0
-raw_income_mult = 1.0
-goods_income_mult = 1.0
-fuel_income_mult = 1.0
-rare_income_mult = 1.0
+credits_income_mult = 2.0
+science_income_mult = 0.5
+energy_income_mult = 1.5
+population_capacity_mult = 1.25
+raw_income_mult = 2.0
+goods_income_mult = 3.0
+fuel_income_mult = 3.0
+rare_income_mult = 3.0
 start_credits = 1000.0
 start_science = 50.0
