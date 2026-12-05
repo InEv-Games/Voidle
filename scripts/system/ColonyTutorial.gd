@@ -136,10 +136,11 @@ static func seed_label(seed: int) -> String:
 		return SessionPrep.TUTORIAL_SEED_CODE
 	return str(seed)
 
-static func city_housing(pd: PlanetData, poi: POIData, pp: PlanetProgress) -> int:
+static func city_housing(pd: PlanetData, poi: POIData, pp: PlanetProgress) -> float:
+	var capacity := Balance.cfg.city_base_pop
 	if GameState.story_flags.get(FLAG, false) and pd.seed == GameState.home_planet_seed and poi == host(pd, "city"):
-		return CITY_LV2_HOUSING if Leveling.city_level(pp, poi) >= 2 else CITY_HOUSING
-	return Balance.cfg.city_base_pop
+		capacity = CITY_LV2_HOUSING if Leveling.city_level(pp, poi) >= 2 else CITY_HOUSING
+	return capacity * Economy.income_multiplier(Economy.POPULATION)
 
 ## Progress was saved as a list index before the Science and Energy steps moved.
 static func migrate_progress(flags: Dictionary) -> void:

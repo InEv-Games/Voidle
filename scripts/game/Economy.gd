@@ -79,6 +79,24 @@ static func raw_info(id: String) -> Dictionary:
 static func is_raw(id: String) -> bool:
 	return not raw_info(id).is_empty()
 
+## Balance multiplier for recurring output, shared by production and previews.
+static func income_multiplier(id: String) -> float:
+	var c: BalanceConfig = Balance.cfg
+	var multiplier := 1.0
+	match id:
+		CREDITS:    multiplier = c.credits_income_mult
+		SCIENCE:    multiplier = c.science_income_mult
+		ENERGY:     multiplier = c.energy_income_mult
+		POPULATION: multiplier = c.population_capacity_mult
+		RAW:        multiplier = c.raw_income_mult
+		GOODS:      multiplier = c.goods_income_mult
+		FUEL:       multiplier = c.fuel_income_mult
+		RARE:       multiplier = c.rare_income_mult
+		_:
+			if is_raw(id):
+				multiplier = c.raw_income_mult
+	return clampf(multiplier, 0.1, 10.0) if is_finite(multiplier) else 1.0
+
 ## Civilization type that can extract a mineral: two rarities per type.
 static func mineral_civ(r: Dictionary) -> int:
 	return int(floor((float(r["rarity"]) - 1.0) / 2.0))
@@ -529,7 +547,7 @@ static func world_max_population(pd: PlanetData, pp: PlanetProgress) -> int:
 		var key := "%d:%s:%s" % [pp.planet_seed, b.get("district_id", ""), b.get("uid", "-1")]
 		if ProductionManager.is_paused(key):
 			continue   # starved of its upkeep (e.g. Goods) — houses nobody
-		total += float(def.outputs[POPULATION]) * float(b.get("amount", 1)) \
+		total += def.base_output(POPULATION) * float(b.get("amount", 1)) \
 			* scope_bonus(pp, b.get("district_id", ""), POPULATION, pd) * _housing_mult()
 	# Bolo's people, come up from below (narrative: bolo_surface_invitation)
 	if GameState.bolo_people_joined and pd.seed == GameState.home_planet_seed:
@@ -604,7 +622,7 @@ static func district_housing(pd: PlanetData, pp: PlanetProgress, poi: POIData) -
 			continue
 		var def := BuildingDef.find(b.get("building_id", ""))
 		if def != null and def.outputs.has(POPULATION):
-			total += float(def.outputs[POPULATION]) * float(b.get("amount", 1)) \
+			total += def.base_output(POPULATION) * float(b.get("amount", 1)) \
 				* scope_bonus(pp, poi.label, POPULATION, pd) * _housing_mult()
 	return int(round(total))
 

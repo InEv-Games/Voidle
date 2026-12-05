@@ -40,6 +40,7 @@ var _randomize_tries := 0
 
 func _ready() -> void:
 	GameState.save_deleted.connect(_clear_world_caches)
+	Balance.profile_changed.connect(func(_profile_name: String) -> void: _clear_world_caches())
 
 func _process(delta: float) -> void:
 	_calc_global_energy()
@@ -73,7 +74,6 @@ func load_save_data(d: Dictionary) -> void:
 	_storage_full.clear()
 	_pop_speed.clear()
 	_idle_timer = 0.0
-	_idle_cache = [-100000, 0.0, 0.0]
 	_clear_world_caches()
 	if d.is_empty():
 		_randomize_missing = true
@@ -88,6 +88,7 @@ func _clear_world_caches() -> void:
 	_income_cache.clear()
 	_poi_index.clear()
 	_breakdown_at = -BREAKDOWN_MS
+	_idle_cache = [-100000, 0.0, 0.0]
 	Economy.invalidate_bonus_cache()
 
 func _randomize_cycles() -> bool:
@@ -944,7 +945,7 @@ func _produce_raw(pp: PlanetProgress, poi_lbl: String, total: float) -> void:
 func output_per_cycle(pp: PlanetProgress, entry: Dictionary, def: BuildingDef, id: String) -> float:
 	if not def.outputs.has(id):
 		return 0.0
-	var v: float = float(def.outputs[id]) * float(entry.get("amount", 1))
+	var v := def.base_output(id) * float(entry.get("amount", 1))
 	v *= Economy.site_mult(1.0, location_mult(pp, entry.get("district_id", ""))) \
 		* Economy.scope_bonus(pp, entry.get("district_id", ""), id)
 	v = _skill_mods(pp, id, v, def.output_tag)
@@ -1018,8 +1019,8 @@ func idle_ratio() -> float:
 func idle_income_rates() -> Dictionary:
 	var st := get_node("/root/SkillTree")
 	var k := empire_idle().x / 1000.0 / 60.0 * Economy.storage_output_multiplier()
-	return {Economy.CREDITS: k * float(st.idle_credits_per_1000()),
-		Economy.SCIENCE: k * float(st.idle_science_per_1000())}
+	return {Economy.CREDITS: k * float(st.idle_credits_per_1000()) * Economy.income_multiplier(Economy.CREDITS),
+		Economy.SCIENCE: k * float(st.idle_science_per_1000()) * Economy.income_multiplier(Economy.SCIENCE)}
 
 func _tick_idle_income(delta: float) -> void:
 	_idle_timer += delta

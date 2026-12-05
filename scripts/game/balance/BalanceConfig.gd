@@ -10,6 +10,17 @@ extends Resource
 ## Shown in the dev console and written to saves.
 @export var profile_name: String = "current"
 
+@export_group("Income Multipliers")
+## Recurring production by resource. Energy applies to generation and population to housing.
+@export_range(0.1, 10.0, 0.01) var credits_income_mult: float = 1.0
+@export_range(0.1, 10.0, 0.01) var science_income_mult: float = 1.0
+@export_range(0.1, 10.0, 0.01) var energy_income_mult: float = 1.0
+@export_range(0.1, 10.0, 0.01) var population_capacity_mult: float = 1.0
+@export_range(0.1, 10.0, 0.01) var raw_income_mult: float = 1.0
+@export_range(0.1, 10.0, 0.01) var goods_income_mult: float = 1.0
+@export_range(0.1, 10.0, 0.01) var fuel_income_mult: float = 1.0
+@export_range(0.1, 10.0, 0.01) var rare_income_mult: float = 1.0
+
 @export_group("Income")
 ## Planet trait slots (playtest 31.10): the planet level each slot needs and
 ## what opening it costs (the first opens with the world: free). Opening a

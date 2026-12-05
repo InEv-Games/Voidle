@@ -9153,9 +9153,12 @@ func _show_found_city_tip(data: PlanetData) -> void:
 	if block != "":
 		lines.append("")
 		lines.append(_bb("➡ " + block, BB_BAD))
-	var makes := cdef.base_outputs.duplicate()
+	var makes := {}
+	for id: String in cdef.base_outputs:
+		makes[id] = cdef.base_output(id, data)
 	var base_housing := ColonyTutorial.CITY_HOUSING if ColonyTutorial.active() else Balance.cfg.city_base_pop
-	makes[Economy.POPULATION] = float(makes.get(Economy.POPULATION, 0.0)) + base_housing
+	makes[Economy.POPULATION] = float(makes.get(Economy.POPULATION, 0.0)) \
+		+ base_housing * Economy.income_multiplier(Economy.POPULATION)
 	_show_build_tip("Found City", "\n".join(lines), makes, ProductionManager.district_cycle_sec(cdef), _cost_bb(cost, 0, data, pp),
 		GameState.credits >= cost)
 

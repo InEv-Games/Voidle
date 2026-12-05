@@ -171,7 +171,7 @@ static func preview(kind: String, pd: PlanetData, poi: POIData) -> Dictionary:
 			_sum_into(mats, PlanetProgress.stack_mats(b), rate)
 			var def := BuildingDef.find(b.get("building_id", ""))
 			if def != null and def.outputs.has(Economy.POPULATION) and not gone.has(p):
-				housing += float(def.outputs[Economy.POPULATION]) * float(b.get("amount", 1))
+				housing += def.base_output(Economy.POPULATION) * float(b.get("amount", 1))
 	var gone_in := {}   # City label (or "" for Cities) → shells already counted
 	var order := gone.duplicate()
 	order.reverse()   # children first, as the operation removes them

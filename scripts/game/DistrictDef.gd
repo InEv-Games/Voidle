@@ -115,10 +115,12 @@ static func level_mult(level: int, poi: POIData, resource_id: String) -> float:
 		return pow(c.level_output_growth, l)
 	return 1.0 + c.level_output_step * l
 
-func base_output(resource_id: String, pd: PlanetData) -> float:
-	if id == Type.RESIDENTIAL and resource_id == Economy.POPULATION and ColonyTutorial.is_simulation():
-		return TutorialSites.RESIDENTIAL_HOUSING if TutorialSites.uses_fixed_course(pd) else 750.0
-	return float(base_outputs.get(resource_id, 0.0))
+func base_output(resource_id: String, pd: PlanetData = null) -> float:
+	var amount := float(base_outputs.get(resource_id, 0.0))
+	if pd != null and id == Type.RESIDENTIAL and resource_id == Economy.POPULATION \
+			and ColonyTutorial.is_simulation():
+		amount = TutorialSites.RESIDENTIAL_HOUSING if TutorialSites.uses_fixed_course(pd) else 750.0
+	return amount * Economy.income_multiplier(resource_id)
 
 ## Lower-case type key used by neighbor_bonuses and POIData.type_tag.
 func type_key() -> String:

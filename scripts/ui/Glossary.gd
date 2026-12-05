@@ -69,7 +69,7 @@ static func _building_entry(bid: String) -> Array:
 	var flow: Array[String] = []
 	var stock := false
 	for id: String in b.outputs:
-		flow.append(_res(id, float(b.outputs[id])))
+		flow.append(_res(id, b.base_output(id)))
 		stock = stock or (id != Economy.ENERGY and id != Economy.POPULATION)
 	if b.energy_flow() < 0.0:
 		flow.append(_res(Economy.ENERGY, b.energy_flow(), "−"))
@@ -104,7 +104,7 @@ static func _district_entry(key: String) -> Array:
 	if not d.base_outputs.is_empty():
 		var parts: Array[String] = []
 		for id: String in d.base_outputs:
-			parts.append("+%s %s" % [BuildingDef._num(float(d.base_outputs[id])), Economy.display_name(id)])
+			parts.append("+%s %s" % [BuildingDef._num(d.base_output(id)), Economy.display_name(id)])
 		lines.append("[color=#%s]Makes[/color]  %s per cycle (before bonuses)" % [UIStyle.hex(&"good"), ", ".join(parts)])
 	return [d.display_name, "\n".join(lines)]
 

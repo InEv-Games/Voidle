@@ -127,6 +127,9 @@ func is_moon_only() -> bool:
 ## Original workforce for retired models. Active models use the tier workforce.
 @export var pop_cost: int = -1
 
+func base_output(id: String) -> float:
+	return float(outputs.get(id, 0.0)) * Economy.income_multiplier(id)
+
 func pop_use() -> int:
 	if ColonyTutorial.is_simulation() and building_id == "survey_office":
 		return 0
@@ -178,7 +181,7 @@ func output_color() -> Color:
 func output_label() -> String:
 	var parts: Array[String] = []
 	for id: String in outputs:
-		var v: float = outputs[id]
+		var v := base_output(id)
 		match id:
 			Economy.ENERGY:     parts.append("+%s ⚡" % _num(v))
 			Economy.POPULATION: parts.append("+%s pop" % Economy.fmt(v))
